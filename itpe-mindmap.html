@@ -1393,7 +1393,8 @@ function pickModSplit(t){
   if (cat === '정보전략·거버넌스') return MOD_SPLITS[9];
   if (cat === '프로젝트 관리') return MOD_SPLITS[10];
   if (cat === 'SW공학·아키텍처'){
-    if (sub.indexOf('품질') >= 0 || title.indexOf('테스트') >= 0 || title.indexOf('sdd') >= 0 || title.indexOf('tdd') >= 0) return MOD_SPLITS[6];
+    if (sub.indexOf('품질') >= 0 || title.indexOf('테스트') >= 0 || title.indexOf('sdd') >= 0 || title.indexOf('tdd') >= 0
+        || title.indexOf('devops') >= 0 || title.indexOf('sdlc') >= 0 || title.indexOf('요구공학') >= 0) return MOD_SPLITS[6];
     if (title.indexOf('클라우드') >= 0 || title.indexOf('쿠버네티스') >= 0 || title.indexOf('서버리스') >= 0 || title.indexOf('cncf') >= 0 || title.indexOf('컨테이너') >= 0) return MOD_SPLITS[1];
     return MOD_SPLITS[7];
   }
