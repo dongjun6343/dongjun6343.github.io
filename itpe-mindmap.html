@@ -1381,7 +1381,26 @@ var MOD_SPLITS = [
 ];
 
 function pickModSplit(t){
+  // 1순위: 토픽의 실제 2교시 모듈 데이터(p2.ga[0]) 첫 글자 기반 정확한 매핑
+  var p2 = t.p2;
+  var c = (p2 && p2.ga && p2.ga.length && p2.ga[0] && p2.ga[0][0]) ? p2.ga[0][0].charAt(0) : '';
   var cat = (t.catObj && t.catObj.name) || '';
+  if (c === '탈') return MOD_SPLITS[0]; // 블록체인
+  if (c === '제') return MOD_SPLITS[1]; // 클라우드
+  if (c === '계') return MOD_SPLITS[2]; // 네트워크
+  if (c === '키' || c === '증') return MOD_SPLITS[3]; // 보안
+  if (c === '정') return MOD_SPLITS[4]; // DB
+  if (c === '단') return MOD_SPLITS[5]; // CA/OS
+  if (c === '표') return MOD_SPLITS[9]; // 정보전략·거버넌스
+  if (c === '범') return MOD_SPLITS[10]; // PM
+  if (c === '결') return MOD_SPLITS[7]; // SW아키텍처
+  if (c === '목'){
+    if (cat === 'AI·데이터') return MOD_SPLITS[8]; // AI
+    if (cat === 'SW공학·아키텍처') return MOD_SPLITS[6]; // SW공학
+    return MOD_SPLITS[8];
+  }
+
+  // 2순위: 카테고리/제목 기반 휴리스틱 (기본값)
   var sub = (SUB[t.sub] && SUB[t.sub].n) || '';
   var title = (t.full || t.t || '').toLowerCase();
   if (title.indexOf('블록체인') >= 0 || title.indexOf('cbdc') >= 0 || title.indexOf('did') >= 0 || title.indexOf('zkp') >= 0) return MOD_SPLITS[0];
