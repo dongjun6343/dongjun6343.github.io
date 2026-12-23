@@ -41,6 +41,8 @@ button{font-family:inherit;cursor:pointer}
 .gbtn.gb:active{background:#e0f2fe}
 .gbtn.p3{border-color:#ddd6fe;background:#f5f3ff;color:#6d28d9}
 .gbtn.p3:active{background:#ede9fe}
+.gbtn.mp{border-color:#fde68a;background:#fffbeb;color:#b45309}
+.gbtn.mp:active{background:#fef3c7}
 
 .toolbar{display:flex;align-items:center;gap:8px;margin:0 0 7px}
 .seg{display:flex;background:#eef2f9;border:1px solid var(--line);border-radius:11px;padding:2px;flex:0 0 auto}
@@ -297,6 +299,15 @@ pre.ascii{margin:0;padding:12px;background:#f8fafd;border:1px solid var(--line);
 /* ---------- 1교시형 3단락(비·고·활·기·대·발·평 마무리) ---------- */
 .sheet-body section.p1tri{background:#f4f7ff;border:1px solid #d3ddf7;border-radius:14px;
   padding:12px 13px;margin:12px 0}
+/* ---------- 🔑 만능패스 ---------- */
+.sheet-body section.upass{background:#fffbef;border:1px solid #f3e2b3;border-radius:14px;
+  padding:12px 13px;margin:12px 0}
+.sheet-body section.upass h3{color:#8a5a0b;flex-wrap:wrap}
+.sheet-body section.upass h3::before{background:#d99a1a}
+section.upass .sub{font-weight:600;color:#7c6a45;font-size:11px}
+section.upass table.cmp th{background:#fbf2d8;color:#6b4e12;border-bottom-color:#efdfb6}
+section.upass table.cmp td{border-bottom-color:#f6ecd2}
+section.upass table.cmp tbody tr:nth-child(even) td{background:#fffdf6}
 .sheet-body section.p1tri h3{color:#2b3f8a}
 .sheet-body section.p1tri h3::before{background:#4f6ef7}
 section.p1tri p{margin:8px 0 0;font-size:12.8px;line-height:1.66;color:#243352;letter-spacing:-.25px}
@@ -380,6 +391,11 @@ body.sheet-open #selbar{display:none}
 #selbar .sbtn{flex:none;border:0;border-radius:999px;background:#3b82f6;color:#fff;
   font-size:12.5px;font-weight:700;padding:7px 14px;cursor:pointer}
 #selbar .sbtn:active{background:#2563eb}
+@media (max-width:480px){
+  .brand{flex-wrap:wrap;row-gap:5px}
+  .gbtns{gap:4px}
+  .gbtn{padding:0 7px;font-size:10.5px}
+}
 @media (max-width:430px){
   .leafrow .ts{max-width:40%;font-size:10.5px}
   .trow{padding:8px 6px}
@@ -404,6 +420,7 @@ body.sheet-open #selbar{display:none}
       <button class="gbtn" id="gOpen" aria-label="관점 가이드 열기">🧭 관점</button>
       <button class="gbtn gb" id="gbOpen" aria-label="구분 가이드 열기">🏷️ 구분</button>
       <button class="gbtn p3" id="p3Open" aria-label="1교시형 3단락 정리 열기">📝 3단락</button>
+      <button class="gbtn mp" id="mpOpen" aria-label="만능패스 정리 열기">🔑 만능패스</button>
     </div>
   </div>
   <div class="toolbar">
@@ -1866,6 +1883,52 @@ function para3HTML(){
     + '<tr><td><b>프로젝트 관리</b><br><code>범·일·산·변·비·지</code></td><td><b>범·일·산</b><br>(범위고정·일정주기·핵심산출물)</td><td><b>변·비·지</b><br>(변경대응·비용추정·관리지표)</td></tr>'
     + '</tbody></table></div></section>';
 }
+function universalPassHTML(){
+  return '<section class="upass"><h3>🔑 만능패스란</h3>'
+    + '<div class="prose"><p>어떤 문제가 나와도 바로 꺼내 쓰는 <b>두음(모듈) 만능 세트</b>다. <b>성능 문제</b>는 분야별 3종 중 하나를 고르고, <b>운영·관리형 문제</b>는 5단계 폐루프(<code>수·통·분·대·피</code>)로 골격을 잡은 뒤 아래 핵심 프레임을 얹는다.</p></div></section>'
+    + '<section class="upass"><h3>1. 성능 지표 만능패스 (분야별 3종)</h3>'
+    + '<div class="tblwrap"><table class="cmp"><thead><tr><th style="width:31%">분야</th><th style="width:20%">두음</th><th style="width:49%">지표 구성</th></tr></thead><tbody>'
+    + '<tr><td class="k">AI 서빙·운영<br><span class="sub">LLM·RAG·에이전트·MLOps·LLMOps·AI 팩토리</span></td><td><code>성·지·비·티</code></td><td>작업 <b>성</b>공률 · <b>지</b>연(TTFT·P95) · <b>비</b>용(토큰·GPU) · <b>티</b>PS(초당 토큰)</td></tr>'
+    + '<tr><td class="k">전통 ML 분류·회귀 평가</td><td><code>정·재·정·F1</code><br><code>ROC-AUC</code> · <code>RMSE</code></td><td>정확도 · 재현율 · 정밀도 · F1 Score<br><span class="sub">분류 보조 ROC-AUC / 회귀 RMSE</span></td></tr>'
+    + '<tr><td class="k">일반 백엔드·네트워크<br><span class="sub">성능 추가용</span></td><td><code>에·티·응·가</code></td><td><b>에</b>러율 · <b>티</b>PS · <b>응</b>답시간 · <b>가</b>용성</td></tr>'
+    + '</tbody></table></div></section>'
+    + '<section class="upass"><h3>2. 만능 5단계 폐루프 (6분야 공통) <code>수·통·분·대·피</code></h3>'
+    + '<div class="prose"><p><b>수집 → 통합 → 분석 → 대응 → 피드백</b> 5단계로 답안 골격을 잡는다. 적용 분야: <b>AI-SOC · AIOps/SRE · DataOps · MLOps/LLMOps · FDS · Physical AI</b></p></div>'
+    + '<div class="tblwrap"><table class="cmp"><thead><tr><th style="width:16%">단계</th><th style="width:12%">두음</th><th style="width:36%">핵심 활동</th><th style="width:36%">분야 적용 예</th></tr></thead><tbody>'
+    + '<tr><td class="k">1. 수집</td><td><code>수</code></td><td>로그·메트릭·트레이스·거래·센서 데이터 수집</td><td>Observability · 데이터 파이프라인 · 에이전트 로그</td></tr>'
+    + '<tr><td class="k">2. 통합</td><td><code>통</code></td><td>정규화·상관결합·피처/지식 저장</td><td>SIEM · 데이터 레이크 · 피처 스토어 · 디지털 트윈</td></tr>'
+    + '<tr><td class="k">3. 분석</td><td><code>분</code></td><td>이상탐지·원인분석(RCA)·스코어링·드리프트 감지</td><td>ML/룰 엔진 · 근본원인 분석 · 이상거래 탐지</td></tr>'
+    + '<tr><td class="k">4. 대응</td><td><code>대</code></td><td>차단·격리·자동복구·재학습·롤백</td><td>SOAR 플레이북 · 오토스케일 · 재학습 파이프라인</td></tr>'
+    + '<tr><td class="k">5. 피드백</td><td><code>피</code></td><td>오탐·성과 반영 → 룰·모델·임계치 개선</td><td>오탐 피드백 · SLO 개선 · 데이터 품질 루프</td></tr>'
+    + '</tbody></table></div></section>'
+    + '<section class="upass"><h3>3. 자주 쓰는 핵심 만능 프레임</h3>'
+    + '<div class="tblwrap"><table class="cmp"><thead><tr><th style="width:30%">프레임</th><th style="width:24%">두음</th><th style="width:46%">구성</th></tr></thead><tbody>'
+    + '<tr><td class="k">MLOps 파이프라인</td><td><code>수·학·검·배·운·피</code></td><td>수집 · 학습 · 검증 · 배포 · 운영 · 피드백</td></tr>'
+    + '<tr><td class="k">비기능 품질검증</td><td><code>성·보·신</code></td><td>성능 · 보안 · 신뢰성/가용성</td></tr>'
+    + '<tr><td class="k">아키텍처·구성·기술<br><span class="sub">1교시·2교시 공용</span></td><td><code>아·구·기</code></td><td>아키텍처 · 구성요소 · 기술요소</td></tr>'
+    + '<tr><td class="k">도입효과 (BSC)</td><td><code>재·고·내·학</code></td><td>재무 · 고객 · 내부프로세스 · 학습과 성장</td></tr>'
+    + '<tr><td class="k">데이터·AI 품질 (DQ)</td><td><code>정·일·완·유·유·적</code></td><td>정확 · 일관 · 완전 · 유효 · 유일 · 적시</td></tr>'
+    + '<tr><td class="k">1교시 3단락 마무리</td><td><code>비·고·활·기·대·발·평</code></td><td>비교 · 고려사항 · 활성화방안 · 기대효과 · 대응방안 · 발전과제 · 평가지표</td></tr>'
+    + '</tbody></table></div></section>'
+    + '<section class="upass"><h3>4. 참고 모듈 연결 안내</h3>'
+    + '<div class="prose"><p>아래 분야 모듈은 <b>표 앞열(구분)</b>로 쓰고, 성능 항목이 필요하면 <code>에·티·응·가</code>를 추가해 활용한다.</p></div>'
+    + '<div class="tblwrap"><table class="cmp"><thead><tr><th style="width:34%">분야</th><th style="width:24%">모듈(두음)</th><th style="width:42%">활용</th></tr></thead><tbody>'
+    + '<tr><td class="k">네트워크·프로토콜</td><td><code>계·연·속·신·보·용</code></td><td>성능 항목에 <code>에·티·응·가</code> 추가 활용</td></tr>'
+    + '<tr><td class="k">SW아키텍처·MSA·API<br><span class="sub">일반 백엔드</span></td><td><code>장·배·복·결·정·통</code></td><td>성능 항목에 <code>에·티·응·가</code> 추가 활용</td></tr>'
+    + '</tbody></table></div></section>';
+}
+function openUniversalPass(){
+  gBadge.textContent = '성능·운영 만능패스';
+  gTitle.textContent = '🔑 만능패스 · 성능지표·5단계·핵심 프레임';
+  gBody.innerHTML = universalPassHTML();
+  gPanel.style.setProperty('--c', '#b45309');
+  gPanel.style.setProperty('--cbg', 'rgba(180,83,9,.075)');
+  gPanel.style.setProperty('--cbd', 'rgba(180,83,9,.30)');
+  if (guide.hidden){ guide.hidden = false; void gPanel.offsetHeight; }
+  guide.classList.add('open');
+  requestAnimationFrame(function(){ gBody.scrollTop = 0; });
+  hideHint();
+}
 function openGuide(){
   gBadge.textContent = '답안 3단 프레임';
   gTitle.textContent = '관점 가이드 · 3단 관점 치트시트';
@@ -1909,6 +1972,7 @@ function closeGuide(){
 $('gOpen').addEventListener('click', openGuide);
 $('gbOpen').addEventListener('click', openGubun);
 $('p3Open').addEventListener('click', openPara3);
+$('mpOpen').addEventListener('click', openUniversalPass);
 $('gClose').addEventListener('click', closeGuide);
 $('guideBg').addEventListener('click', closeGuide);
 window.addEventListener('keydown', function(e){
