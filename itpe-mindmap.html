@@ -1915,11 +1915,32 @@ function universalPassHTML(){
     + '<div class="tblwrap"><table class="cmp"><thead><tr><th style="width:34%">분야</th><th style="width:24%">모듈(두음)</th><th style="width:42%">활용</th></tr></thead><tbody>'
     + '<tr><td class="k">네트워크·프로토콜</td><td><code>계·연·속·신·보·용</code></td><td>성능 항목에 <code>에·티·응·가</code> 추가 활용</td></tr>'
     + '<tr><td class="k">SW아키텍처·MSA·API<br><span class="sub">일반 백엔드</span></td><td><code>장·배·복·결·정·통</code></td><td>성능 항목에 <code>에·티·응·가</code> 추가 활용</td></tr>'
+    + '</tbody></table></div></section>'
+    + '<section class="upass"><h3>5. DQ인증 · 데이터 품질 만능패스 (정·일·완·유·유·적 · 내·관)</h3>'
+    + '<div class="prose"><p><b>데이터산업법 제20조</b> DQ인증은 <b>값의 품질(데이터 내용)</b>과 <b>관리의 성숙도(관리체계)</b>를 나눠 심사한다. 3단락·개선방안·기대효과에 <code>정·일·완·유·유·적</code>과 <code>내·관</code>을 그대로 얹는다.</p></div>'
+    + '<div class="tblwrap"><table class="cmp"><thead><tr><th style="width:16%">품질 지표</th><th style="width:12%">두음</th><th style="width:72%">의미 (6대 품질 지표)</th></tr></thead><tbody>'
+    + '<tr><td class="k">정확성</td><td><code>정</code></td><td>데이터가 실제 값(참값)과 일치하는 정도</td></tr>'
+    + '<tr><td class="k">일관성</td><td><code>일</code></td><td>동일 데이터가 시스템·시점 간에 모순 없이 같은 값 유지</td></tr>'
+    + '<tr><td class="k">완전성</td><td><code>완</code></td><td>필수 항목·레코드가 누락 없이 모두 존재</td></tr>'
+    + '<tr><td class="k">유효성</td><td><code>유</code></td><td>정해진 형식·도메인·허용 범위를 충족</td></tr>'
+    + '<tr><td class="k">유일성</td><td><code>유</code></td><td>중복 없이 하나의 개체가 한 번만 존재</td></tr>'
+    + '<tr><td class="k">적시성</td><td><code>적</code></td><td>업무가 필요로 하는 시점에 최신 상태로 제공</td></tr>'
+    + '</tbody></table></div>'
+    + '<div class="tblwrap"><table class="cmp"><thead><tr><th style="width:24%">인증 2종</th><th style="width:16%">두음</th><th style="width:60%">등급·심사 기준</th></tr></thead><tbody>'
+    + '<tr><td class="k">데이터 내용 인증<br><span class="sub">값의 내재적 품질</span></td><td><code>내</code><br><code>에·비·씨</code></td><td><b>Class A</b>(0.99↑) · <b>B</b>(0.97↑) · <b>C</b>(0.95↑), 개별 항목 0.95↑ · 유효 1년</td></tr>'
+    + '<tr><td class="k">데이터 관리체계 인증<br><span class="sub">프로세스 성숙도</span></td><td><code>관</code><br><code>엘·이·사·오</code></td><td><b>Level 2</b> 실무적 · <b>3</b> 체계적 · <b>4</b> 정량적 · <b>5</b> 최적화 · 유효 3년</td></tr>'
+    + '</tbody></table></div>'
+    + '<div class="prose"><p><b>4과목 돌려막기 활용 문구</b> (3단락 · 개선방안 · 기대효과)</p></div>'
+    + '<div class="tblwrap"><table class="cmp"><thead><tr><th style="width:24%">4과목</th><th style="width:76%">활용 문구</th></tr></thead><tbody>'
+    + '<tr><td class="k">AI · RAG · LLM</td><td>환각 완화 · 학습 데이터 신뢰성 확보를 위해 <b>DQ인증(정·일·완·유·유·적)</b> 적용</td></tr>'
+    + '<tr><td class="k">데이터 가치평가 · 거래</td><td>신뢰성 변수 · 적정가 산정 근거로 <b>DQ인증(내·관)</b> 연계</td></tr>'
+    + '<tr><td class="k">DB · DQM · 데이터 관측가능성</td><td>정량 품질 지표 및 모니터링 기준으로 <b>정·일·완·유·유·적</b> 활용</td></tr>'
+    + '<tr><td class="k">공공데이터 · 마이데이터 · 감리</td><td>법정·표준 품질 검증 절차로 <b>내용(A·B·C) / 관리체계(Level 2~5)</b> 인증 의무화</td></tr>'
     + '</tbody></table></div></section>';
 }
 function openUniversalPass(){
   gBadge.textContent = '성능·운영 만능패스';
-  gTitle.textContent = '🔑 만능패스 · 성능지표·5단계·핵심 프레임';
+  gTitle.textContent = '🔑 만능패스 · 성능지표·5단계·핵심 프레임·DQ인증';
   gBody.innerHTML = universalPassHTML();
   gPanel.style.setProperty('--c', '#b45309');
   gPanel.style.setProperty('--cbg', 'rgba(180,83,9,.075)');
