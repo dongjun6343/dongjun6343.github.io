@@ -662,9 +662,9 @@ const INITIAL = {
     { id:"ai4", layout:"top", tsize:18, label:"경량", x:1990, y:2345, r:38, color:"#D97706",
       title:"4. 경량화 · 압축", cat:"AI Factory · 양·프·지 · MoE(#31)·sLLM(#39)",
       sub:["MoE(#31) 희소 활성화·게이팅(라우터)+전문가","LLM→sLLM(#39) 1B~13B · #02 양·증·프"],
-      desc:"모델 크기와 추론 비용을 확 줄이는 핵심 단계예요. 양자화(PTQ/QAT · INT8/4)·프루닝(가지치기)·지식 증류(교사→학생) 3종(#02)으로 압축하고, MoE(#31)는 희소 활성화(Sparse Activation)로 게이팅 네트워크(Gating Network = 라우터)가 Top-K 전문가를 골라 전문가 네트워크(Expert Network) 일부만 연산해요 — 게이팅이 라우터, 전문가가 실제 연산이에요. 이렇게 LLM을 경량·저자원 sLLM(#39)으로 만들어 파라미터 수조(trillion)급에서 수십억~수백억(1B~13B급)으로 줄여 온디바이스·온프레미스에 올려요.",
-      chips:["MoE(#31) 희소 활성화(Sparse Activation)","게이팅 네트워크(=라우터)","전문가 네트워크(Expert Network)","LLM → sLLM(#39) · 경량·저자원","파라미터 수조 → 1B~13B급","지식 증류 (교사→학생)","양자화 (PTQ·QAT)","프루닝"],
-      topics:[{n:2,label:"#02 양자화·지식증류"},{n:39,label:"#39 sLLM"},{n:31,label:"#31 MoE"}] },
+      desc:"모델 크기와 추론 비용을 확 줄이는 핵심 단계예요. 양자화(PTQ/QAT · INT8/4)·프루닝(가지치기)·지식 증류(교사→학생) 3종(#02)으로 압축하고, MoE(#31)는 희소 활성화(Sparse Activation)로 게이팅 네트워크(Gating Network = 라우터)가 Top-K 전문가를 골라 전문가 네트워크(Expert Network) 일부만 연산해요 — 게이팅이 라우터, 전문가가 실제 연산이에요. 이렇게 LLM을 경량·저자원 sLLM(#39)으로 만들어 파라미터 수조(trillion)급에서 수십억~수백억(1B~13B급)으로 줄여 온디바이스·온프레미스에 올려요. 온디바이스·엣지 AI(#56)의 저전력 = sLLM(#39) × 양자화·지식증류·프루닝(#02) × NPU(행렬 연산 MAC·TOPS/W) 조합이에요.",
+      chips:["MoE(#31) 희소 활성화(Sparse Activation)","게이팅 네트워크(=라우터)","전문가 네트워크(Expert Network)","LLM → sLLM(#39) · 경량·저자원","파라미터 수조 → 1B~13B급","지식 증류 (교사→학생)","양자화 (PTQ·QAT)","프루닝","→ #56 온디바이스·엣지 AI: 저전력 = sLLM(#39) × 양자화·지식증류·프루닝(#02) × NPU(MAC·TOPS/W)"],
+      topics:[{n:2,label:"#02 양자화·지식증류"},{n:39,label:"#39 sLLM"},{n:31,label:"#31 MoE"},{n:56,label:"#56 온디바이스·엣지 AI"}] },
     { id:"ai5", layout:"top", tsize:18, label:"추론", x:2280, y:2345, r:38, color:"#7C3AED",
       title:"5. 추론 · 서빙 · 지표", cat:"AI Factory · 토큰 생산 · TurboQuant·KV 캐시·PagedAttention",
       sub:["TurboQuant(#305): KV 캐시 양자화","#148 vLLM PagedAttention · #120 · #56"],
@@ -738,21 +738,21 @@ const INITIAL = {
       topics:[{n:95,label:"#95 다크 팩토리"}] },
     { id:"app-taxi", layout:"right", label:"RT", x:2720, y:2820, r:34, color:"#3B82F6",
       title:"#339 로보택시", cat:"SDR 응용 · 레벨4 무인 운송",
-      sub:["레벨4 무인 운송 · SDV"],
-      desc:"ODD(운행 설계 영역) 안에서 레벨4 자율주행 차량으로 승객을 무인 운송하는 서비스예요. 인·판·제·관(인지 카메라·라이다·레이다, 판단 자율주행 AI·BEV·엔드투엔드, 제어 차량 플랫폼, 원격 관제·MRM)이 핵심이고, SDV처럼 OTA로 모델을 갱신해요.",
-      chips:["레벨4·ODD","인·판·제·관","카메라·라이다·레이다 퓨전","원격 관제·MRM","SDV·OTA"],
+      sub:["레벨4 무인 운송 · SDV","통신: DDS·ROS 2·CAN·C-V2X·5G/6G"],
+      desc:"ODD(운행 설계 영역) 안에서 레벨4 자율주행 차량으로 승객을 무인 운송하는 서비스예요. 인·판·제·관(인지 카메라·라이다·레이다, 판단 자율주행 AI·BEV·엔드투엔드, 제어 차량 플랫폼, 원격 관제·MRM)이 핵심이고, SDV처럼 OTA로 모델을 갱신해요. 주력 통신 표준은 DDS · ROS 2 · CAN · C-V2X · 5G/6G이고, OPC UA는 충전·관제 백엔드에만 간접적으로 연결돼요.",
+      chips:["레벨4·ODD","인·판·제·관","카메라·라이다·레이다 퓨전","원격 관제·MRM","SDV·OTA","주력 통신: DDS · ROS 2 · CAN · C-V2X · 5G/6G","OPC UA는 충전·관제 백엔드 간접"],
       topics:[{n:339,label:"#339 로보택시"}] },
     { id:"app-glass", layout:"right", label:"SG", x:2720, y:2940, r:34, color:"#A855F7",
       title:"#338 AI 스마트안경", cat:"SDR 응용 · 멀티모달 웨어러블",
-      sub:["멀티모달·경량 웨어러블"],
-      desc:"안경 형태에 카메라·마이크·IMU·디스플레이·NPU를 넣어 시각·음성 멀티모달 AI를 손을 쓰지 않고 제공하는 착용형 단말이에요. 광·연·컴·센·배·보(도파관·마이크로LED, Wi-Fi·BT·5G, 저전력 SoC·NPU, 센서, 배터리·경량화, 촬영 프라이버시)가 기술요소이고, 온디바이스 소형 모델과 클라우드 LLM이 협업해요.",
-      chips:["도파관·마이크로LED","저전력 SoC·NPU","온디바이스·클라우드 AI","광·연·컴·센·배·보","촬영 프라이버시"],
+      sub:["멀티모달·경량 웨어러블","통신: BLE·Wi-Fi 7(#166)·5G/6G"],
+      desc:"안경 형태에 카메라·마이크·IMU·디스플레이·NPU를 넣어 시각·음성 멀티모달 AI를 손을 쓰지 않고 제공하는 착용형 단말이에요. 광·연·컴·센·배·보(도파관·마이크로LED, Wi-Fi·BT·5G, 저전력 SoC·NPU, 센서, 배터리·경량화, 촬영 프라이버시)가 기술요소이고, 온디바이스 소형 모델과 클라우드 LLM이 협업해요. 주력 통신 표준은 BLE · Wi-Fi 7(#166) · 5G/6G이고, OPC UA는 공장 작업자용으로만 간접 연결돼요.",
+      chips:["도파관·마이크로LED","저전력 SoC·NPU","온디바이스·클라우드 AI","광·연·컴·센·배·보","촬영 프라이버시","주력 통신: BLE · Wi-Fi 7(#166) · 5G/6G","OPC UA는 공장 작업자용 간접"],
       topics:[{n:338,label:"#338 AI 스마트안경"}] },
     { id:"app-aff", layout:"right", label:"AF", x:2720, y:3060, r:34, color:"#EC4899",
       title:"#458★ 정서 인공지능", cat:"SDR 응용 · 정서 인식·공감형 AI",
       sub:["FER·SER·생체 · 공감형 AI"],
-      desc:"표정(FER)·음성(SER)·텍스트·생체신호(HRV·EDA)를 멀티모달로 융합해 감정을 읽고 공감형 응답을 생성하는 정서 인공지능(Affective AI)이에요. 감정 모델은 Ekman 6대 감정(범주형)과 Valence-Arousal(차원형)이고, EU AI Act는 직장·교육 감정 인식을 금지해요.",
-      chips:["FER·SER·생체신호","Ekman 6대 감정","Valence-Arousal","공감형 응답","EU AI Act 금지"],
+      desc:"표정(FER)·음성(SER)·텍스트·생체신호(HRV·EDA)를 멀티모달로 융합해 감정을 읽고 공감형 응답을 생성하는 정서 인공지능(Affective AI)이에요. 감정 모델은 Ekman 6대 감정(범주형)과 Valence-Arousal(차원형)이고, EU AI Act는 직장·교육 감정 인식을 금지해요. 주력 통신 표준은 HTTP/3 · gRPC · WebSocket · BLE이며, OPC UA(산업·공장 OT)와는 무관해요.",
+      chips:["FER·SER·생체신호","Ekman 6대 감정","Valence-Arousal","공감형 응답","EU AI Act 금지","주력 통신: HTTP/3 · gRPC · WebSocket · BLE","OPC UA와 무관"],
       topics:[{n:458,label:"#458★ 정서 인공지능"}] },
 
     /* ===== #95 다크 팩토리 → OT 설비 통신 #173 OPC UA (IEC 62541) ===== */
@@ -761,7 +761,14 @@ const INITIAL = {
       sub:["정보 모델 · X.509 상호 인증","Client-Server · Pub/Sub (TCP 4840)"],
       desc:"스마트팩토리·로봇·전력 등 이기종 설비 간 상호운용성을 보장하는 산업용(OT) 표준 통신 규격(IEC 62541)이에요. OPC Classic(COM/DCOM)의 한계를 넘어 ① 정보 모델·Companion Spec(상호운용성) ② Client-Server + Pub/Sub(MQTT·UDP) ③ X.509 상호 인증·SecurityPolicy(보안) 3대 축을 내장해요.",
       chips:["IEC 62541","정보 모델·Companion Spec","X.509 상호 인증","Pub/Sub (MQTT·UDP)","TCP 4840"],
-      topics:[{n:173,label:"#173 OPC UA (IEC 62541)"}] }
+      topics:[{n:173,label:"#173 OPC UA (IEC 62541)"}] },
+    /* ===== #56 온디바이스 · 엣지 AI (SDR 응용 4종 → 온디바이스·엣지) ===== */
+    { id:"ondevice", layout:"right", label:"Edge", x:2975, y:3150, r:34, color:"#06B6D4",
+      title:"#56 온디바이스 · 엣지 AI", cat:"SDR 응용 · 기기 안·근접에서 돌리는 경량 AI",
+      sub:["저·프·비·오 (저지연·프라이버시·비용↓·오프라인)","sLLM · 양자화 · NPU"],
+      desc:"온디바이스 AI는 스마트안경·폰 등 기기 본체 안에서 저전력·프라이버시를 지키며 추론하고, 엣지 AI는 근접 게이트웨이·기지국(MEC)·공장 서버에서 저지연·다중 센서를 묶어 추론하는 방식이에요. 4대 응용 역할은 스마트안경=온디바이스, 로보택시=차량 엣지, 다크팩토리=엣지+AIDC 하이브리드, 정서AI=엣지+클라우드 혼합이에요. 저전력 = sLLM(#39) × 양자화·지식증류·프루닝(#02) × NPU(행렬 연산 MAC·TOPS/W) 조합으로 만들어요.",
+      chips:["저·프·비·오 (저지연·프라이버시·비용↓·오프라인)","온디바이스 AI: 기기 본체 안(스마트안경·폰) · 저전력·프라이버시","엣지 AI: 근접 게이트웨이·기지국(MEC)·공장 서버 · 저지연·다중 센서","저전력 = sLLM(#39) × 양자화·지식증류·프루닝(#02) × NPU(행렬 연산 MAC·TOPS/W)","4대 응용: 스마트안경=온디바이스 · 로보택시=차량 엣지 · 다크팩토리=엣지+AIDC 하이브리드 · 정서AI=엣지+클라우드 혼합","sLLM · 양자화 · NPU"],
+      topics:[{n:56,label:"#56 온디바이스·엣지 AI"}] }
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -819,7 +826,9 @@ const INITIAL = {
     { id:"e-mllm4-taxi", from:"mllm4", to:"app-taxi", color:"#10B981", width:3.5, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-mllm4-glass", from:"mllm4", to:"app-glass", color:"#10B981", width:3.5, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-mllm4-aff", from:"mllm4", to:"app-aff", color:"#10B981", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
-    { id:"e-dark-opc", from:"app-dark", to:"opcua", color:"#0F766E", width:3.5, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-dark-opc", from:"app-dark", to:"opcua", color:"#0F766E", width:3.5, dash:[9,7], arrows:"end", label:"산업·공장(OT) 설비 전용 표준\nIEC 62541 · X.509 상호인증", bend:-10, lx:0, ly:-50 },
+    { id:"e-glass-edge", from:"app-glass", to:"ondevice", color:"#A855F7", width:3, dash:[8,6], arrows:"end", label:"", bend:-175, lx:0, ly:0 },
+    { id:"e-aff-edge", from:"app-aff", to:"ondevice", color:"#EC4899", width:3, dash:[8,6], arrows:"end", label:"", bend:25, lx:0, ly:0 },
 
     /* ===== #04 AI TRiSM (Sec 기둥) → AISec 연계 점선 화살표 ===== */
     { id:"e-3-aisec", from:"3", to:"aisec", color:"#1D4ED8", width:4, dash:[9,7], arrows:"end", label:"Sec → AISec", bend:0, lx:0, ly:0 },
@@ -860,13 +869,14 @@ const GROUPS = {
   chipcloud: ['9','gpgpu','allreduce','aidc','net1'],
   net: ['net1','net2','net3','net4'],
   ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6','nlp-emb','tf291','kv305'],
-  mllm: ['mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','opcua'],
+  mllm: ['mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','opcua','ondevice'],
   aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357']
 };
 /* 초기값에 들어간 새 구역 — 저장본에 없으면 "⋯ → 초기값 복원" 안내에 동적으로 표시 */
 const FEATURES = [
   { name:'AISec', ids:['aisec'] },
   { name:'Sim-to-Real·SDR 응용 4종', ids:['sim2real','app-dark','app-taxi','app-glass','app-aff'] },
+  { name:'온디바이스·엣지 AI(#56)', ids:['ondevice'] },
   { name:'NLP·LLM·RAFT 계보', ids:['nlp-emb','tf291','kv305'] },
   { name:'칩→클라우드 5단', ids:['gpgpu','allreduce'] }
 ];
@@ -1112,7 +1122,7 @@ const EMPHASIS_EDGES = new Set([
   'e-153-llmg1', 'e-153-llmg2',
   'e-lg1-01', 'e-lg1-02', 'e-lg1-03', 'e-lg1-04', 'e-lg1-05',
   'e-lg2-06', 'e-lg2-07', 'e-lg2-08', 'e-lg2-09', 'e-lg2-10',
-  'e-mllm3-s2r', 'e-mllm4-dark', 'e-mllm4-taxi', 'e-mllm4-glass', 'e-mllm4-aff', 'e-dark-opc',
+  'e-mllm3-s2r', 'e-mllm4-dark', 'e-mllm4-taxi', 'e-mllm4-glass', 'e-mllm4-aff', 'e-dark-opc', 'e-glass-edge', 'e-aff-edge',
   'e-emb-tf', 'e-tf-kv', 'e-kv-ai5', 'e-vllm-kv', 'e-vllm-9',
   'e-9-gpgpu', 'e-gpgpu-ar', 'e-ar-aidc', 'e-aidc-net1'
 ]);
