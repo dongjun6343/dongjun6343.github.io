@@ -478,13 +478,13 @@ const INITIAL = {
       desc:"제로 트러스트 '검(명시적 검증)'의 대표 구현체가 FIDO2(패스키·생체인증)예요. 생체정보·개인키는 서버로 안 가고 CPU 안 비밀 금고(TEE · Enclave)에 격리해 OS가 해킹돼도 못 읽게 막아요.",
       chips:["FIDO2 (WebAuthn·CTAP2)","피싱 저항성 MFA","TEE (TrustZone·SGX·TDX·SEV)","TPM·SE","기밀 컴퓨팅"],
       topics:[{n:186,label:"#186 PET (TEE)"}] },
-    { id:"8", layout:"side", side:"left", label:"8", x:540, y:1740, r:52, color:"#059669",
+    { id:"8", layout:"side", side:"left", label:"8", x:540, y:1800, r:52, color:"#059669",
       title:"CA/OS 바닥", cat:"CPU ‖ 가상메모리 · 스래싱",
       sub:["#363 CPU 스케줄링 · Memory Wall","페이지 교체(피·오·루·엘·클) → 스래싱"],
-      desc:"TEE가 돌아가는 무대인 CPU(시간 배정: 비선점 미용실 의자 vs 선점 10분 게임기)와 메모리 계층(레지스터↔L1~L3↔RAM↔SSD)이에요. 페이지 부재가 폭증하면 교체만 반복하는 스래싱에 빠져요.",
+      desc:"TEE가 돌아가는 무대인 CPU(시간 배정: 비선점 미용실 의자 vs 선점 10분 게임기)와 메모리 계층(레지스터↔L1~L3↔RAM↔SSD)이에요. 페이지 부재가 폭증하면 교체만 반복하는 스래싱에 빠져요. CPU·GPU는 빠른데 데이터 가져오는 길이 느려 계속 놀기 때문!",
       chips:["비선점 vs 선점","L1·L2·L3 캐시","Memory Wall","피·오·루·엘·클","스래싱","워킹셋·PFF"],
       topics:[{n:363,label:"#363 CPU 스케줄링"},{n:148,label:"#148 vLLM·PagedAttention"}] },
-    { id:"9", layout:"side", side:"left", label:"9", x:540, y:1940, r:52, color:"#EA580C",
+    { id:"9", layout:"side", side:"left", label:"9", x:540, y:2000, r:52, color:"#EA580C",
       title:"HBM · PIM · CXL", cat:"AI 반도체 · Memory Wall 돌파",
       sub:["HBM(대역폭) · PIM(근접연산)","CXL(메모리 풀링·캐시 일관성)"],
       desc:"8번 Memory Wall(CPU>RAM 병목)을 돌파하는 HW 3총사예요. 비싼 HBM을 vLLM(PagedAttention)으로 아껴 써(VRAM 낭비 <4%) → AIDC의 전력·냉각·비용(Perf/W)을 아낀다!",
@@ -757,15 +757,47 @@ const INITIAL = {
       desc:"보고(#66 MLLM) 예측한(#393 월드 모델) 결과를 실제 물리적 행동(Action Token)으로 연결하는 체화 AI예요. 원격조작·시범 데이터(#445)와 로봇 파운데이션 모델(#447: RT-2·GR00T·OpenVLA)이 핵심이에요.",
       chips:["뷔·월드모델·이·심","Embodied AI","V+L+A","Action Tokenization","GR00T·OpenVLA·RT-2"],
       topics:[{n:114,label:"#114 Physical AI·VLA"},{n:447,label:"#447 로봇 기반 모델"},{n:445,label:"#445 시범 데이터"}] },
+    { id:"sim2real", layout:"right", label:"S2R", x:1900, y:3010, r:40, color:"#F59E0B",
+      title:"#449 Sim-to-Real · Domain Randomization", cat:"가상→현실 전이 · Reality Gap 축소",
+      sub:["가상 학습 → 현실 적용","Reality Gap ↔ Domain Randomization"],
+      desc:"시뮬레이션(Isaac Sim 등)에서 수백만 번 학습한 정책을 실제 로봇·차량에 전이하는 기법이에요. 가상과 현실의 격차(Reality Gap: 조명·마찰·질감·무게·센서 잡음)를 무작위화로 줄이는 Domain Randomization이 핵심이에요.",
+      chips:["Sim-to-Real","Reality Gap","Domain Randomization","Isaac Sim","강화학습·로봇"],
+      topics:[{n:449,label:"#449 Sim-to-Real · Domain Randomization"},{n:114,label:"#114 Physical AI·VLA"}] },
     { id:"mllm4", layout:"top", tsize:18, label:"SDR", x:2290, y:2700, r:42, color:"#10B981",
-      title:"SDR · 현실 응용 확장", cat:"SDx 로봇 · 자율주행 · 감성 AI",
-      sub:["#340 SDR(ROS 2·OTA) · #95 다크팩토리","#339 로보택시 · #338 안경 · #458 정서AI"],
-      desc:"표준 모듈 HW 위에 SW·AI(OTA)로 기능을 바꾸는 소프트웨어 정의 로봇(#340 SDR)과, 이를 활용한 다크팩토리(#95)·로보택시(#339)·AI 스마트안경(#338)·정서 AI(#458★) 응용 생태계예요! 오른쪽 OT 설비 통신은 #173 OPC UA (IEC 62541)로 이어져요.",
-      chips:["#340 SDR (ROS 2·OTA)","#95 다크 팩토리","#339 로보택시","#338 AI 스마트안경","#458★ 정서 AI","→ #173 OPC UA"],
-      topics:[{n:340,label:"#340 SDR"},{n:95,label:"#95 다크 팩토리"},{n:339,label:"#339 로보택시"},{n:338,label:"#338 AI 스마트안경"},{n:458,label:"#458★ 정서 AI"},{n:173,label:"#173 OPC UA (IEC 62541)"}] },
+      title:"#340 SDR (ROS 2 · OTA)", cat:"SDx 로봇 → 4대 응용 분기",
+      sub:["SDx · ROS 2 · OTA","→ 4대 응용 분기"],
+      desc:"표준 모듈 HW 위에 SW·AI(OTA)로 기능을 바꾸는 소프트웨어 정의 로봇(#340 SDR)이에요. 로봇 SW 플랫폼 ROS 2(DDS), AI 파운데이션·VLA, 디지털 트윈, OTA로 기능을 갱신하며 오른쪽·아래로 #95 다크 팩토리 · #339 로보택시 · #338 AI 스마트안경 · #458★ 정서 인공지능 4대 응용으로 이어져요. 다크 팩토리 OT 설비 통신은 #173 OPC UA (IEC 62541)로 이어집니다.",
+      chips:["#340 SDR (ROS 2·OTA)","SDx·모듈형 HW","ROS 2 (DDS)","VLA·디지털 트윈","OTA","응용: 다크팩토리·로보택시·안경·정서AI"],
+      topics:[{n:340,label:"#340 SDR"},{n:95,label:"#95 다크 팩토리"},{n:339,label:"#339 로보택시"},{n:338,label:"#338 AI 스마트안경"},{n:458,label:"#458★ 정서 인공지능"},{n:173,label:"#173 OPC UA (IEC 62541)"}] },
 
-    /* ===== SDR · 다크 팩토리 → OT 설비 통신 #173 OPC UA (IEC 62541) ===== */
-    { id:"opcua", layout:"top", tsize:18, label:"OPC", x:2700, y:2700, r:34, color:"#0F766E",
+    /* ===== #340 SDR → 4대 응용 분기 (다크 팩토리 → #173 OPC UA) ===== */
+    { id:"app-dark", layout:"right", label:"DF", x:2720, y:2700, r:34, color:"#F97316",
+      title:"#95 다크 팩토리", cat:"SDR 응용 · 완전 무인 제조",
+      sub:["완전 무인화 스마트 제조"],
+      desc:"라이트아웃(Lights-out) 제조 — 조명 없이 24시간 설계·생산·검사·물류를 무인 수행하는 디지털 트윈·CPS 기반 완전 무인 제조예요. 기술 스택은 트·비·로·자(디지털 트윈 · AI 비전 검사 · 로봇·AMR/AGV · 자율복구)이고, 과제는 대규모 투자 · OPC UA·TSN 표준화 · OT 보안(IEC 62443)이에요. 오른쪽 OT 설비 통신은 #173 OPC UA로 이어져요.",
+      chips:["라이트아웃(Lights-out)","트·비·로·자","디지털 트윈·CPS","AI 비전 검사·AMR/AGV","OPC UA·TSN·IEC 62443"],
+      topics:[{n:95,label:"#95 다크 팩토리"}] },
+    { id:"app-taxi", layout:"right", label:"RT", x:2720, y:2820, r:34, color:"#3B82F6",
+      title:"#339 로보택시", cat:"SDR 응용 · 레벨4 무인 운송",
+      sub:["레벨4 무인 운송 · SDV"],
+      desc:"ODD(운행 설계 영역) 안에서 레벨4 자율주행 차량으로 승객을 무인 운송하는 서비스예요. 인·판·제·관(인지 카메라·라이다·레이다, 판단 자율주행 AI·BEV·엔드투엔드, 제어 차량 플랫폼, 원격 관제·MRM)이 핵심이고, SDV처럼 OTA로 모델을 갱신해요.",
+      chips:["레벨4·ODD","인·판·제·관","카메라·라이다·레이다 퓨전","원격 관제·MRM","SDV·OTA"],
+      topics:[{n:339,label:"#339 로보택시"}] },
+    { id:"app-glass", layout:"right", label:"SG", x:2720, y:2940, r:34, color:"#A855F7",
+      title:"#338 AI 스마트안경", cat:"SDR 응용 · 멀티모달 웨어러블",
+      sub:["멀티모달·경량 웨어러블"],
+      desc:"안경 형태에 카메라·마이크·IMU·디스플레이·NPU를 넣어 시각·음성 멀티모달 AI를 손을 쓰지 않고 제공하는 착용형 단말이에요. 광·연·컴·센·배·보(도파관·마이크로LED, Wi-Fi·BT·5G, 저전력 SoC·NPU, 센서, 배터리·경량화, 촬영 프라이버시)가 기술요소이고, 온디바이스 소형 모델과 클라우드 LLM이 협업해요.",
+      chips:["도파관·마이크로LED","저전력 SoC·NPU","온디바이스·클라우드 AI","광·연·컴·센·배·보","촬영 프라이버시"],
+      topics:[{n:338,label:"#338 AI 스마트안경"}] },
+    { id:"app-aff", layout:"right", label:"AF", x:2720, y:3060, r:34, color:"#EC4899",
+      title:"#458★ 정서 인공지능", cat:"SDR 응용 · 정서 인식·공감형 AI",
+      sub:["FER·SER·생체 · 공감형 AI"],
+      desc:"표정(FER)·음성(SER)·텍스트·생체신호(HRV·EDA)를 멀티모달로 융합해 감정을 읽고 공감형 응답을 생성하는 정서 인공지능(Affective AI)이에요. 감정 모델은 Ekman 6대 감정(범주형)과 Valence-Arousal(차원형)이고, EU AI Act는 직장·교육 감정 인식을 금지해요.",
+      chips:["FER·SER·생체신호","Ekman 6대 감정","Valence-Arousal","공감형 응답","EU AI Act 금지"],
+      topics:[{n:458,label:"#458★ 정서 인공지능"}] },
+
+    /* ===== #95 다크 팩토리 → OT 설비 통신 #173 OPC UA (IEC 62541) ===== */
+    { id:"opcua", layout:"right", label:"OPC", x:3120, y:2920, r:34, color:"#0F766E",
       title:"#173 OPC UA (IEC 62541)", cat:"산업용(OT) 표준 통신 규격",
       sub:["정보 모델 · X.509 상호 인증","Client-Server · Pub/Sub (TCP 4840)"],
       desc:"스마트팩토리·로봇·전력 등 이기종 설비 간 상호운용성을 보장하는 산업용(OT) 표준 통신 규격(IEC 62541)이에요. OPC Classic(COM/DCOM)의 한계를 넘어 ① 정보 모델·Companion Spec(상호운용성) ② Client-Server + Pub/Sub(MQTT·UDP) ③ X.509 상호 인증·SecurityPolicy(보안) 3대 축을 내장해요.",
@@ -780,8 +812,8 @@ const INITIAL = {
     { id:"e-45", from:"4", to:"5", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-56", from:"5", to:"6", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-67", from:"6", to:"7", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
-    { id:"e-78", from:"7", to:"8", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
-    { id:"e-89", from:"8", to:"9", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-78", from:"7", to:"8", color:"edge", width:5, dash:[12,9], arrows:"end", label:"메모리 격리 · 주소 변환(MMU)\n엔클레이브 암호화 메모리 → CPU·메모리 구조", bend:0, lx:0, ly:0 },
+    { id:"e-89", from:"8", to:"9", color:"edge", width:5, dash:[12,9], arrows:"end", label:"연산 ≫ 메모리 속도 (병목 해소)\nL1·L2·L3로 부족한 AI 데이터 → HBM(차선↑)·PIM(내부연산)·CXL(공유)", bend:0, lx:-232, ly:0 },
 
     { id:"e-1br", from:"1", to:"br1", color:"line", width:3.5, dash:[7,7], arrows:"none", label:"", bend:0, lx:0, ly:0 },
     { id:"e-7br", from:"7", to:"br7", color:"line", width:3.5, dash:[7,7], arrows:"none", label:"", bend:0, lx:0, ly:0 },
@@ -811,7 +843,12 @@ const INITIAL = {
     { id:"e-mllm12", from:"mllm1", to:"mllm2", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-mllm23", from:"mllm2", to:"mllm3", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-mllm34", from:"mllm3", to:"mllm4", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
-    { id:"e-mllm4-opc", from:"mllm4", to:"opcua", color:"#0F766E", width:3.5, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-mllm3-s2r", from:"mllm3", to:"sim2real", color:"#F59E0B", width:3.5, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-mllm4-dark", from:"mllm4", to:"app-dark", color:"#10B981", width:3.5, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-mllm4-taxi", from:"mllm4", to:"app-taxi", color:"#10B981", width:3.5, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-mllm4-glass", from:"mllm4", to:"app-glass", color:"#10B981", width:3.5, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-mllm4-aff", from:"mllm4", to:"app-aff", color:"#10B981", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-dark-opc", from:"app-dark", to:"opcua", color:"#0F766E", width:3.5, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
 
     /* ===== #04 AI TRiSM (Sec 기둥) → AISec 연계 점선 화살표 ===== */
     { id:"e-3-aisec", from:"3", to:"aisec", color:"#1D4ED8", width:4, dash:[9,7], arrows:"end", label:"Sec → AISec", bend:0, lx:0, ly:0 },
@@ -846,7 +883,7 @@ const INITIAL = {
     { id:"b-llm", x:2430, y:66, w:820, h:34, color:"#EA580C", text:"⚠️ OWASP LLM Top 10 · 2026.08 개정: 프·민·과·공·오 / 무·잘·숨·벡·부" },
     { id:"b-net", x:1060, y:1806, w:990, h:34, color:"#2563EB", text:"🌐 AIDC → 네트워크 대계보 (거리순: 칩 안 cm → DC 안 m → 지상 무선 → 우주망)" },
     { id:"b-ai", x:1060, y:2212, w:1570, h:34, color:"#D97706", text:"🧠 #366 AI Factory 내부 파이프라인 (① 데이터 → ② 학습 → ③ 정렬 → ④ 경량화 → ⑤ 추론 → ⑥ 평가 ↺ Flywheel)" },
-    { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → SDR·응용(#340)" }
+    { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → Sim-to-Real(#449) → SDR(#340) → 응용 4종" }
   ],
   texts: [
     { id:"t-next", x:540, y:2120, size:19, anchor:"middle", color:"dim", text:"+ 다음 척추 토픽 계속 연결 중…" }
@@ -864,10 +901,24 @@ const GROUPS = {
   spine: ['1','2','3','4','5','6','7','8','9','br1','br7'],
   net: ['net1','net2','net3','net4'],
   ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6'],
-  mllm: ['mllm1','mllm2','mllm3','mllm4','opcua'],
+  mllm: ['mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','opcua'],
   aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357'],
   llm: ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10']
 };
+/* 초기값에 들어간 새 구역 — 저장본에 없으면 "⋯ → 초기값 복원" 안내에 동적으로 표시 */
+const FEATURES = [
+  { name:'AISec', ids:['aisec'] },
+  { name:'LLM Top 10', ids:['llm01'] },
+  { name:'Sim-to-Real·SDR 응용 4종', ids:['sim2real','app-dark','app-taxi','app-glass','app-aff'] }
+];
+function missingFeatureNames(nodes) {
+  const has = new Set((nodes || []).map(function (n) { return n && String(n.id); }));
+  return FEATURES.filter(function (f) { return f.ids.some(function (id) { return !has.has(id); }); }).map(function (f) { return f.name; });
+}
+function allFeatureNames(nodes) {
+  const has = new Set((nodes || []).map(function (n) { return n && String(n.id); }));
+  return FEATURES.filter(function (f) { return f.ids.every(function (id) { return has.has(id); }); }).map(function (f) { return f.name; });
+}
 
 const $ = (id) => document.getElementById(id);
 const topbar = $('topbar'), stage = $('stage'), svg = $('mapSvg'), viewport = $('viewport');
@@ -1089,7 +1140,7 @@ const EMPHASIS_EDGES = new Set([
   'e-153-llmg1', 'e-153-llmg2',
   'e-lg1-01', 'e-lg1-02', 'e-lg1-03', 'e-lg1-04', 'e-lg1-05',
   'e-lg2-06', 'e-lg2-07', 'e-lg2-08', 'e-lg2-09', 'e-lg2-10',
-  'e-mllm4-opc'
+  'e-mllm3-s2r', 'e-mllm4-dark', 'e-mllm4-taxi', 'e-mllm4-glass', 'e-mllm4-aff', 'e-dark-opc'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
@@ -1651,7 +1702,9 @@ function saveNewNode() {
 
 function openMenuSheet() {
   $('mnStatus').textContent = '노드 ' + S.nodes.length + ' · 선 ' + S.edges.length + ' · 자동 저장 (이 브라우저)';
-  $('mnConfirmText').textContent = '처음 상태(노드 ' + normalize(JSON.parse(JSON.stringify(INITIAL))).nodes.length + '개)로 되돌릴까요? 내 저장본이 지워져요.';
+  const initNodes = normalize(JSON.parse(JSON.stringify(INITIAL))).nodes;
+  const initFeats = FEATURES.filter(function (f) { return f.ids.every(function (id) { return initNodes.some(function (n) { return n.id === id; }); }); }).map(function (f) { return f.name; });
+  $('mnConfirmText').textContent = '처음 상태(노드 ' + initNodes.length + '개' + (initFeats.length ? ' · ' + initFeats.join('·') + ' 포함' : '') + ')로 되돌릴까요? 내 저장본이 지워져요.';
   $('mnConfirm').hidden = true;
   openSheet('menu');
 }
@@ -1684,7 +1737,7 @@ function doReset() {
   saveState();
   render();
   fitAll();
-  toast('초기값으로 복원했어요 (↶ 되돌리기 가능)');
+  toast('초기값으로 복원했어요' + (allFeatureNames(init.nodes).length ? ' · ' + allFeatureNames(init.nodes).join('·') + ' 반영' : '') + ' (↶ 되돌리기 가능)');
 }
 
 function exportJSON() {
@@ -1878,9 +1931,8 @@ function init() {
   syncTop();
   initialView();
   if (saved) {
-    const hasLLM = saved.nodes.some(function (n) { return n && String(n.id) === 'llm01'; });
-    const hasAisec = saved.nodes.some(function (n) { return n && String(n.id) === 'aisec'; });
-    toast(hasLLM ? '저장해 둔 편집본을 불러왔어요' : (hasAisec ? '저장본을 불러왔어요 · 새 LLM Top 10은 ⋯ → 초기값 복원에서' : '저장본을 불러왔어요 · 새 AISec·LLM Top 10은 ⋯ → 초기값 복원에서'));
+    const miss = missingFeatureNames(saved.nodes);
+    toast(miss.length ? ('저장본을 불러왔어요 · 새 ' + miss.join('·') + '은 ⋯ → 초기값 복원에서') : '저장해 둔 편집본을 불러왔어요');
   }
   if (window.ResizeObserver) { try { new ResizeObserver(syncTop).observe(topbar); } catch (e) {} }
   window.addEventListener('resize', syncTop);
