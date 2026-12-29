@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+<title>ITPE 빅 흐름도 — 인터랙티브 에디터</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-sub: #f6f8fc;
+    --ink: #1e293b;
+    --ink-sub: #475569;
+    --ink-dim: #94a3b8;
+    --line: #cbd5e1;
+    --edge: #475569;
+    --card: #ffffff;
+    --card-border: #e2e8f0;
+    --hub: #f2672e;
+    --chip-bg: #f1f5f9;
+    --accent: #2563eb;
+    --danger: #e11d48;
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    --top: 104px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --bg-sub: #1e293b;
+      --ink: #f1f5f9;
+      --ink-sub: #cbd5e1;
+      --ink-dim: #64748b;
+      --line: #334155;
+      --edge: #94a3b8;
+      --card: #1e293b;
+      --card-border: #334155;
+      --chip-bg: #334155;
+      --accent: #60a5fa;
+      --danger: #fb7185;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  button { touch-action: manipulation; }
+  [hidden] { display: none !important; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--bg); color: var(--ink);
+    overflow: hidden;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    display: flex; flex-direction: column; gap: 7px;
+    padding: calc(7px + env(safe-area-inset-top)) 10px 8px;
+    background: color-mix(in srgb, var(--bg) 93%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .topbar-row1 { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+  .brand { min-width: 0; flex: 1; }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand .sub { font-size: 11px; color: var(--ink-sub); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .actions { display: flex; gap: 5px; flex-shrink: 0; }
+  .icon-btn {
+    min-width: 36px; height: 34px; padding: 0 9px;
+    border-radius: 10px; border: 1px solid var(--card-border);
+    background: var(--card); color: var(--ink);
+    font-size: 13px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    white-space: nowrap;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .icon-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); }
+  @media (max-width: 460px) {
+    .icon-btn { padding: 0 8px; font-size: 12.5px; }
+    .icon-btn .long { display: none; }
+  }
+  .chipbar {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; min-width: 0; padding-bottom: 1px; touch-action: pan-x;
+  }
+  .chipbar::-webkit-scrollbar { display: none; }
+  .jump-chip {
+    flex-shrink: 0; height: 30px; padding: 0 11px;
+    border-radius: 99px; border: 1px solid var(--card-border);
+    background: var(--bg-sub); color: var(--ink);
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    white-space: nowrap;
+  }
+  .jump-chip:active { transform: scale(0.95); }
+
+  /* ---------- Stage ---------- */
+  #stage {
+    position: fixed; left: 0; right: 0; top: var(--top, 104px); bottom: 0;
+    touch-action: none; overflow: hidden;
+    cursor: grab;
+  }
+  #stage.grabbing { cursor: grabbing; }
+  #mapSvg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; touch-action: none; }
+  #mapSvg text {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  .node-g { cursor: pointer; }
+  .edge-label { cursor: pointer; }
+  .pulse-ring { animation: ringPulse 1.1s ease-in-out infinite; }
+  @keyframes ringPulse {
+    0%, 100% { stroke-width: 3; opacity: 1; }
+    50% { stroke-width: 9; opacity: 0.3; }
+  }
+
+  /* ---------- Floating bits ---------- */
+  .legend {
+    position: fixed; left: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20;
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 12px;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    border: 1px solid var(--card-border);
+    font-size: 11px; color: var(--ink-sub);
+    backdrop-filter: blur(8px); pointer-events: none; white-space: nowrap;
+  }
+  .zoom-pill {
+    position: fixed; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20;
+    display: flex; align-items: center; gap: 1px; padding: 3px; border-radius: 12px;
+    background: color-mix(in srgb, var(--card) 94%, transparent);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(8px);
+  }
+  .zoom-pill button {
+    width: 32px; height: 30px; border: 0; background: transparent; color: var(--ink);
+    font-size: 18px; font-weight: 800; border-radius: 9px; cursor: pointer; line-height: 1;
+  }
+  .zoom-pill button:active { background: var(--bg-sub); }
+  .zoom-pill .zv { min-width: 44px; font-size: 11px; font-weight: 800; color: var(--ink-sub); text-align: center; }
+
+  #hintBar {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    top: calc(var(--top, 104px) + 8px); z-index: 25;
+    display: none; align-items: center; gap: 8px;
+    padding: 7px 8px 7px 14px; border-radius: 14px;
+    background: var(--accent); color: #fff;
+    font-size: 12.5px; font-weight: 800;
+    box-shadow: var(--shadow); white-space: nowrap; max-width: calc(100vw - 16px);
+  }
+  #hintBar.show { display: flex; }
+  #hintBar button { border: 0; background: rgba(255, 255, 255, 0.24); color: #fff; border-radius: 9px; padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  #hintText { overflow: hidden; text-overflow: ellipsis; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 10px); z-index: 70;
+    background: #0f172a; color: #fff; padding: 9px 14px; border-radius: 12px;
+    font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s; max-width: calc(100vw - 24px); text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-color-scheme: dark) { #toast { background: #e2e8f0; color: #0f172a; } }
+
+  /* ---------- Bottom sheet ---------- */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(15, 23, 42, 0.42);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto;
+    -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain;
+    background: var(--card); color: var(--ink);
+    border-radius: 22px 22px 0 0;
+    padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow);
+    border: 1px solid var(--card-border);
+  }
+  .sheet-handle { width: 42px; height: 4px; border-radius: 99px; background: var(--line); margin: 0 auto 12px; }
+  .sheet-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .sheet-badge {
+    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 14px; padding: 0 3px; text-align: center;
+  }
+  .sheet-title { font-size: 17px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+  .sheet-cat { font-size: 12px; color: var(--ink-sub); margin-top: 2px; overflow-wrap: anywhere; }
+  .sheet-close {
+    margin-left: auto; width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
+    border: 1px solid var(--card-border); background: var(--bg-sub); color: var(--ink);
+    font-size: 17px; cursor: pointer;
+  }
+  .sheet-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+  .mm-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 7px 12px; border-radius: 10px;
+    background: #2563eb; color: #fff; text-decoration: none;
+    font-size: 12.5px; font-weight: 700;
+  }
+  .mm-link.alt { background: var(--bg-sub); color: var(--ink); border: 1px solid var(--card-border); }
+  .muted { color: var(--ink-dim); font-size: 12px; }
+
+  .fld { display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; min-width: 0; }
+  .fld > span { font-size: 11.5px; font-weight: 700; color: var(--ink-sub); }
+  .fld input, .fld textarea {
+    width: 100%; border: 1px solid var(--card-border); background: var(--bg-sub); color: var(--ink);
+    border-radius: 11px; padding: 9px 11px; font-size: 14px; font-family: inherit; outline: none;
+  }
+  .fld input:focus, .fld textarea:focus { border-color: var(--accent); }
+  .fld textarea { resize: vertical; min-height: 54px; line-height: 1.45; }
+  .fld-row { display: flex; gap: 8px; }
+  .fld-row .fld { flex: 1; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatch.on { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--card); }
+  .swatch-custom { width: 36px; height: 30px; padding: 0; border: 1px solid var(--card-border); border-radius: 9px; background: var(--bg-sub); cursor: pointer; }
+  .fld input.swatch-custom { width: 42px; height: 30px; padding: 1px 2px; border-radius: 9px; border: 1px solid var(--card-border); background: var(--bg-sub); }
+
+  .btn-row { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
+  .btn {
+    flex: 1 1 auto; min-height: 42px; padding: 0 12px; border-radius: 12px;
+    border: 1px solid var(--card-border); background: var(--bg-sub); color: var(--ink);
+    font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--card-border)); }
+  .btn.danger.solid { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .confirm-row {
+    margin-top: 8px; display: flex; gap: 7px; align-items: center;
+    padding: 9px 10px; border-radius: 12px;
+    background: color-mix(in srgb, var(--danger) 10%, var(--bg-sub));
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--card-border));
+  }
+  .confirm-row span { flex: 1; font-size: 12px; font-weight: 700; line-height: 1.4; }
+  .confirm-row .btn { flex: 0 0 auto; min-height: 36px; padding: 0 12px; }
+
+  .seg { display: flex; gap: 6px; }
+  .seg button {
+    flex: 1; height: 38px; border-radius: 10px; border: 1px solid var(--card-border);
+    background: var(--bg-sub); color: var(--ink); font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  .seg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 10px; }
+  .menu-btn {
+    min-height: 46px; padding: 8px 10px; border-radius: 12px;
+    border: 1px solid var(--card-border); background: var(--bg-sub); color: var(--ink);
+    font-size: 13px; font-weight: 800; cursor: pointer; text-align: left;
+  }
+  .menu-btn.danger { color: var(--danger); }
+  .how {
+    font-size: 12px; line-height: 1.8; color: var(--ink-sub);
+    background: var(--bg-sub); border-radius: 12px; padding: 10px 12px;
+    border: 1px solid var(--card-border);
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <div class="topbar-row1">
+    <div class="brand">
+      <h1>ITPE 빅 흐름도</h1>
+      <div class="sub">탭=편집 · 끌기=이동 · ✏️ 인터랙티브 에디터</div>
+    </div>
+    <div class="actions">
+      <button class="icon-btn primary" id="btnAddNode">＋ 노드<span class="long"> 추가</span></button>
+      <button class="icon-btn" id="btnConnect" aria-pressed="false">🔗 연결</button>
+      <button class="icon-btn" id="btnMenu" aria-label="저장 · 백업">⋯</button>
+    </div>
+  </div>
+  <div class="chipbar" id="chipbar">
+    <button class="jump-chip" data-jump="spine">1→9 척추</button>
+    <button class="jump-chip" data-jump="net">🌐 네트워크 4층</button>
+    <button class="jump-chip" data-jump="ai">🏭 AI Factory 6단</button>
+    <button class="jump-chip" data-jump="mllm">🎬 MLLM → SDR</button>
+    <button class="jump-chip" data-jump="fit">🔍 맞춤</button>
+  </div>
+</div>
+
+<div id="stage">
+  <svg id="mapSvg" xmlns="http://www.w3.org/2000/svg" aria-label="ITPE 빅 흐름도 캔버스">
+    <g id="viewport"></g>
+  </svg>
+</div>
+
+<div id="hintBar">
+  <span id="hintText">출발 노드를 탭하세요</span>
+  <button id="btnHintClose" type="button">종료</button>
+</div>
+
+<div class="legend" id="legend"><span id="status">노드 0 · 선 0</span></div>
+
+<div class="zoom-pill" id="zoomPill">
+  <button id="btnZoomOut" type="button" aria-label="축소">−</button>
+  <span class="zv" id="zoomVal">100%</span>
+  <button id="btnZoomIn" type="button" aria-label="확대">+</button>
+</div>
+
+<div id="toast" role="status"></div>
+
+<div class="sheet-backdrop" id="backdrop">
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+
+    <!-- ===== NODE SHEET ===== -->
+    <div class="sheet-body" id="sheet-node" hidden>
+      <div class="sheet-head">
+        <div class="sheet-badge" id="ndBadge">1</div>
+        <div style="min-width:0">
+          <div class="sheet-title" id="ndTitle">노드</div>
+          <div class="sheet-cat" id="ndCat"></div>
+        </div>
+        <button class="sheet-close" type="button" data-close aria-label="닫기">×</button>
+      </div>
+      <div class="sheet-links" id="ndLinks"></div>
+      <label class="fld"><span>제목</span><input id="ndTitleIn" type="text" autocomplete="off" /></label>
+      <label class="fld"><span>부제</span><input id="ndCatIn" type="text" autocomplete="off" /></label>
+      <label class="fld"><span>키워드 (쉼표로 구분)</span><input id="ndChipsIn" type="text" autocomplete="off" placeholder="예: HBM, PIM, CXL" /></label>
+      <div class="fld-row">
+        <label class="fld"><span>#topic= 번호 (쉼표)</span><input id="ndTopicsIn" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 148, 91" /></label>
+        <label class="fld"><span>원 라벨</span><input id="ndLabelIn" type="text" autocomplete="off" maxlength="8" /></label>
+      </div>
+      <label class="fld"><span>메모</span><textarea id="ndDescIn" rows="3"></textarea></label>
+      <div class="fld"><span>색상</span><div class="swatches" id="ndSwatches"></div></div>
+      <div class="btn-row">
+        <button class="btn primary" id="ndDone" type="button">완료</button>
+        <button class="btn" id="ndConnect" type="button">🔗 이 노드에서 연결</button>
+        <button class="btn danger" id="ndDelete" type="button">삭제</button>
+      </div>
+      <div class="confirm-row" id="ndConfirm" hidden>
+        <span id="ndConfirmText">삭제할까요?</span>
+        <button class="btn danger solid" id="ndConfirmYes" type="button">삭제</button>
+        <button class="btn" id="ndConfirmNo" type="button">취소</button>
+      </div>
+    </div>
+
+    <!-- ===== EDGE SHEET ===== -->
+    <div class="sheet-body" id="sheet-edge" hidden>
+      <div class="sheet-head">
+        <div class="sheet-badge" style="background:var(--accent)">⇢</div>
+        <div style="min-width:0">
+          <div class="sheet-title">연결선 편집</div>
+          <div class="sheet-cat" id="edWhere"></div>
+        </div>
+        <button class="sheet-close" type="button" data-close aria-label="닫기">×</button>
+      </div>
+      <label class="fld"><span>라벨 (줄바꿈으로 2줄까지)</span><textarea id="edLabelIn" rows="2" placeholder="예: HBM 효율 극대화&#10;전력·냉각·비용↓"></textarea></label>
+      <div class="fld"><span>화살표 방향</span>
+        <div class="seg" id="edArrows">
+          <button type="button" data-v="end">→ 도착</button>
+          <button type="button" data-v="both">↔ 양방향</button>
+          <button type="button" data-v="none">― 없음</button>
+        </div>
+      </div>
+      <div class="fld"><span>색상</span><div class="swatches" id="edSwatches"></div></div>
+      <div class="btn-row">
+        <button class="btn primary" id="edDone" type="button">완료</button>
+        <button class="btn danger" id="edDelete" type="button">삭제</button>
+      </div>
+      <div class="confirm-row" id="edConfirm" hidden>
+        <span>이 연결선을 삭제할까요?</span>
+        <button class="btn danger solid" id="edConfirmYes" type="button">삭제</button>
+        <button class="btn" id="edConfirmNo" type="button">취소</button>
+      </div>
+    </div>
+
+    <!-- ===== ADD NODE SHEET ===== -->
+    <div class="sheet-body" id="sheet-add" hidden>
+      <div class="sheet-head">
+        <div class="sheet-badge" style="background:var(--accent)">＋</div>
+        <div style="min-width:0">
+          <div class="sheet-title">노드 추가</div>
+          <div class="sheet-cat">지금 보고 있는 화면 가운데에 새 동그라미가 생겨요</div>
+        </div>
+        <button class="sheet-close" type="button" data-close aria-label="닫기">×</button>
+      </div>
+      <label class="fld"><span>제목 *</span><input id="addTitle" type="text" autocomplete="off" placeholder="예: #148 vLLM" /></label>
+      <label class="fld"><span>부제</span><input id="addCat" type="text" autocomplete="off" placeholder="예: LLM 서빙 엔진" /></label>
+      <div class="fld-row">
+        <label class="fld"><span>#topic= 번호</span><input id="addTopic" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 148" /></label>
+        <label class="fld"><span>원 라벨 (선택)</span><input id="addLabel" type="text" autocomplete="off" maxlength="8" placeholder="자동" /></label>
+      </div>
+      <label class="fld"><span>키워드 (쉼표)</span><input id="addChips" type="text" autocomplete="off" /></label>
+      <label class="fld"><span>메모</span><textarea id="addDesc" rows="2"></textarea></label>
+      <div class="fld"><span>색상</span><div class="swatches" id="addSwatches"></div></div>
+      <div class="btn-row">
+        <button class="btn primary" id="addSave" type="button">추가</button>
+        <button class="btn" type="button" data-close>취소</button>
+      </div>
+    </div>
+
+    <!-- ===== MENU SHEET ===== -->
+    <div class="sheet-body" id="sheet-menu" hidden>
+      <div class="sheet-head">
+        <div class="sheet-badge" style="background:var(--chip-bg);color:var(--ink)">⋯</div>
+        <div style="min-width:0">
+          <div class="sheet-title">저장 · 백업</div>
+          <div class="sheet-cat" id="mnStatus">자동 저장 · 이 브라우저</div>
+        </div>
+        <button class="sheet-close" type="button" data-close aria-label="닫기">×</button>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-btn" id="mnExport" type="button">⬇️ JSON 내보내기</button>
+        <button class="menu-btn" id="mnImport" type="button">⬆️ JSON 불러오기</button>
+        <button class="menu-btn" id="mnPng" type="button">🖼️ PNG 이미지 저장</button>
+        <button class="menu-btn" id="mnUndo" type="button">↶ 되돌리기</button>
+        <button class="menu-btn danger" id="mnReset" type="button">♻️ 초기값 복원</button>
+      </div>
+      <div class="confirm-row" id="mnConfirm" hidden>
+        <span id="mnConfirmText">처음 상태(노드 27개)로 되돌릴까요? 내 저장본이 지워져요.</span>
+        <button class="btn danger solid" id="mnConfirmYes" type="button">복원</button>
+        <button class="btn" id="mnConfirmNo" type="button">취소</button>
+      </div>
+      <div class="how">
+        <b>사용법</b><br />
+        • 원 <b>끌기</b> → 자유 이동 &nbsp;·&nbsp; 원 <b>탭</b> → 제목·메모·딥링크 편집 / 삭제<br />
+        • <b>🔗 연결</b> 켜고 출발 원 → 도착 원 탭 → 점선 화살표 생성 (라벨 입력)<br />
+        • <b>선·라벨 탭</b> → 라벨·화살표·색 수정 / 삭제<br />
+        • 빈 곳 <b>드래그</b> → 화면 이동 &nbsp;·&nbsp; <b>휠 / 핀치</b> → 확대·축소<br />
+        • 모든 변경은 이 브라우저에 <b>자동 저장</b>돼요 (JSON으로 백업 가능)
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".json,application/json" hidden />
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+ *  초기 데이터 — work/itpe-big-map/index.html 의 노드·연결선을 그대로 탑재
+ * ===================================================================== */
+const DOTS = [
+  [80,140,8,"#62C2B0"],[1010,180,10,"#62C2B0"],[140,470,7,"#FBBF24"],[980,620,9,"#C026D3"],
+  [95,910,11,"#62C2B0"],[965,1030,8,"#FBBF24"],[130,1360,9,"#62C2B0"],[1005,1460,12,"#62C2B0"],
+  [120,1760,8,"#C026D3"],[1180,1760,9,"#0EA5E9"],[1540,1740,7,"#7C3AED"],[1880,1760,8,"#2563EB"],
+  [1240,2130,8,"#62C2B0"],[1650,2120,9,"#FBBF24"],[2040,2110,10,"#0EA5E9"]
+];
+
+const INITIAL = {
+  version: 1,
+  nodes: [
+    { id:"hub", layout:"hub", hub:true, label:"ITPE BIG", x:540, y:120, r:92, color:"#F2672E",
+      title:"ITPE BIG\nFLOW", cat:"빅 흐름도 시작", sub:["1 → 9 + 🌐"],
+      desc:"빅 흐름도의 출발점이에요. 1번(#24 AI 기본법)에서 9번(HBM·PIM·CXL)까지 세로 척추가 이어지고, 오른쪽으로 네트워크 4층·AI Factory 6단·MLLM 진화 계보가 뻗어나가요. 원을 탭해 제목·메모를 고치거나 끌어서 옮길 수 있어요.",
+      chips:[], topics:[] },
+
+    { id:"1", layout:"side", side:"left", label:"1", x:540, y:340, r:52, color:"#5BC0AF",
+      title:"#24 AI 기본법", cat:"법 · 규제 (Why)",
+      sub:["#324 고영향 AI","진·신·투·안·책 · 제31·32·34조"],
+      desc:"AI 산업 진흥(진)과 신뢰 기반 규제(신)의 양대 축을 정한 기본법이에요. 그 안의 핵심 규제 대상이 #324 고영향 AI(10개 영역·확인 30일·6대 조치·영향평가·5년 보관)예요.",
+      chips:["진·신·투·안·책","제31조 투명성","제32조 안전성","제34조 책무","5년 보관"],
+      topics:[{n:24,label:"#24 AI 기본법"},{n:324,label:"#324 고영향 AI"}] },
+    { id:"2", layout:"side", side:"right", label:"2", x:540, y:540, r:52, color:"#B5179E",
+      title:"표준 · 인증", cat:"표준 · 인증 (What)",
+      sub:["#44 ISO 42001 (조직 인증)","‖ #307 AI RMF · TTA CAT"],
+      desc:"법적 책무를 실제 조직 체계와 제품 인증으로 구체화해요. ISO/IEC 42001(AIMS)은 조직 경영시스템 인증, NIST AI RMF와 TTA CAT은 위험관리·제품 신뢰성 인증이에요.",
+      chips:["ISO/IEC 42001","AIMS (HS·PDCA)","위·영·투·책","NIST AI RMF","G·M·M·M","TTA CAT"],
+      topics:[{n:44,label:"#44 ISO/IEC 42001"},{n:307,label:"#307 AI RMF·CAT"}] },
+    { id:"3", layout:"side", side:"left", label:"3", x:540, y:740, r:52, color:"#F5B800",
+      title:"#04 AI TRiSM", cat:"기술 · 실행 (How)",
+      sub:["X:#51 · M:#292 · Sec:#293 · 프","실시간 운영 로그 생성"],
+      desc:"표준을 현장에서 매일 돌리는 기술 프레임워크예요. 4대 기둥(X·M·Sec·프)이 병렬로 돌아가면서 실시간 운영 로그를 만들어 4단계(SIEM·SOAR·증적)로 넘겨요.",
+      chips:["X·M·Sec·프","X=#51 XAI (리·샤·L·G)","M=#292 MLOps","Sec=#293 레드팀","프=AI DLP·비식별화"],
+      topics:[{n:4,label:"#04 AI TRiSM"},{n:51,label:"#51 XAI"},{n:292,label:"#292 MLOps"},{n:293,label:"#293 레드팀"}] },
+    { id:"4", layout:"side", side:"right", label:"4", x:540, y:940, r:52, color:"#B5179E",
+      title:"#357 AI-SOC", cat:"로그 · 관제 · 증적 (Act)",
+      sub:["Sec·프 → SIEM·SOAR 자동대응","‖ X·M → WORM 5년 증적"],
+      desc:"AI TRiSM에서 나온 로그는 2갈래로 흘러가요. 보안 로그(Sec·프)는 SIEM·SOAR를 거쳐 AI-SOC가 실시간 대응하고, 설명·성능 로그(X·M)는 WORM 저장소에 5년간 감사 증적으로 보관해요.",
+      chips:["SIEM 상관분석","SOAR 자동대응","AI-SOC (LLM·Agent)","MTTD·MTTR↓","WORM 5년 보관"],
+      topics:[{n:357,label:"#357 AI-SOC"},{n:41,label:"#41 SOAR"}] },
+    { id:"5", layout:"side", side:"left", label:"5", x:540, y:1140, r:52, color:"#E11D48",
+      title:"위협 · 방어", cat:"AI Agent 보안",
+      sub:["#78 프롬프트 인젝션","#136 Agent ID · JIT · HITL"],
+      desc:"AI-SOC가 AI Agent로 자동 차단·격리하다 보니, 악성 로그 속에 숨은 간접 프롬프트 인젝션으로 Agent가 하이재킹당할 위험이 커져요. Agent ID · 1회성 최소 권한(JIT) · 사람 승인(HITL)으로 막아요.",
+      chips:["간접 프롬프트 인젝션","Agent ID (#136)","JIT 최소 권한","HITL 사람 승인"],
+      topics:[{n:78,label:"#78 프롬프트 인젝션"},{n:136,label:"#136 Agent ID"}] },
+    { id:"6", layout:"side", side:"right", label:"6", x:540, y:1340, r:52, color:"#4F46E5",
+      title:"#21 제로 트러스트", cat:"보안 원칙 (관리·기술)",
+      sub:["침 (Assume Breach) · 최 (JIT)","검 (Verify Explicitly)"],
+      desc:"기술적(핵심: PEP·PA·PE·mTLS·JIT)과 관리적(침해 가정 정책·감사)에 걸친 보안 철학이에요. AI Agent와 내부망조차 절대 믿지 않고 매 요청을 검증해요.",
+      chips:["침·최·검","PEP·PA·PE","mTLS","마이크로 세그멘테이션","기술+관리"],
+      topics:[{n:21,label:"#21 제로 트러스트"}] },
+    { id:"7", layout:"side", side:"left", label:"7", x:540, y:1540, r:52, color:"#06B6D4",
+      title:"FIDO2 → TEE", cat:"단말 인증 · 하드웨어 격리",
+      sub:["패스키·생체 (피싱 저항성 MFA)","TrustZone·SGX·TDX ‖ TPM·SE"],
+      desc:"제로 트러스트 '검(명시적 검증)'의 대표 구현체가 FIDO2(패스키·생체인증)예요. 생체정보·개인키는 서버로 안 가고 CPU 안 비밀 금고(TEE · Enclave)에 격리해 OS가 해킹돼도 못 읽게 막아요.",
+      chips:["FIDO2 (WebAuthn·CTAP2)","피싱 저항성 MFA","TEE (TrustZone·SGX·TDX·SEV)","TPM·SE","기밀 컴퓨팅"],
+      topics:[{n:186,label:"#186 PET (TEE)"}] },
+    { id:"8", layout:"side", side:"left", label:"8", x:540, y:1740, r:52, color:"#059669",
+      title:"CA/OS 바닥", cat:"CPU ‖ 가상메모리 · 스래싱",
+      sub:["#363 CPU 스케줄링 · Memory Wall","페이지 교체(피·오·루·엘·클) → 스래싱"],
+      desc:"TEE가 돌아가는 무대인 CPU(시간 배정: 비선점 미용실 의자 vs 선점 10분 게임기)와 메모리 계층(레지스터↔L1~L3↔RAM↔SSD)이에요. 페이지 부재가 폭증하면 교체만 반복하는 스래싱에 빠져요.",
+      chips:["비선점 vs 선점","L1·L2·L3 캐시","Memory Wall","피·오·루·엘·클","스래싱","워킹셋·PFF"],
+      topics:[{n:363,label:"#363 CPU 스케줄링"},{n:148,label:"#148 vLLM·PagedAttention"}] },
+    { id:"9", layout:"side", side:"left", label:"9", x:540, y:1940, r:52, color:"#EA580C",
+      title:"HBM · PIM · CXL", cat:"AI 반도체 · Memory Wall 돌파",
+      sub:["HBM(대역폭) · PIM(근접연산)","CXL(메모리 풀링·캐시 일관성)"],
+      desc:"8번 Memory Wall(CPU>RAM 병목)을 돌파하는 HW 3총사예요. 비싼 HBM을 vLLM(PagedAttention)으로 아껴 써(VRAM 낭비 <4%) → AIDC의 전력·냉각·비용(Perf/W)을 아낀다!",
+      chips:["HBM (TSV 수직적층)","PIM (Processing-in-Memory)","CXL (PCIe·캐시 일관성)","메모리 풀링","Memory Wall 돌파"],
+      topics:[{n:117,label:"#117 AI 반도체·AIDC"},{n:91,label:"#91 AIDC"}] },
+
+    { id:"br1", layout:"branch", branch:true, side:"right", label:"+", x:810, y:340, r:24, color:"#94A3B8",
+      title:"+ EU AI Act", cat:"EU AI 규제",
+      sub:["직장·교육 감정금지"],
+      desc:"EU AI Act는 AI 기본법에 대응하는 유럽의 AI 규제법이에요. 직장·교육 현장에서의 감정 인식 금지처럼 고위험·금지 AI를 폭넓게 다뤄요.",
+      chips:[], topics:[] },
+    { id:"br7", layout:"branch", branch:true, side:"left", label:"+", x:160, y:1540, r:24, color:"#94A3B8",
+      title:"+ 부채널 공격", cat:"하드웨어 보안 위협",
+      sub:["Meltdown · Spectre"],
+      desc:"TEE·CPU 안 비밀 금고를 겨냥하는 부채널 공격이에요. Meltdown(권한 검사 우회)과 Spectre(추론 실행 악용)처럼 실행 시간·전력·캐시 흔적을 통해 비밀을 엿봐요.",
+      chips:[], topics:[] },
+
+    { id:"vllm", layout:"top", tsize:14, label:"vLLM", x:810, y:1740, r:38, color:"#0D9488",
+      title:"#148 PagedAttention", cat:"가상메모리 페이징 → LLM 서빙 엔진", sub:[],
+      desc:"OS 가상메모리(virtual memory) 페이징 아이디어를 GPU KV Cache에 그대로 적용한 오픈소스 서빙 엔진이에요. 비싼 HBM VRAM 낭비(60~80%)를 4% 미만으로 줄여 AIDC의 전력·냉각·비용을 아껴줘요!",
+      chips:["페·블·연·카","Logical/Physical Block","Block Table","Continuous Batching","Copy-on-Write","VRAM <4%"],
+      topics:[{n:148,label:"#148 vLLM·PagedAttention"}] },
+    { id:"aidc", layout:"top", tsize:14, label:"AIDC", x:810, y:1940, r:44, color:"#0284C7",
+      title:"#91 고·액·올·디", cat:"AIDC (AI 데이터센터)", sub:[],
+      desc:"랙당 40~130kW 초고밀도 전력과 액체냉각(DLC·액침), All-Reduce 집합통신, DCI로 AI 학습·추론에 맞춘 전용 데이터센터예요. 오른쪽으로 거리순 4층 네트워크 대계보가 쭉 뻗어나가요!",
+      chips:["고·액·올·디","랙당 40~130kW","액침·DLC","All-Reduce","PUE 1.1대","DCI"],
+      topics:[{n:91,label:"#91 AIDC"},{n:367,label:"#367 AI Native Infra"},{n:366,label:"#366 AI Factory"}] },
+
+    { id:"net1", layout:"top", tsize:19, label:"①", x:1120, y:1940, r:42, color:"#2563EB",
+      title:"1. DC 내부 (Scale-Up/Out)", cat:"칩 안(cm) → 데이터센터 안(m)",
+      sub:["#430 RDMA·CPO · #429 네오클라우드","NVLink · InfiniBand · RoCE · All-Reduce"],
+      desc:"AIDC 안의 수많은 GPU/NPU를 초고속·초저지연으로 묶는 내부 인터커넥트 계층이에요. RDMA(InfiniBand·RoCE)로 CPU 개입을 없애고 CPO(공동패키징 광학)로 전력·지연을 획기적으로 줄여요.",
+      chips:["NVLink","RDMA","InfiniBand","RoCE","CPO(광학)","All-Reduce"],
+      topics:[{n:430,label:"#430 RDMA·CPO"},{n:429,label:"#429 네오클라우드"}] },
+    { id:"net2", layout:"top", tsize:19, label:"②", x:1410, y:1940, r:42, color:"#4F46E5",
+      title:"2. 제어 · 트래픽 (전송)", cat:"망 제어 · 품질 보장",
+      sub:["#68 SDN/NFV · #165 QoS · #178 큐잉","제어·데이터 분리 · 대·지·지·패 · LLQ"],
+      desc:"데이터센터 안팎으로 흐르는 트래픽을 소프트웨어로 제어하고 품질을 보장하는 계층이에요. SDN/NFV로 유연하게 분할하고 QoS(폴리싱·셰이핑)·큐잉(FIFO·WFQ·PQ·CBWFQ·LLQ)으로 지연을 통제해요.",
+      chips:["SDN/NFV","제·데·오","QoS (대·지·지·패)","폴리싱 vs 셰이핑","큐잉 (선·공·우·클)","LLQ"],
+      topics:[{n:68,label:"#68 SDN/NFV"},{n:165,label:"#165 QoS"},{n:178,label:"#178 큐잉"}] },
+    { id:"net3", layout:"top", tsize:19, label:"③", x:1700, y:1940, r:42, color:"#7C3AED",
+      title:"3. 기지국 · 근거리 무선", cat:"지상 무선 접속망",
+      sub:["#323 O-RAN · #164 슬라이싱","#156 이음5G · #166 Wi-Fi 7"],
+      desc:"지상 사용자·공장·로봇이 접속하는 개방형 무선 계층이에요. O-RAN(개·모·가·지·확), 5G 네트워크 슬라이싱(eMBB·URLLC·mMTC), 이음5G(UPF 분기), Wi-Fi 7(320MHz·4K-QAM·MLO)이 핵심이에요.",
+      chips:["O-RAN (개·모·가·지·확)","5G 슬라이싱","eMBB·URLLC·mMTC","이음5G (UPF)","Wi-Fi 7 (MLO)"],
+      topics:[{n:323,label:"#323 O-RAN"},{n:164,label:"#164 슬라이싱"},{n:156,label:"#156 이음5G"},{n:166,label:"#166 Wi-Fi 7"}] },
+    { id:"net4", layout:"top", tsize:19, label:"④", x:1990, y:1940, r:42, color:"#0EA5E9",
+      title:"4. 차세대 · 우주망", cat:"글로벌 초공간 연결",
+      sub:["#159 6G AI-Native · #129 LEO·NTN","#431 GSaaS (위성→지상국→클라우드)"],
+      desc:"지상망을 넘어 하늘과 우주까지 3차원으로 연결하는 차세대 계층이에요. 6G AI-Native(AI-RAN·자율 최적화), 저궤도 위성통신(LEO·3GPP NTN), 위성 클라우드 지상국(GSaaS)으로 사각지대를 없애요.",
+      chips:["6G AI-Native","AI-RAN","LEO (저궤도 위성)","3GPP NTN","GSaaS","TT&C"],
+      topics:[{n:159,label:"#159 6G"},{n:129,label:"#129 LEO·NTN"},{n:431,label:"#431 GSaaS"}] },
+
+    { id:"infra367", layout:"right", label:"SW", x:810, y:2145, r:40, color:"#0F766E",
+      title:"#367 AI Native Infra (연·플·망·DB)", cat:"AIDC 운영 SW 스택 (연·플·망·DB)",
+      sub:["K8s·Slurm · MLOps·LLMOps · 벡터DB"],
+      desc:"AIDC(물리 그릇) 위에 올리는 운영 SW 스택이에요. Computing(가속기 가상화) · Dev Platform(MLOps/LLMOps) · Network(고속망) · DBMS(벡터DB) 4대 축으로 AI 공장을 돌릴 준비를 마쳐요.",
+      chips:["연·플·망·DB","Computing (K8s·Slurm)","MLOps · LLMOps","Network (RDMA)","Vector DB"],
+      topics:[{n:367,label:"#367 AI Native Infra"},{n:292,label:"#292 MLOps"}] },
+    { id:"factory366", layout:"right", label:"공장", x:810, y:2345, r:42, color:"#D97706",
+      title:"#366 AI Factory", cat:"토큰 생산 · 지속 개선 (Flywheel)",
+      sub:["학습→추론→토큰 생산", "DP·TP·PP → vLLM → 피드백"],
+      desc:"데이터 투입(정제·합성·비식별) → 분산 학습(DP·TP·PP + All-Reduce) → 추론·서빙(#148 vLLM · 양자화 → 토큰 생산) → 운영 로그·평가·AI TRiSM 피드백(Flywheel)으로 계속 진화하는 생산 공장!",
+      chips:["데이터 정제·합성","분산학습 (DP·TP·PP)","All-Reduce","vLLM 추론·토큰","Flywheel 피드백"],
+      topics:[{n:366,label:"#366 AI Factory"},{n:148,label:"#148 vLLM"},{n:4,label:"#04 AI TRiSM"}] },
+
+    { id:"ai1", layout:"top", tsize:18, label:"①", x:1120, y:2345, r:38, color:"#0D9488",
+      title:"1. 데이터 준비", cat:"AI Factory · 입력 계층",
+      sub:["#79 합성 데이터 · #74 연합학습·DP","모델 붕괴 방지 · ε-DP"],
+      desc:"고품질 학습·적응 데이터를 확보하는 단계예요. 희소 데이터 보완과 모델 붕괴 방지를 위한 합성 데이터(#79), 원본 반출 없이 학습하는 연합학습·차분 프라이버시(#74)가 핵심이에요.",
+      chips:["합성 데이터","모델 붕괴 방지","연합학습 (FL)","차분 프라이버시 (ε-DP)"],
+      topics:[{n:79,label:"#79 합성 데이터"},{n:74,label:"#74 연합학습·DP"}] },
+    { id:"ai2", layout:"top", tsize:18, label:"②", x:1410, y:2345, r:38, color:"#059669",
+      title:"2. 학습 · 적응", cat:"AI Factory · 가중치 업데이트",
+      sub:["#38 파인튜닝 · #34 LoRA·QLoRA","#376·#456·#457 (순/역전파·Adam)"],
+      desc:"사전학습된 모델에 도메인 지식을 추가 학습하는 단계예요. Full Fine-Tuning 대신 Freeze + 저랭크 어댑터 + 4-bit 양자화를 쓰는 PEFT(LoRA·QLoRA)와 분산학습(DP·TP·PP)이 핵심이에요.",
+      chips:["Full vs PEFT","LoRA · QLoRA","순전파·역전파","경사하강법·Adam","DP·TP·PP"],
+      topics:[{n:38,label:"#38 LLM 파인튜닝"},{n:34,label:"#34 LoRA·QLoRA"},{n:376,label:"#376 순/역전파"},{n:456,label:"#456 경사하강법"},{n:457,label:"#457 최적화"}] },
+    { id:"ai3", layout:"top", tsize:18, label:"③", x:1700, y:2345, r:38, color:"#E11D48",
+      title:"3. 정렬 (Alignment)", cat:"AI Factory · 안전·선호도 정렬",
+      sub:["RLHF · DPO (선호도 정렬)","안전 가드레일 · #54 환각 완화"],
+      desc:"모델이 사람 의도와 안전 기준에 맞게 답하도록 정렬하는 단계예요. 보상 모델 기반 RLHF와 이를 단순화한 DPO로 선호도를 반영하고 가드레일·RAG(#54)로 환각을 억제해요.",
+      chips:["RLHF","DPO","가드레일","환각 완화"],
+      topics:[{n:38,label:"#38 RLHF·DPO"},{n:54,label:"#54 환각 완화"}] },
+    { id:"ai4", layout:"top", tsize:18, label:"④", x:1990, y:2345, r:38, color:"#D97706",
+      title:"4. 경량화 · 압축", cat:"AI Factory · 양·프·지",
+      sub:["#02 양자화·지식 증류·프루닝","#39 sLLM · #31 MoE"],
+      desc:"모델 크기와 추론 비용을 확 줄이는 핵심 단계예요. 양자화(PTQ/QAT · INT8/4) · 프루닝(가지치기) · 지식 증류(교사→학생) 3종과 Sparse 활성화(MoE)로 sLLM·온디바이스 AI에 올릴 수 있게 압축해요.",
+      chips:["양자화 (PTQ·QAT)","지식 증류 (교사→학생)","프루닝","#39 sLLM","#31 MoE"],
+      topics:[{n:2,label:"#02 양자화·지식증류"},{n:39,label:"#39 sLLM"},{n:31,label:"#31 MoE"}] },
+    { id:"ai5", layout:"top", tsize:18, label:"⑤", x:2280, y:2345, r:38, color:"#7C3AED",
+      title:"5. 추론 · 서빙 · 지표", cat:"AI Factory · 토큰 생산",
+      sub:["#148 vLLM · #120 투기적 디코딩","#56 온디바이스 · #305 TTFT·TPOT"],
+      desc:"압축·정렬된 모델을 실제 서비스로 돌리며 토큰을 생산하는 단계예요. vLLM(PagedAttention·연속 배칭), 투기적 디코딩(Draft→Target), 온디바이스 NPU, 그리고 추론 지표(TTFT·TPOT·Perf/W)로 최적화해요.",
+      chips:["#148 vLLM","투기적 디코딩","온디바이스 AI·NPU","TTFT · TPOT","Perf/W"],
+      topics:[{n:148,label:"#148 vLLM"},{n:120,label:"#120 투기적 디코딩"},{n:56,label:"#56 온디바이스 AI"},{n:305,label:"#305 추론 지표"}] },
+    { id:"ai6", layout:"top", tsize:18, label:"⑥", x:2570, y:2345, r:38, color:"#0284C7",
+      title:"6. 평가 · 피드백", cat:"AI Factory · Flywheel 환류",
+      sub:["#289 혼동행렬 <정재TP> · F1·ROC-AUC","RAGAS · LLM-as-a-Judge → 재학습"],
+      desc:"모델 품질을 검증해 다시 ① 데이터·재학습으로 되돌리는 폐루프(Flywheel) 단계예요. 전통 ML은 혼동행렬·정확도·정밀도·재현율·F1·PR/ROC-AUC(<정재TP>), LLM/RAG는 RAGAS(충실도·관련성·문맥정밀/재현)·LLM-as-a-Judge로 평가해요.",
+      chips:["<정재TP> 혼동행렬","정밀도·재현율·F1","PR/ROC-AUC","RAGAS","LLM-as-a-Judge","Flywheel"],
+      topics:[{n:289,label:"#289 모델 평가 지표"},{n:304,label:"#304 메타모픽 테스트"},{n:305,label:"#305 추론 지표"}] },
+
+    { id:"mllm1", layout:"top", tsize:18, label:"M", x:1120, y:2700, r:40, color:"#EC4899",
+      title:"MLLM · VLM (#66)", cat:"멀티모달 AI (인·정·융)",
+      sub:["#66 인·정·융 · #290 CNN·DiT·GAN","#303 멀티모달 품질검증(TTA)"],
+      desc:"텍스트만 다루던 LLM에서 이미지·영상·음성·텍스트를 한 공간에서 이해·생성하는 MLLM으로 확장돼요. 인코더(CNN/ViT) → 정렬(CLIP·Cross-Attn) → 융합(인·정·융)과 품질검증(TTA: 표현성·일치성·정렬성·FID·CLIP)이 핵심이에요.",
+      chips:["인·정·융","CLIP 대조학습","Cross-Attention","CNN·ViT·DiT·GAN","TTA 품질검증 (FID·IS·CLIP)"],
+      topics:[{n:66,label:"#66 멀티모달 AI·VLM"},{n:290,label:"#290 CNN·RNN·디퓨전"},{n:379,label:"#379 GAN"},{n:303,label:"#303 멀티모달 품질"}] },
+    { id:"mllm2", layout:"top", tsize:18, label:"W", x:1510, y:2700, r:40, color:"#8B5CF6",
+      title:"3D 공간지능 · 월드 모델", cat:"물리 · 시공간 · 인과 예측",
+      sub:["#438 3D 공간지능 (NeRF·3DGS)","#393 월드 모델 (JEPA·시뮬)"],
+      desc:"단순 2D 픽셀 인식을 넘어 3차원 공간(Point Cloud·NeRF·3DGS·6-DoF)과 물리 법칙·인과 관계를 학습해 미래 상태를 시뮬레이션하는 단계예요.",
+      chips:["NeRF · 3DGS","6-DoF·Scene Graph","월드 모델","물리·인과 예측","JEPA"],
+      topics:[{n:438,label:"#438 3D 공간지능"},{n:393,label:"#393 월드 모델"}] },
+    { id:"mllm3", layout:"top", tsize:18, label:"VLA", x:1900, y:2700, r:42, color:"#F59E0B",
+      title:"Physical AI · VLA (#114)", cat:"시각 + 언어 + 행동 (Embodied AI)",
+      sub:["#114 브·월·심·안 · #447 로봇 기반 모델","#445 시범 데이터 · GR00T·OpenVLA"],
+      desc:"보고(#66 MLLM) 예측한(#393 월드 모델) 결과를 실제 물리적 행동(Action Token)으로 연결하는 체화 AI예요. 원격조작·시범 데이터(#445)와 로봇 파운데이션 모델(#447: RT-2·GR00T·OpenVLA)이 핵심이에요.",
+      chips:["브·월·심·안","Embodied AI","V+L+A","Action Tokenization","GR00T·OpenVLA·RT-2"],
+      topics:[{n:114,label:"#114 Physical AI·VLA"},{n:447,label:"#447 로봇 기반 모델"},{n:445,label:"#445 시범 데이터"}] },
+    { id:"mllm4", layout:"top", tsize:18, label:"SDR", x:2290, y:2700, r:42, color:"#10B981",
+      title:"SDR · 현실 응용 확장", cat:"SDx 로봇 · 자율주행 · 감성 AI",
+      sub:["#340 SDR(ROS 2·OTA) · #95 다크팩토리","#339 로보택시 · #338 안경 · #458 정서AI"],
+      desc:"표준 모듈 HW 위에 SW·AI(OTA)로 기능을 바꾸는 소프트웨어 정의 로봇(#340 SDR)과, 이를 활용한 다크팩토리(#95)·로보택시(#339)·AI 스마트안경(#338)·정서 AI(#458★) 응용 생태계예요!",
+      chips:["#340 SDR (ROS 2·OTA)","#95 다크 팩토리","#339 로보택시","#338 AI 스마트안경","#458★ 정서 AI"],
+      topics:[{n:340,label:"#340 SDR"},{n:95,label:"#95 다크 팩토리"},{n:339,label:"#339 로보택시"},{n:338,label:"#338 AI 스마트안경"},{n:458,label:"#458★ 정서 AI"}] }
+  ],
+  edges: [
+    { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-12", from:"1", to:"2", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-23", from:"2", to:"3", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-34", from:"3", to:"4", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-45", from:"4", to:"5", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-56", from:"5", to:"6", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-67", from:"6", to:"7", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-78", from:"7", to:"8", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-89", from:"8", to:"9", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+
+    { id:"e-1br", from:"1", to:"br1", color:"line", width:3.5, dash:[7,7], arrows:"none", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-7br", from:"7", to:"br7", color:"line", width:3.5, dash:[7,7], arrows:"none", label:"", bend:0, lx:0, ly:0 },
+
+    { id:"e-8vllm", from:"8", to:"vllm", color:"#0D9488", width:3.5, dash:[8,6], arrows:"none", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-9aidc", from:"9", to:"aidc", color:"#0284C7", width:3.5, dash:[8,6], arrows:"none", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-vllm-aidc", from:"vllm", to:"aidc", color:"#0284C7", width:3.5, dash:[8,6], arrows:"end", label:"HBM 효율 극대화\n전력·냉각·비용↓", bend:0, lx:103, ly:2 },
+    { id:"e-vllm-9", from:"vllm", to:"9", color:"#0D9488", width:3, dash:[7,6], arrows:"both", label:"", bend:0, lx:0, ly:0 },
+
+    { id:"e-aidc-net1", from:"aidc", to:"net1", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-net12", from:"net1", to:"net2", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-net23", from:"net2", to:"net3", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-net34", from:"net3", to:"net4", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+
+    { id:"e-aidc-infra", from:"aidc", to:"infra367", color:"#0F766E", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-infra-factory", from:"infra367", to:"factory366", color:"#0F766E", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+
+    { id:"e-factory-ai1", from:"factory366", to:"ai1", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-ai12", from:"ai1", to:"ai2", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-ai23", from:"ai2", to:"ai3", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-ai34", from:"ai3", to:"ai4", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-ai45", from:"ai4", to:"ai5", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-ai56", from:"ai5", to:"ai6", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-flywheel", from:"ai6", to:"ai1", color:"#0284C7", width:3.5, dash:[10,7], arrows:"end", label:"🔄 Flywheel 피드백 → 데이터·재학습", bend:-135, lx:0, ly:10 },
+
+    { id:"e-ai1-mllm1", from:"ai1", to:"mllm1", color:"#EC4899", width:3.5, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-mllm12", from:"mllm1", to:"mllm2", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-mllm23", from:"mllm2", to:"mllm3", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-mllm34", from:"mllm3", to:"mllm4", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 }
+  ],
+  banners: [
+    { id:"b-net", x:1060, y:1806, w:990, h:34, color:"#2563EB", text:"🌐 AIDC → 네트워크 대계보 (거리순: 칩 안 cm → DC 안 m → 지상 무선 → 우주망)" },
+    { id:"b-ai", x:1060, y:2212, w:1570, h:34, color:"#D97706", text:"🧠 #366 AI Factory 내부 파이프라인 (① 데이터 → ② 학습 → ③ 정렬 → ④ 경량화 → ⑤ 추론 → ⑥ 평가 ↺ Flywheel)" },
+    { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → SDR·응용(#340)" }
+  ],
+  texts: [
+    { id:"t-next", x:540, y:2120, size:19, anchor:"middle", color:"dim", text:"+ 다음 척추 토픽 계속 연결 중…" }
+  ]
+};
+
+/* =====================================================================
+ *  상수 · 유틸
+ * ===================================================================== */
+const MINDMAP = 'https://dongjun6343.github.io/itpe-mindmap.html#topic=';
+const LS_KEY = 'itpe-bigmap-editor-v1';
+const FONT_CSS = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
+const PRESET = ['#5BC0AF','#B5179E','#F5B800','#E11D48','#4F46E5','#06B6D4','#059669','#EA580C','#2563EB','#7C3AED','#0EA5E9','#0D9488','#D97706','#EC4899','#10B981','#64748B','#F2672E','#0284C7'];
+const GROUPS = {
+  spine: ['1','2','3','4','5','6','7','8','9','br1','br7'],
+  net: ['net1','net2','net3','net4'],
+  ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6'],
+  mllm: ['mllm1','mllm2','mllm3','mllm4']
+};
+
+const $ = (id) => document.getElementById(id);
+const topbar = $('topbar'), stage = $('stage'), svg = $('mapSvg'), viewport = $('viewport');
+const statusEl = $('status'), zoomVal = $('zoomVal'), toastEl = $('toast');
+const backdrop = $('backdrop');
+const sheetNode = $('sheet-node'), sheetEdge = $('sheet-edge'), sheetAdd = $('sheet-add'), sheetMenu = $('sheet-menu');
+const hintBar = $('hintBar'), hintText = $('hintText');
+
+let P = {};
+function readPalette() {
+  const cs = getComputedStyle(document.documentElement);
+  const g = (k) => cs.getPropertyValue(k).trim();
+  P = { bg:g('--bg'), bgSub:g('--bg-sub'), ink:g('--ink'), inkSub:g('--ink-sub'), inkDim:g('--ink-dim'),
+        line:g('--line'), edge:g('--edge'), card:g('--card'), cardBorder:g('--card-border'), hub:g('--hub'),
+        accent:g('--accent'), danger:g('--danger') };
+}
+
+const mctx = document.createElement('canvas').getContext('2d');
+function textW(t, size, weight) {
+  mctx.font = (weight || 700) + ' ' + size + 'px ' + FONT_CSS;
+  return mctx.measureText(String(t)).width;
+}
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function f1(v) { return Math.round(v * 10) / 10; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function num(v, d) { const n = Number(v); return isFinite(n) ? n : d; }
+function str(v) { return v == null ? '' : String(v); }
+function arr(v) { return Array.isArray(v) ? v.map(String) : []; }
+function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+
+/* =====================================================================
+ *  상태
+ * ===================================================================== */
+let S = null;
+let view = { s: 1, tx: 0, ty: 0 };
+let selNode = null;
+let connectMode = false, connectFrom = null;
+let sheetType = null, editingNodeId = null, editingEdgeId = null;
+let sheetUndoPushed = false, sheetOpenedAt = 0;
+let undoStack = [];
+let addColor = PRESET[0];
+let saveTimer = null, toastTimer = null, rafPending = false;
+
+function byId(id) { return S ? S.nodes.find(n => n.id === id) : null; }
+function edgeById(id) { return S ? S.edges.find(e => e.id === id) : null; }
+function stateObj() { return { version: 1, nodes: S.nodes, edges: S.edges, banners: S.banners, texts: S.texts }; }
+function snapshot() { return JSON.stringify(stateObj()); }
+function pushUndo() {
+  const s = snapshot();
+  if (undoStack.length && undoStack[undoStack.length - 1] === s) return;
+  undoStack.push(s);
+  if (undoStack.length > 40) undoStack.shift();
+}
+function pushUndoOnce() { if (!sheetUndoPushed) { sheetUndoPushed = true; pushUndo(); } }
+function loadSaved() {
+  try {
+    const t = localStorage.getItem(LS_KEY);
+    if (!t) return null;
+    const o = JSON.parse(t);
+    return (o && Array.isArray(o.nodes) && o.nodes.length) ? o : null;
+  } catch (e) { return null; }
+}
+function saveState() { try { localStorage.setItem(LS_KEY, JSON.stringify(stateObj())); } catch (e) {} }
+function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 250); }
+
+function normalize(raw) {
+  const d = (raw && typeof raw === 'object') ? raw : {};
+  const usedN = new Set(), usedE = new Set();
+  const nodes = [];
+  (Array.isArray(d.nodes) ? d.nodes : []).forEach((n, i) => {
+    if (!n || n.id == null) return;
+    let id = String(n.id);
+    if (usedN.has(id)) id = id + '_' + i;
+    usedN.add(id);
+    const isHub = !!n.hub || n.layout === 'hub';
+    const isBranch = !isHub && (!!n.branch || n.layout === 'branch');
+    const layout = isHub ? 'hub' : isBranch ? 'branch' : (n.layout === 'top' || n.layout === 'right') ? n.layout : 'side';
+    const o = {
+      id: id,
+      label: n.label != null ? String(n.label) : '',
+      x: num(n.x, 0), y: num(n.y, 0), r: clamp(num(n.r, 52), 8, 400),
+      color: (typeof n.color === 'string' && n.color) ? n.color : '#2563EB',
+      title: str(n.title), cat: str(n.cat), sub: arr(n.sub).filter(x => x !== ''),
+      desc: str(n.desc), chips: arr(n.chips).filter(x => x !== ''),
+      topics: (Array.isArray(n.topics) ? n.topics : []).filter(t => t && isFinite(Number(t.n))).map(t => ({ n: Number(t.n), label: str(t.label) || ('#' + t.n) })),
+      layout: layout, side: n.side === 'left' ? 'left' : 'right'
+    };
+    if (isHub) o.hub = true;
+    if (isBranch) o.branch = true;
+    if (layout === 'top' && n.tsize) o.tsize = num(n.tsize, 18);
+    nodes.push(o);
+  });
+  const edges = [];
+  (Array.isArray(d.edges) ? d.edges : []).forEach((e, i) => {
+    if (!e || e.from == null || e.to == null) return;
+    let id = e.id != null ? String(e.id) : ('e' + i + '_' + uid('x'));
+    if (usedE.has(id)) id = id + '_' + i;
+    usedE.add(id);
+    edges.push({
+      id: id, from: String(e.from), to: String(e.to),
+      color: (typeof e.color === 'string' && e.color) ? e.color : 'edge',
+      width: clamp(num(e.width, 3.5), 0.5, 30),
+      dash: Array.isArray(e.dash) ? e.dash.map(Number).filter(isFinite) : [9, 7],
+      arrows: (e.arrows === 'both' || e.arrows === 'none') ? e.arrows : 'end',
+      label: str(e.label), bend: num(e.bend, 0), lx: num(e.lx, 0), ly: num(e.ly, 0)
+    });
+  });
+  const banners = (Array.isArray(d.banners) ? d.banners : []).filter(b => b && b.text).map((b, i) => ({
+    id: str(b.id) || ('b' + i), x: num(b.x, 0), y: num(b.y, 0), w: num(b.w, 300), h: num(b.h, 34),
+    color: (typeof b.color === 'string' && b.color) ? b.color : '#2563EB', text: String(b.text)
+  }));
+  const texts = (Array.isArray(d.texts) ? d.texts : []).filter(t => t && t.text).map((t, i) => ({
+    id: str(t.id) || ('t' + i), x: num(t.x, 0), y: num(t.y, 0), size: num(t.size, 19),
+    anchor: (t.anchor === 'start' || t.anchor === 'end') ? t.anchor : 'middle',
+    color: (typeof t.color === 'string' && t.color) ? t.color : 'dim', text: String(t.text)
+  }));
+  return { version: 1, nodes: nodes, edges: edges, banners: banners, texts: texts };
+}
+
+/* =====================================================================
+ *  텍스트 레이아웃 · 측정
+ * ===================================================================== */
+function labelFontSize(n) {
+  const t = String(n.label == null ? '' : n.label);
+  if (!t) return 20;
+  if (t.length === 1) return Math.min(n.r * 0.68, 60);
+  const w100 = textW(t, 100, 800) || 1;
+  return Math.max(10, Math.min(n.r * 0.68, 100 * (2 * n.r - 28) / w100));
+}
+
+function layoutNodeText(n) {
+  const lines = [];
+  let minX = n.x - n.r - 6, maxX = n.x + n.r + 6, minY = n.y - n.r - 6, maxY = n.y + n.r + 6;
+  function put(t, y, fs, weight, fill, x, anchor) {
+    if (t == null) return;
+    t = String(t);
+    if (t === '') return;
+    lines.push({ t: t, x: x, y: y, fs: fs, weight: weight, fill: fill, anchor: anchor });
+    const w = textW(t, fs, weight);
+    const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    minX = Math.min(minX, x0); maxX = Math.max(maxX, x0 + w);
+    minY = Math.min(minY, y - fs); maxY = Math.max(maxY, y + fs * 0.35);
+  }
+  const lay = n.layout || 'side';
+  if (lay === 'hub') {
+    const tl = String(n.title || '').split('\n');
+    const fA = Math.min(26, n.r * 0.29), fB = Math.min(24, n.r * 0.27), fC = Math.min(16, n.r * 0.18);
+    if (tl[0]) put(tl[0], n.y - 18, fA, 800, '#fff', n.x, 'middle');
+    if (tl[1]) put(tl[1], n.y + 26, fB, 800, '#fff', n.x, 'middle');
+    for (let i = 2; i < tl.length; i++) put(tl[i], n.y + 48 + (i - 2) * 20, 15, 800, '#fff', n.x, 'middle');
+    const base = n.y + 52 + Math.max(0, tl.length - 2) * 20;
+    (n.sub || []).forEach((s, i) => put(s, base + i * 19, fC, 700, '#FFF3EC', n.x, 'middle'));
+  } else if (lay === 'branch') {
+    const side = n.side === 'left' ? 'left' : 'right';
+    const x = n.x + (side === 'left' ? -(n.r + 12) : (n.r + 12));
+    const anchor = side === 'left' ? 'end' : 'start';
+    put(n.title, n.y - 2, 19, 700, P.inkSub, x, anchor);
+    (n.sub || []).forEach((s, i) => put(s, n.y + 22 + i * 20, 15, 500, P.inkDim, x, anchor));
+  } else if (lay === 'top') {
+    put(n.title, n.y - n.r - 14, n.tsize || 18, 800, n.color, n.x, 'middle');
+    (n.sub || []).forEach((s, i) => put(s, n.y + n.r + 26 + i * 21, 13.5, 500, P.inkSub, n.x, 'middle'));
+  } else if (lay === 'right') {
+    const x = n.x + n.r + 18;
+    put(n.title, n.y - 6, 18, 800, n.color, x, 'start');
+    (n.sub || []).forEach((s, i) => put(s, n.y + 18 + i * 24, 15, 500, P.inkSub, x, 'start'));
+  } else {
+    const side = n.side === 'left' ? 'left' : 'right';
+    const x = n.x + (side === 'left' ? -(n.r + 30) : (n.r + 30));
+    const anchor = side === 'left' ? 'end' : 'start';
+    put(n.cat, n.y - 26, 16, 700, n.color, x, anchor);
+    put(n.title, n.y + 6, 27, 800, P.ink, x, anchor);
+    (n.sub || []).forEach((s, i) => put(s, n.y + 34 + i * 24, 18, 500, P.inkSub, x, anchor));
+    if (!(n.sub || []).length && (n.chips || []).length) put('· ' + n.chips.slice(0, 4).join(' · '), n.y + 34, 15, 500, P.inkSub, x, anchor);
+  }
+  return { lines: lines, bbox: { minX: minX, minY: minY, maxX: maxX, maxY: maxY } };
+}
+
+/* =====================================================================
+ *  SVG 생성
+ * ===================================================================== */
+function resolveColor(c) {
+  if (c === 'edge') return P.edge;
+  if (c === 'line') return P.line;
+  if (c === 'dim') return P.inkDim;
+  return c || P.edge;
+}
+function unit(x, y) { const l = Math.hypot(x, y) || 1; return { x: x / l, y: y / l }; }
+function arrowPoly(tx, ty, ux, uy, AL, AW) {
+  const bx = tx - ux * AL, by = ty - uy * AL;
+  const px = -uy, py = ux;
+  return f1(tx) + ',' + f1(ty) + ' ' + f1(bx + px * AW) + ',' + f1(by + py * AW) + ' ' + f1(bx - px * AW) + ',' + f1(by - py * AW);
+}
+
+function edgeGeom(e) {
+  const a = byId(e.from), b = byId(e.to);
+  if (!a || !b || a.id === b.id) return null;
+  const arrows = (e.arrows === 'both' || e.arrows === 'none') ? e.arrows : 'end';
+  const hasStart = arrows === 'both', hasEnd = arrows === 'end' || arrows === 'both';
+  const gapA = a.r + 6, gapB = b.r + 6;
+  const AL = 13, AW = 7.5;
+  const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
+  const bend = Number(e.bend) || 0;
+  let d, mid, polys = [], samples = [];
+  if (!bend) {
+    if (dist < gapA + gapB + 10) return null;
+    const ux = dx / dist, uy = dy / dist;
+    const p0 = { x: a.x + ux * gapA, y: a.y + uy * gapA };
+    const p1 = { x: b.x - ux * gapB, y: b.y - uy * gapB };
+    const s0 = hasStart ? { x: p0.x + ux * (AL - 3), y: p0.y + uy * (AL - 3) } : p0;
+    const s1 = hasEnd ? { x: p1.x - ux * (AL - 3), y: p1.y - uy * (AL - 3) } : p1;
+    d = 'M ' + f1(s0.x) + ' ' + f1(s0.y) + ' L ' + f1(s1.x) + ' ' + f1(s1.y);
+    mid = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
+    samples = [p0, p1];
+    if (hasEnd) polys.push(arrowPoly(p1.x, p1.y, ux, uy, AL, AW));
+    if (hasStart) polys.push(arrowPoly(p0.x, p0.y, -ux, -uy, AL, AW));
+  } else {
+    const len = dist || 1;
+    const ux = dx / len, uy = dy / len;
+    const nx = -uy, ny = ux;
+    const cx0 = (a.x + b.x) / 2 + nx * 2 * bend, cy0 = (a.y + b.y) / 2 + ny * 2 * bend;
+    const da = unit(cx0 - a.x, cy0 - a.y), db = unit(cx0 - b.x, cy0 - b.y);
+    const p0 = { x: a.x + da.x * gapA, y: a.y + da.y * gapA };
+    const p1 = { x: b.x + db.x * gapB, y: b.y + db.y * gapB };
+    const dStart = unit(cx0 - p0.x, cy0 - p0.y);
+    const dEnd = unit(p1.x - cx0, p1.y - cy0);
+    const s0 = hasStart ? { x: p0.x + dStart.x * (AL - 3), y: p0.y + dStart.y * (AL - 3) } : p0;
+    const s1 = hasEnd ? { x: p1.x - dEnd.x * (AL - 3), y: p1.y - dEnd.y * (AL - 3) } : p1;
+    d = 'M ' + f1(s0.x) + ' ' + f1(s0.y) + ' Q ' + f1(cx0) + ' ' + f1(cy0) + ' ' + f1(s1.x) + ' ' + f1(s1.y);
+    mid = { x: 0.25 * p0.x + 0.5 * cx0 + 0.25 * p1.x, y: 0.25 * p0.y + 0.5 * cy0 + 0.25 * p1.y };
+    for (let i = 0; i <= 6; i++) {
+      const t = i / 6, k = 1 - t;
+      samples.push({ x: k * k * p0.x + 2 * k * t * cx0 + t * t * p1.x, y: k * k * p0.y + 2 * k * t * cy0 + t * t * p1.y });
+    }
+    if (hasEnd) polys.push(arrowPoly(p1.x, p1.y, dEnd.x, dEnd.y, AL, AW));
+    if (hasStart) polys.push(arrowPoly(p0.x, p0.y, -dStart.x, -dStart.y, AL, AW));
+  }
+  return { d: d, mid: mid, arrows: polys, samples: samples };
+}
+
+function edgeLabelSVG(e, mid, col) {
+  const raw = String(e.label == null ? '' : e.label).trim();
+  if (!raw) return '';
+  const lines = raw.split('\n').map(x => x.trim()).filter((x, i, a2) => !(x === '' && i === a2.length - 1)).slice(0, 4);
+  const fs = 13, lh = 17, padX = 13, padY = 8;
+  let mw = 30;
+  for (const l of lines) mw = Math.max(mw, textW(l, fs, 800));
+  const w = Math.ceil(mw + padX * 2);
+  const h = lines.length * lh + padY * 2 - 2;
+  const ax = mid.x + (e.lx || 0), ay = mid.y + (e.ly || 0);
+  let s = '<g class="edge-label" data-edge-id="' + esc(e.id) + '">';
+  s += '<rect x="' + f1(ax - w / 2) + '" y="' + f1(ay - h / 2) + '" width="' + w + '" height="' + h + '" rx="10" fill="' + P.card + '" stroke="' + col + '" stroke-width="1.6"/>';
+  for (let i = 0; i < lines.length; i++) {
+    s += '<text x="' + f1(ax) + '" y="' + f1(ay - h / 2 + padY + fs * 0.82 + i * lh) + '" font-size="' + fs + '" font-weight="800" fill="' + (i === 0 ? P.ink : col) + '" text-anchor="middle">' + esc(lines[i]) + '</text>';
+  }
+  s += '</g>';
+  return s;
+}
+
+function nodeSVG(n) {
+  const lay = n.layout || 'side';
+  let s = '<g class="node-g" data-node-id="' + esc(n.id) + '">';
+  s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (n.r + 6) + '" fill="' + P.bg + '"/>';
+  if (lay === 'hub') {
+    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="' + n.color + '"/>';
+    s += '<line x1="' + f1(n.x - n.r * 0.6) + '" y1="' + (n.y - 4) + '" x2="' + f1(n.x + n.r * 0.6) + '" y2="' + (n.y - 4) + '" stroke="#fff" stroke-width="2.5"/>';
+  } else if (lay === 'branch') {
+    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="' + P.bgSub + '" stroke="' + P.line + '" stroke-width="2.5" stroke-dasharray="5 4"/>';
+    s += '<text x="' + n.x + '" y="' + f1(n.y + n.r * 0.34) + '" font-size="' + Math.round(n.r * 0.95) + '" font-weight="800" fill="' + P.inkDim + '" text-anchor="middle">' + esc(n.label || '+') + '</text>';
+  } else {
+    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="' + n.color + '"/>';
+    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + Math.max(6, n.r - 8) + '" fill="none" stroke="#fff" stroke-width="2.4"/>';
+    if (n.label !== '') {
+      const fs = labelFontSize(n);
+      s += '<text x="' + n.x + '" y="' + f1(n.y + fs * 0.36) + '" font-size="' + f1(fs) + '" font-weight="800" fill="#fff" text-anchor="middle">' + esc(n.label) + '</text>';
+    }
+  }
+  const L = layoutNodeText(n);
+  for (const t of L.lines) {
+    s += '<text x="' + f1(t.x) + '" y="' + f1(t.y) + '" font-size="' + t.fs + '" font-weight="' + t.weight + '" fill="' + t.fill + '" text-anchor="' + t.anchor + '">' + esc(t.t) + '</text>';
+  }
+  s += '</g>';
+  return s;
+}
+
+function buildSVG(forExport) {
+  let s = '';
+  s += '<g pointer-events="none">';
+  for (const dd of DOTS) s += '<circle cx="' + dd[0] + '" cy="' + dd[1] + '" r="' + dd[2] + '" fill="' + dd[3] + '" opacity="0.75"/>';
+  s += '</g>';
+
+  let lines = '', hits = '', labels = '';
+  for (const e of S.edges) {
+    const g = edgeGeom(e);
+    if (!g) continue;
+    const col = resolveColor(e.color), w = e.width || 3.5;
+    const dash = (e.dash && e.dash.length) ? ' stroke-dasharray="' + e.dash.join(' ') + '"' : '';
+    lines += '<path d="' + g.d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + dash + ' stroke-linecap="round"/>';
+    for (const p of g.arrows) lines += '<polygon points="' + p + '" fill="' + col + '"/>';
+    hits += '<path d="' + g.d + '" fill="none" stroke="transparent" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pointer-events="stroke" class="edge-hit" data-edge-id="' + esc(e.id) + '"/>';
+    labels += edgeLabelSVG(e, g.mid, col);
+  }
+  s += '<g id="edgesLayer">' + lines + hits + labels + '</g>';
+
+  s += '<g pointer-events="none">';
+  for (const b of S.banners) {
+    s += '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="12" fill="' + P.bgSub + '" stroke="' + b.color + '" stroke-width="1.5" stroke-dasharray="6 5"/>';
+    s += '<text x="' + f1(b.x + b.w / 2) + '" y="' + f1(b.y + b.h / 2 + 5.5) + '" font-size="16" font-weight="800" fill="' + b.color + '" text-anchor="middle">' + esc(b.text) + '</text>';
+  }
+  for (const t of S.texts) {
+    s += '<text x="' + t.x + '" y="' + t.y + '" font-size="' + (t.size || 19) + '" font-weight="700" fill="' + resolveColor(t.color || 'dim') + '" text-anchor="' + (t.anchor || 'middle') + '">' + esc(t.text) + '</text>';
+  }
+  s += '</g>';
+
+  s += '<g id="nodesLayer">';
+  for (const n of S.nodes) s += nodeSVG(n);
+  if (!forExport) {
+    if (connectFrom) { const n = byId(connectFrom); if (n) s += '<circle class="pulse-ring" cx="' + n.x + '" cy="' + n.y + '" r="' + (n.r + 14) + '" fill="none" stroke="' + P.accent + '" stroke-width="4"/>'; }
+    if (selNode && selNode !== connectFrom) { const n = byId(selNode); if (n) s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (n.r + 13) + '" fill="none" stroke="' + P.accent + '" stroke-width="3" stroke-dasharray="7 5"/>'; }
+  }
+  s += '</g>';
+  return s;
+}
+
+/* =====================================================================
+ *  화면 · 뷰
+ * ===================================================================== */
+function applyView() {
+  viewport.setAttribute('transform', 'translate(' + view.tx.toFixed(2) + ',' + view.ty.toFixed(2) + ') scale(' + view.s.toFixed(4) + ')');
+  zoomVal.textContent = Math.round(view.s * 100) + '%';
+}
+function updateStatus() { statusEl.textContent = window.innerWidth < 520 ? ('노드 ' + S.nodes.length + ' · 선 ' + S.edges.length) : ('노드 ' + S.nodes.length + ' · 선 ' + S.edges.length + ' · 자동 저장 ✓'); }
+function updateHint() {
+  if (connectMode && !sheetType) {
+    hintBar.classList.add('show');
+    hintText.textContent = connectFrom ? '👉 도착 노드를 탭하세요 (빈 곳 탭 = 취소)' : '👉 출발 노드를 탭하세요';
+  } else {
+    hintBar.classList.remove('show');
+  }
+  $('btnConnect').classList.toggle('on', connectMode);
+  $('btnConnect').setAttribute('aria-pressed', connectMode ? 'true' : 'false');
+}
+function render() {
+  viewport.innerHTML = buildSVG();
+  applyView();
+  updateStatus();
+  updateHint();
+}
+function scheduleRender() {
+  if (rafPending) return;
+  rafPending = true;
+  requestAnimationFrame(function () { rafPending = false; viewport.innerHTML = buildSVG(); });
+}
+function zoomAt(f, mx, my) {
+  const ns = clamp(view.s * f, 0.06, 6);
+  view.tx = mx - (mx - view.tx) * (ns / view.s);
+  view.ty = my - (my - view.ty) * (ns / view.s);
+  view.s = ns;
+  applyView();
+}
+function zoomBy(f) { const rect = svg.getBoundingClientRect(); zoomAt(f, rect.width / 2, rect.height / 2); }
+
+function mergeBBox(a, b) { return { minX: Math.min(a.minX, b.minX), minY: Math.min(a.minY, b.minY), maxX: Math.max(a.maxX, b.maxX), maxY: Math.max(a.maxY, b.maxY) }; }
+function padBox(b, p) { return { minX: b.minX - p, minY: b.minY - p, maxX: b.maxX + p, maxY: b.maxY + p }; }
+function sceneBBox(nodes, edges) {
+  let b = null;
+  for (const n of nodes) {
+    const nb = layoutNodeText(n).bbox;
+    b = b ? mergeBBox(b, nb) : { minX: nb.minX, minY: nb.minY, maxX: nb.maxX, maxY: nb.maxY };
+  }
+  for (const e of edges) {
+    const g = edgeGeom(e); if (!g) continue;
+    for (const p of g.samples) b = b ? mergeBBox(b, { minX: p.x, minY: p.y, maxX: p.x, maxY: p.y }) : { minX: p.x, minY: p.y, maxX: p.x, maxY: p.y };
+    if (e.label && String(e.label).trim()) {
+      const lines = String(e.label).split('\n');
+      let w = 30; for (const l of lines) w = Math.max(w, textW(l.trim(), 13, 800));
+      const ax = g.mid.x + (e.lx || 0), ay = g.mid.y + (e.ly || 0);
+      const hw = w / 2 + 16, hh = lines.length * 8.5 + 12;
+      b = mergeBBox(b, { minX: ax - hw, minY: ay - hh, maxX: ax + hw, maxY: ay + hh });
+    }
+  }
+  return b;
+}
+function fitBBox(b, maxScale, minScale) {
+  const rect = svg.getBoundingClientRect();
+  const W = Math.max(rect.width, 80), H = Math.max(rect.height, 80);
+  const bw = Math.max(b.maxX - b.minX, 20), bh = Math.max(b.maxY - b.minY, 20);
+  let s = Math.min(W / bw, H / bh);
+  s = clamp(s, minScale || 0.04, maxScale || 3);
+  view.s = s;
+  view.tx = W / 2 - (b.minX + b.maxX) / 2 * s;
+  view.ty = H / 2 - (b.minY + b.maxY) / 2 * s;
+  applyView();
+}
+function fitAll() {
+  if (!S.nodes.length) return;
+  const b = sceneBBox(S.nodes, S.edges);
+  if (b) fitBBox(padBox(b, 30), 1.8, 0.04);
+}
+function jump(name) {
+  if (!S.nodes.length) return;
+  if (name === 'fit') { fitAll(); return; }
+  const ids = GROUPS[name] || [];
+  const nodes = ids.map(byId).filter(Boolean);
+  if (!nodes.length) { fitAll(); return; }
+  const inGroup = new Set(nodes.map(n => n.id));
+  const edges = S.edges.filter(e => inGroup.has(e.from) && inGroup.has(e.to));
+  const b = sceneBBox(nodes, edges);
+  if (!b) return;
+  // 좌우로 긴 줄(네트워크·AI Factory·MLLM)은 좁은 화면에서 전체를 맞추면 너무 작아지므로
+  // 읽을 수 있는 최소 배율을 두고 가운데를 보여 준다.
+  const minS = (window.innerWidth < 720 && name !== 'spine') ? 0.5 : 0.04;
+  fitBBox(padBox(b, 26), 2.4, minS);
+}
+
+/* =====================================================================
+ *  포인터 제스처 (팬 · 핀치 · 노드 드래그)
+ * ===================================================================== */
+let ptrs = new Map();
+let gest = null;
+
+svg.addEventListener('pointerdown', function (e) {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (sheetType) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 1) {
+    const t = e.target;
+    const ng = t && t.closest ? t.closest('[data-node-id]') : null;
+    const eg = t && t.closest ? t.closest('[data-edge-id]') : null;
+    if (ng) {
+      const id = ng.getAttribute('data-node-id');
+      const n = byId(id);
+      gest = n ? { mode: 'node', pid: e.pointerId, id: id, startX: e.clientX, startY: e.clientY, nx: n.x, ny: n.y, moved: false, snap: null } : null;
+    } else {
+      gest = { mode: 'pan', pid: e.pointerId, startX: e.clientX, startY: e.clientY, tx: view.tx, ty: view.ty, moved: false, edgeId: eg ? eg.getAttribute('data-edge-id') : null };
+      stage.classList.add('grabbing');
+    }
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+  } else if (ptrs.size === 2) {
+    if (gest && gest.mode === 'node' && gest.moved) saveState();
+    stage.classList.remove('grabbing');
+    const a = [...ptrs.values()];
+    const d = Math.max(1, Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y));
+    const mx = (a[0].x + a[1].x) / 2, my = (a[0].y + a[1].y) / 2;
+    const rect = svg.getBoundingClientRect();
+    gest = { mode: 'pinch', d: d, mx: mx, my: my, s: view.s, tx: view.tx, ty: view.ty,
+             wx: (mx - rect.left - view.tx) / view.s, wy: (my - rect.top - view.ty) / view.s };
+  }
+});
+
+svg.addEventListener('pointermove', function (e) {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (!gest) return;
+  if (gest.mode === 'pinch') {
+    if (ptrs.size < 2) return;
+    const a = [...ptrs.values()];
+    const d = Math.max(1, Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y));
+    const mx = (a[0].x + a[1].x) / 2, my = (a[0].y + a[1].y) / 2;
+    const rect = svg.getBoundingClientRect();
+    const ns = clamp(gest.s * d / gest.d, 0.06, 6);
+    view.s = ns;
+    view.tx = (mx - rect.left) - gest.wx * ns;
+    view.ty = (my - rect.top) - gest.wy * ns;
+    applyView();
+  } else if (gest.mode === 'pan' && e.pointerId === gest.pid) {
+    const dx = e.clientX - gest.startX, dy = e.clientY - gest.startY;
+    if (!gest.moved && Math.hypot(dx, dy) > 5) gest.moved = true;
+    view.tx = gest.tx + dx; view.ty = gest.ty + dy;
+    applyView();
+  } else if (gest.mode === 'node' && e.pointerId === gest.pid) {
+    const dx = e.clientX - gest.startX, dy = e.clientY - gest.startY;
+    if (!gest.moved && Math.hypot(dx, dy) > 6) { gest.moved = true; gest.snap = snapshot(); }
+    if (gest.moved) {
+      const n = byId(gest.id);
+      if (n) {
+        n.x = clamp(Math.round((gest.nx + dx / view.s) * 10) / 10, -800, 4600);
+        n.y = clamp(Math.round((gest.ny + dy / view.s) * 10) / 10, -800, 4600);
+        scheduleRender();
+      }
+    }
+  }
+});
+
+function endPointer(e) {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId);
+  if (!gest) return;
+  if (gest.mode === 'pinch') {
+    if (ptrs.size === 1) {
+      const rest = [...ptrs.entries()][0];
+      gest = { mode: 'pan', pid: rest[0], startX: rest[1].x, startY: rest[1].y, tx: view.tx, ty: view.ty, moved: true, edgeId: null };
+      stage.classList.add('grabbing');
+    } else if (ptrs.size === 0) {
+      gest = null;
+      scheduleSave();
+    }
+    return;
+  }
+  if (e.pointerId !== gest.pid) return;
+  const g = gest;
+  gest = null;
+  stage.classList.remove('grabbing');
+  if (g.mode === 'node') {
+    if (g.moved) {
+      if (g.snap) { undoStack.push(g.snap); if (undoStack.length > 40) undoStack.shift(); }
+      saveState();
+      render();
+    } else {
+      onNodeTap(g.id);
+    }
+  } else if (g.mode === 'pan') {
+    if (!g.moved) onCanvasTap(g.edgeId);
+  }
+}
+svg.addEventListener('pointerup', endPointer);
+svg.addEventListener('pointercancel', endPointer);
+
+function onCanvasTap(edgeId) {
+  if (edgeId) { openEdgeSheet(edgeId); return; }
+  if (connectFrom) { connectFrom = null; selNode = null; render(); return; }
+  if (selNode) { selNode = null; render(); }
+}
+
+function onNodeTap(id) {
+  if (connectMode) {
+    if (!connectFrom) { connectFrom = id; selNode = id; render(); }
+    else if (connectFrom === id) { connectFrom = null; selNode = null; render(); }
+    else {
+      const from = connectFrom;
+      connectFrom = null; selNode = null;
+      const e = createEdge(from, id);
+      if (e) openEdgeSheet(e.id);
+    }
+  } else {
+    openNodeSheet(id);
+  }
+}
+
+function createEdge(fromId, toId) {
+  const a = byId(fromId), b = byId(toId);
+  if (!a || !b || fromId === toId) return null;
+  pushUndo();
+  const col = /^#[0-9a-fA-F]{3,8}$/.test(a.color || '') ? a.color : '#2563EB';
+  const e = { id: uid('e'), from: fromId, to: toId, color: col, width: 3.5, dash: [9, 7], arrows: 'end', label: '', bend: 0, lx: 0, ly: 0 };
+  S.edges.push(e);
+  saveState();
+  render();
+  toast('연결선을 만들었어요 · 라벨을 입력해 보세요');
+  return e;
+}
+
+/* =====================================================================
+ *  시트 (하단 편집 패널)
+ * ===================================================================== */
+function openSheet(kind) {
+  sheetType = kind;
+  sheetNode.hidden = kind !== 'node';
+  sheetEdge.hidden = kind !== 'edge';
+  sheetAdd.hidden = kind !== 'add';
+  sheetMenu.hidden = kind !== 'menu';
+  backdrop.classList.add('open');
+  sheetOpenedAt = Date.now();
+  updateHint();
+}
+function closeSheet() {
+  if (!sheetType) return;
+  sheetType = null;
+  editingNodeId = null; editingEdgeId = null;
+  backdrop.classList.remove('open');
+  selNode = connectFrom || null;
+  saveState();
+  render();
+}
+
+function renderLinks(n) {
+  const el = $('ndLinks');
+  const ts = n.topics || [];
+  if (!ts.length) { el.innerHTML = '<span class="muted">#topic= 번호를 입력하면 마인드맵 딥링크가 생겨요</span>'; return; }
+  el.innerHTML = ts.map((t, i) => '<a class="mm-link' + (i ? ' alt' : '') + '" href="' + MINDMAP + t.n + '" target="_blank" rel="noopener">' + esc(t.label || ('#' + t.n)) + ' ↗</a>').join('');
+}
+function renderSwatches(box, current, onPick) {
+  const cur = String(current || '').toLowerCase();
+  box.innerHTML = '';
+  for (const c of PRESET) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch' + (c.toLowerCase() === cur ? ' on' : '');
+    b.style.background = c; b.title = c;
+    b.addEventListener('click', function () { onPick(c); });
+    box.appendChild(b);
+  }
+  const inp = document.createElement('input');
+  inp.type = 'color'; inp.className = 'swatch-custom';
+  inp.value = /^#[0-9a-f]{6}$/i.test(cur) ? cur : '#2563EB';
+  inp.title = '직접 선택';
+  inp.addEventListener('input', function () { onPick(inp.value); });
+  box.appendChild(inp);
+}
+function setSeg(container, v) {
+  container.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); });
+}
+function splitList(s) { return String(s || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+function parseTopics(s, prev) {
+  const out = [], seen = new Set();
+  String(s || '').split(/[,\s]+/).forEach(function (tok) {
+    const m = tok.match(/^#?(\d+)/); if (!m) return;
+    const v = Number(m[1]); if (!isFinite(v) || seen.has(v)) return;
+    seen.add(v);
+    const old = (prev || []).find(function (p) { return p.n === v; });
+    out.push({ n: v, label: old && old.label ? old.label : '#' + v });
+  });
+  return out;
+}
+
+function openNodeSheet(id) {
+  const n = byId(id);
+  if (!n) return;
+  editingNodeId = id; selNode = id; sheetUndoPushed = false;
+  $('ndBadge').textContent = n.label || '●';
+  $('ndBadge').style.background = /^#/.test(n.color || '') ? n.color : '#2563EB';
+  $('ndTitle').textContent = n.title || '(제목 없음)';
+  $('ndCat').textContent = n.cat || '';
+  $('ndTitleIn').value = (n.title || '').replace(/\n/g, ' ');
+  $('ndCatIn').value = n.cat || '';
+  $('ndChipsIn').value = (n.chips || []).join(', ');
+  $('ndTopicsIn').value = (n.topics || []).map(function (t) { return t.n; }).join(', ');
+  $('ndLabelIn').value = n.label || '';
+  $('ndDescIn').value = n.desc || '';
+  $('ndConfirm').hidden = true;
+  (function paint(color) {
+    const pick = function (c) { pushUndoOnce(); n.color = c; $('ndBadge').style.background = c; paint(c); render(); scheduleSave(); };
+    renderSwatches($('ndSwatches'), color, pick);
+  })(n.color);
+  renderLinks(n);
+  openSheet('node');
+  render();
+}
+
+function openEdgeSheet(id) {
+  const e = edgeById(id);
+  if (!e) return;
+  editingEdgeId = id; sheetUndoPushed = false;
+  const a = byId(e.from), b = byId(e.to);
+  $('edWhere').textContent = (a ? (a.title || a.label || a.id) : e.from) + '  →  ' + (b ? (b.title || b.label || b.id) : e.to);
+  $('edLabelIn').value = e.label || '';
+  setSeg($('edArrows'), e.arrows || 'end');
+  $('edConfirm').hidden = true;
+  (function paint(color) {
+    const pick = function (c) { pushUndoOnce(); e.color = c; paint(c); render(); scheduleSave(); };
+    renderSwatches($('edSwatches'), color, pick);
+  })(resolveColor(e.color));
+  openSheet('edge');
+  render();
+}
+
+function deleteEditingNode() {
+  const id = editingNodeId; if (!id) return;
+  pushUndo();
+  S.nodes = S.nodes.filter(function (n) { return n.id !== id; });
+  S.edges = S.edges.filter(function (e) { return e.from !== id && e.to !== id; });
+  if (selNode === id) selNode = null;
+  if (connectFrom === id) connectFrom = null;
+  $('ndConfirm').hidden = true;
+  closeSheet();
+  toast('노드를 삭제했어요');
+}
+function deleteEditingEdge() {
+  const id = editingEdgeId; if (!id) return;
+  pushUndo();
+  S.edges = S.edges.filter(function (e) { return e.id !== id; });
+  $('edConfirm').hidden = true;
+  closeSheet();
+  toast('연결선을 삭제했어요');
+}
+
+function freeSpot() {
+  const rect = svg.getBoundingClientRect();
+  const cx = (rect.width / 2 - view.tx) / view.s;
+  const cy = (rect.height / 2 - view.ty) / view.s;
+  const offs = [[0,0],[0,120],[120,0],[-120,0],[0,-120],[120,120],[-120,120],[120,-120],[-120,-120],[240,0],[-240,0],[0,220],[0,-220]];
+  const boxes = S.nodes.map(function (n) { return layoutNodeText(n).bbox; });
+  for (const o of offs) {
+    const x = cx + o[0], y = cy + o[1];
+    let clash = false;
+    for (const b of boxes) {
+      if (x > b.minX - 70 && x < b.maxX + 70 && y > b.minY - 56 && y < b.maxY + 56) { clash = true; break; }
+    }
+    if (!clash) return { x: Math.round(x), y: Math.round(y) };
+  }
+  return { x: Math.round(cx), y: Math.round(cy) };
+}
+function openAddSheet() {
+  $('addTitle').value = ''; $('addCat').value = ''; $('addTopic').value = ''; $('addLabel').value = ''; $('addChips').value = ''; $('addDesc').value = '';
+  addColor = PRESET[Math.floor(Math.random() * PRESET.length)];
+  (function paint(color) {
+    const pick = function (c) { addColor = c; paint(c); };
+    renderSwatches($('addSwatches'), color, pick);
+  })(addColor);
+  openSheet('add');
+  setTimeout(function () { try { $('addTitle').focus({ preventScroll: true }); } catch (e) {} }, 80);
+}
+function saveNewNode() {
+  const title = $('addTitle').value.trim();
+  if (!title) { try { $('addTitle').focus(); } catch (e) {} toast('제목을 입력하세요'); return; }
+  pushUndo();
+  const m = $('addTopic').value.match(/\d+/);
+  const tn = m ? Number(m[0]) : null;
+  const chips = splitList($('addChips').value);
+  const typedLabel = $('addLabel').value.trim();
+  const label = typedLabel || (tn != null ? String(tn) : (title.replace(/^#\d+\s*/, '').trim().charAt(0) || '●'));
+  const pos = freeSpot();
+  const node = {
+    id: uid('n'), layout: 'side', side: 'right', label: label, x: pos.x, y: pos.y, r: 52, color: addColor,
+    title: title, cat: $('addCat').value.trim(), sub: [], desc: $('addDesc').value,
+    chips: chips, topics: tn != null ? [{ n: tn, label: '#' + tn }] : []
+  };
+  S.nodes.push(node);
+  closeSheet();
+  selNode = node.id;
+  saveState();
+  render();
+  toast('노드를 추가했어요 · 끌어서 옮겨보세요');
+}
+
+function openMenuSheet() {
+  $('mnStatus').textContent = '노드 ' + S.nodes.length + ' · 선 ' + S.edges.length + ' · 자동 저장 (이 브라우저)';
+  $('mnConfirm').hidden = true;
+  openSheet('menu');
+}
+
+function setConnect(on) {
+  connectMode = !!on;
+  connectFrom = null;
+  if (!connectMode) selNode = null;
+  render();
+  if (connectMode) toast('연결 모드 · 출발 노드를 탭하세요');
+}
+
+function undo() {
+  if (!undoStack.length) { toast('되돌릴 작업이 없어요'); return; }
+  if (sheetType) closeSheet();
+  const prev = undoStack.pop();
+  try { S = normalize(JSON.parse(prev)); } catch (e) { toast('되돌리기 실패'); return; }
+  selNode = null; connectFrom = null;
+  saveState();
+  render();
+  toast('되돌렸어요');
+}
+
+function doReset() {
+  pushUndo();
+  const init = normalize(JSON.parse(JSON.stringify(INITIAL)));
+  if (sheetType) closeSheet();
+  S = init;
+  selNode = null; connectFrom = null;
+  saveState();
+  render();
+  fitAll();
+  toast('초기값으로 복원했어요 (↶ 되돌리기 가능)');
+}
+
+function exportJSON() {
+  const payload = { app: 'itpe-big-map-editor', version: 1, exportedAt: new Date().toISOString(), nodes: S.nodes, edges: S.edges, banners: S.banners, texts: S.texts };
+  download(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'itpe-big-map.json');
+  toast('JSON 내보내기 완료');
+}
+function importFile() {
+  const fi = $('fileInput');
+  const file = fi.files && fi.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = function () {
+    try {
+      const obj = JSON.parse(String(rd.result));
+      if (!obj || !Array.isArray(obj.nodes) || !obj.nodes.length) throw new Error('노드가 없는 파일');
+      if (sheetType) closeSheet();
+      pushUndo();
+      S = normalize(obj);
+      selNode = null; connectFrom = null;
+      saveState(); render(); fitAll();
+      toast('불러왔어요 · 노드 ' + S.nodes.length + '개 · 선 ' + S.edges.length + '개');
+    } catch (err) {
+      toast('JSON을 불러오지 못했어요: ' + (err && err.message ? err.message : '형식 오류'));
+    }
+    fi.value = '';
+  };
+  rd.readAsText(file);
+}
+
+function download(blob, name) {
+  const a = document.createElement('a');
+  const u = URL.createObjectURL(blob);
+  a.href = u; a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 2000);
+}
+function stamp() {
+  const d = new Date();
+  const p = function (x) { return String(x).padStart(2, '0'); };
+  return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+}
+function exportPNG() {
+  try {
+    const rect = svg.getBoundingClientRect();
+    const ratio = 2;
+    const W = Math.max(200, Math.round(rect.width * ratio));
+    const H = Math.max(200, Math.round(rect.height * ratio));
+    const inner = buildSVG(true);
+    const svgStr = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+      '<style>text{font-family:' + FONT_CSS.replace(/"/g, "'") + '}</style>' +
+      '<rect width="' + W + '" height="' + H + '" fill="' + P.bg + '"/>' +
+      '<g transform="translate(' + (view.tx * ratio).toFixed(2) + ',' + (view.ty * ratio).toFixed(2) + ') scale(' + (view.s * ratio).toFixed(4) + ')">' + inner + '</g></svg>';
+    const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = function () {
+      try {
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        cv.toBlob(function (b) {
+          if (b) { download(b, 'itpe-big-map-' + stamp() + '.png'); toast('PNG 이미지로 저장했어요'); }
+          else toast('PNG 생성 실패');
+        }, 'image/png');
+      } catch (e) { URL.revokeObjectURL(url); toast('PNG 생성 실패'); }
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); toast('PNG 생성 실패'); };
+    img.src = url;
+  } catch (e) { toast('PNG 생성 실패'); }
+}
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
+}
+
+/* =====================================================================
+ *  이벤트 바인딩
+ * ===================================================================== */
+function bindEvents() {
+  $('btnAddNode').addEventListener('click', openAddSheet);
+  $('btnConnect').addEventListener('click', function () { setConnect(!connectMode); });
+  $('btnMenu').addEventListener('click', openMenuSheet);
+  $('btnHintClose').addEventListener('click', function () { setConnect(false); });
+  $('btnZoomIn').addEventListener('click', function () { zoomBy(1.25); });
+  $('btnZoomOut').addEventListener('click', function () { zoomBy(0.8); });
+  document.querySelectorAll('.jump-chip').forEach(function (b) {
+    b.addEventListener('click', function () { jump(b.getAttribute('data-jump')); });
+  });
+
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop && Date.now() - sheetOpenedAt > 320) closeSheet(); });
+  document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeSheet); });
+
+  $('ndDone').addEventListener('click', closeSheet);
+  $('ndConnect').addEventListener('click', function () {
+    const id = editingNodeId; if (!id) return;
+    closeSheet();
+    connectMode = true; connectFrom = id; selNode = id;
+    render();
+    toast('연결 모드 · 도착 노드를 탭하세요');
+  });
+  $('ndDelete').addEventListener('click', function () {
+    const n = byId(editingNodeId); if (!n) return;
+    const cnt = S.edges.filter(function (e) { return e.from === n.id || e.to === n.id; }).length;
+    $('ndConfirmText').textContent = '"' + (n.title || n.label || '노드') + '" 노드와 연결선 ' + cnt + '개를 삭제할까요?';
+    $('ndConfirm').hidden = false;
+  });
+  $('ndConfirmNo').addEventListener('click', function () { $('ndConfirm').hidden = true; });
+  $('ndConfirmYes').addEventListener('click', deleteEditingNode);
+  sheetNode.addEventListener('focusin', function (e) { if (e.target && e.target.matches && e.target.matches('input,textarea') && editingNodeId) pushUndoOnce(); });
+
+  $('ndTitleIn').addEventListener('input', function () { const n = byId(editingNodeId); if (!n) return; pushUndoOnce(); n.title = $('ndTitleIn').value; $('ndTitle').textContent = n.title || '(제목 없음)'; render(); scheduleSave(); });
+  $('ndCatIn').addEventListener('input', function () { const n = byId(editingNodeId); if (!n) return; pushUndoOnce(); n.cat = $('ndCatIn').value; $('ndCat').textContent = n.cat || ''; render(); scheduleSave(); });
+  $('ndChipsIn').addEventListener('input', function () { const n = byId(editingNodeId); if (!n) return; pushUndoOnce(); n.chips = splitList($('ndChipsIn').value); render(); scheduleSave(); });
+  $('ndTopicsIn').addEventListener('input', function () { const n = byId(editingNodeId); if (!n) return; pushUndoOnce(); n.topics = parseTopics($('ndTopicsIn').value, n.topics); renderLinks(n); render(); scheduleSave(); });
+  $('ndLabelIn').addEventListener('input', function () { const n = byId(editingNodeId); if (!n) return; pushUndoOnce(); n.label = $('ndLabelIn').value; $('ndBadge').textContent = n.label || '●'; render(); scheduleSave(); });
+  $('ndDescIn').addEventListener('input', function () { const n = byId(editingNodeId); if (!n) return; pushUndoOnce(); n.desc = $('ndDescIn').value; scheduleSave(); });
+
+  $('edDone').addEventListener('click', closeSheet);
+  sheetEdge.addEventListener('focusin', function (e) { if (e.target && e.target.matches && e.target.matches('input,textarea') && editingEdgeId) pushUndoOnce(); });
+  $('edLabelIn').addEventListener('input', function () { const e = edgeById(editingEdgeId); if (!e) return; pushUndoOnce(); e.label = $('edLabelIn').value; render(); scheduleSave(); });
+  $('edArrows').querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const e = edgeById(editingEdgeId); if (!e) return;
+      pushUndoOnce(); e.arrows = b.getAttribute('data-v'); setSeg($('edArrows'), e.arrows); render(); scheduleSave();
+    });
+  });
+  $('edDelete').addEventListener('click', function () { $('edConfirm').hidden = false; });
+  $('edConfirmNo').addEventListener('click', function () { $('edConfirm').hidden = true; });
+  $('edConfirmYes').addEventListener('click', deleteEditingEdge);
+
+  $('addSave').addEventListener('click', saveNewNode);
+  ['addTitle','addCat','addTopic','addLabel','addChips'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); saveNewNode(); } });
+  });
+
+  $('mnExport').addEventListener('click', exportJSON);
+  $('mnImport').addEventListener('click', function () { $('fileInput').click(); });
+  $('mnPng').addEventListener('click', exportPNG);
+  $('mnUndo').addEventListener('click', undo);
+  $('mnReset').addEventListener('click', function () { $('mnConfirm').hidden = false; });
+  $('mnConfirmNo').addEventListener('click', function () { $('mnConfirm').hidden = true; });
+  $('mnConfirmYes').addEventListener('click', doReset);
+  $('fileInput').addEventListener('change', importFile);
+
+  window.addEventListener('keydown', function (ev) {
+    const tgt = ev.target;
+    const typing = tgt && tgt.matches && tgt.matches('input,textarea');
+    if (ev.key === 'Escape') {
+      if (sheetType) closeSheet();
+      else if (connectMode) setConnect(false);
+      else if (selNode) { selNode = null; render(); }
+      return;
+    }
+    if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && (ev.key === 'z' || ev.key === 'Z') && !typing) { ev.preventDefault(); undo(); }
+  });
+
+  svg.addEventListener('wheel', function (ev) {
+    ev.preventDefault();
+    const rect = svg.getBoundingClientRect();
+    const f = ev.deltaY < 0 ? 1.12 : 0.89;
+    zoomAt(f, ev.clientX - rect.left, ev.clientY - rect.top);
+  }, { passive: false });
+  stage.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+}
+
+/* =====================================================================
+ *  시작
+ * ===================================================================== */
+function syncTop() {
+  const h = topbar.offsetHeight;
+  document.documentElement.style.setProperty('--top', h + 'px');
+}
+function initialView() {
+  if (window.innerWidth < 720) jump('spine'); else fitAll();
+}
+
+function init() {
+  readPalette();
+  syncTop();
+  const saved = loadSaved();
+  S = normalize(saved || INITIAL);
+  bindEvents();
+  render();
+  syncTop();
+  initialView();
+  if (saved) toast('저장해 둔 편집본을 불러왔어요');
+  if (window.ResizeObserver) { try { new ResizeObserver(syncTop).observe(topbar); } catch (e) {} }
+  window.addEventListener('resize', syncTop);
+  window.addEventListener('orientationchange', function () { setTimeout(syncTop, 120); });
+  const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq) {
+    const onChange = function () { readPalette(); render(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+}
+
+init();
+
+
+})();
+</script>
+</body>
+</html>
