@@ -1189,8 +1189,14 @@ function jump(name) {
   if (!nodes.length) { fitAll(); return; }
   const inGroup = new Set(nodes.map(n => n.id));
   const edges = S.edges.filter(e => inGroup.has(e.from) && inGroup.has(e.to));
-  const b = sceneBBox(nodes, edges);
+  let b = sceneBBox(nodes, edges);
   if (!b) return;
+  // 구역 제목 배너가 그룹 바로 위에 걸쳐 있으면 잘리지 않게 함께 맞춤
+  for (const bn of S.banners) {
+    if (bn.x >= b.minX - 60 && bn.x + bn.w <= b.maxX + 60 && bn.y + bn.h <= b.minY + 4 && b.minY - bn.y < 160) {
+      b = mergeBBox(b, { minX: bn.x, minY: bn.y, maxX: bn.x + bn.w, maxY: bn.y + bn.h });
+    }
+  }
   // 좌우로 긴 줄(네트워크·AI Factory·MLLM)은 좁은 화면에서 전체를 맞추면 너무 작아지므로
   // 읽을 수 있는 최소 배율을 두고 가운데를 보여 준다.
   const minS = (window.innerWidth < 720 && name !== 'spine') ? (name === 'aisec' ? 0.28 : 0.5) : 0.04;
