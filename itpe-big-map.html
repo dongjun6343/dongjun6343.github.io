@@ -3,43 +3,27 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover" />
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#0B0F17" />
 <title>ITPE 빅 흐름도 — 인터랙티브 에디터</title>
 <style>
+  /* 고정 다크 테마 — OS 라이트/다크 설정과 무관하게 항상 검정 바탕 + 흰 글자 */
   :root {
-    --bg: #ffffff;
-    --bg-sub: #f6f8fc;
-    --ink: #1e293b;
-    --ink-sub: #475569;
-    --ink-dim: #94a3b8;
-    --line: #cbd5e1;
-    --edge: #475569;
-    --card: #ffffff;
-    --card-border: #e2e8f0;
-    --hub: #f2672e;
-    --chip-bg: #f1f5f9;
-    --accent: #2563eb;
-    --danger: #e11d48;
-    --shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    color-scheme: dark;
+    --bg: #0B0F17;
+    --bg-sub: #111827;
+    --ink: #F8FAFC;
+    --ink-sub: #CBD5E1;
+    --ink-dim: #94A3B8;
+    --line: #334155;
+    --edge: #CBD5E1;
+    --card: #111827;
+    --card-border: #263244;
+    --hub: #F2672E;
+    --chip-bg: #172033;
+    --accent: #2563EB;
+    --danger: #FB7185;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     --top: 104px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f172a;
-      --bg-sub: #1e293b;
-      --ink: #f1f5f9;
-      --ink-sub: #cbd5e1;
-      --ink-dim: #64748b;
-      --line: #334155;
-      --edge: #94a3b8;
-      --card: #1e293b;
-      --card-border: #334155;
-      --chip-bg: #334155;
-      --accent: #60a5fa;
-      --danger: #fb7185;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
-    }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   button { touch-action: manipulation; }
@@ -154,17 +138,16 @@
   #toast {
     position: fixed; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom));
     transform: translate(-50%, 10px); z-index: 70;
-    background: #0f172a; color: #fff; padding: 9px 14px; border-radius: 12px;
+    background: #F8FAFC; color: #0B0F17; padding: 9px 14px; border-radius: 12px;
     font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none;
     transition: opacity 0.18s, transform 0.18s; max-width: calc(100vw - 24px); text-align: center;
   }
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
-  @media (prefers-color-scheme: dark) { #toast { background: #e2e8f0; color: #0f172a; } }
 
   /* ---------- Bottom sheet ---------- */
   .sheet-backdrop {
     position: fixed; inset: 0; z-index: 50;
-    background: rgba(15, 23, 42, 0.42);
+    background: rgba(0, 0, 0, 0.62);
     display: none; align-items: flex-end; justify-content: center;
   }
   .sheet-backdrop.open { display: flex; }
@@ -182,7 +165,8 @@
   .sheet-badge {
     width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    color: #fff; font-weight: 800; font-size: 14px; padding: 0 3px; text-align: center;
+    background: #172033; border: 2px solid var(--card-border);
+    color: #F8FAFC; font-weight: 800; font-size: 14px; padding: 0 3px; text-align: center;
   }
   .sheet-title { font-size: 17px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
   .sheet-cat { font-size: 12px; color: var(--ink-sub); margin-top: 2px; overflow-wrap: anywhere; }
@@ -195,7 +179,7 @@
   .mm-link {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 7px 12px; border-radius: 10px;
-    background: #2563eb; color: #fff; text-decoration: none;
+    background: var(--accent); color: #fff; text-decoration: none;
     font-size: 12.5px; font-weight: 700;
   }
   .mm-link.alt { background: var(--bg-sub); color: var(--ink); border: 1px solid var(--card-border); }
@@ -1031,11 +1015,11 @@ function layoutNodeText(n) {
   if (lay === 'hub') {
     const tl = String(n.title || '').split('\n');
     const fA = Math.min(26, n.r * 0.29), fB = Math.min(24, n.r * 0.27), fC = Math.min(16, n.r * 0.18);
-    if (tl[0]) put(tl[0], n.y - 18, fA, 800, '#fff', n.x, 'middle');
-    if (tl[1]) put(tl[1], n.y + 26, fB, 800, '#fff', n.x, 'middle');
-    for (let i = 2; i < tl.length; i++) put(tl[i], n.y + 48 + (i - 2) * 20, 15, 800, '#fff', n.x, 'middle');
+    if (tl[0]) put(tl[0], n.y - 18, fA, 800, '#F8FAFC', n.x, 'middle');
+    if (tl[1]) put(tl[1], n.y + 26, fB, 800, '#F8FAFC', n.x, 'middle');
+    for (let i = 2; i < tl.length; i++) put(tl[i], n.y + 48 + (i - 2) * 20, 15, 800, '#F8FAFC', n.x, 'middle');
     const base = n.y + 52 + Math.max(0, tl.length - 2) * 20;
-    (n.sub || []).forEach((s, i) => put(s, base + i * 19, fC, 700, '#FFF3EC', n.x, 'middle'));
+    (n.sub || []).forEach((s, i) => put(s, base + i * 19, fC, 700, '#CBD5E1', n.x, 'middle'));
   } else if (lay === 'branch') {
     const side = n.side === 'left' ? 'left' : 'right';
     const x = n.x + (side === 'left' ? -(n.r + 12) : (n.r + 12));
@@ -1043,17 +1027,17 @@ function layoutNodeText(n) {
     put(n.title, n.y - 2, 19, 700, P.inkSub, x, anchor);
     (n.sub || []).forEach((s, i) => put(s, n.y + 22 + i * 20, 15, 500, P.inkDim, x, anchor));
   } else if (lay === 'top') {
-    put(n.title, n.y - n.r - 14, n.tsize || 18, 800, n.color, n.x, 'middle');
+    put(n.title, n.y - n.r - 14, n.tsize || 18, 800, inkFor(n.color), n.x, 'middle');
     (n.sub || []).forEach((s, i) => put(s, n.y + n.r + 26 + i * 21, 13.5, 500, P.inkSub, n.x, 'middle'));
   } else if (lay === 'right') {
     const x = n.x + n.r + 18;
-    put(n.title, n.y - 6, 18, 800, n.color, x, 'start');
+    put(n.title, n.y - 6, 18, 800, inkFor(n.color), x, 'start');
     (n.sub || []).forEach((s, i) => put(s, n.y + 18 + i * 24, 15, 500, P.inkSub, x, 'start'));
   } else {
     const side = n.side === 'left' ? 'left' : 'right';
     const x = n.x + (side === 'left' ? -(n.r + 30) : (n.r + 30));
     const anchor = side === 'left' ? 'end' : 'start';
-    put(n.cat, n.y - 26, 16, 700, n.color, x, anchor);
+    put(n.cat, n.y - 26, 16, 700, inkFor(n.color), x, anchor);
     put(n.title, n.y + 6, 27, 800, P.ink, x, anchor);
     (n.sub || []).forEach((s, i) => put(s, n.y + 34 + i * 24, 18, 500, P.inkSub, x, anchor));
     if (!(n.sub || []).length && (n.chips || []).length) put('· ' + n.chips.slice(0, 4).join(' · '), n.y + 34, 15, 500, P.inkSub, x, anchor);
@@ -1064,9 +1048,58 @@ function layoutNodeText(n) {
 /* =====================================================================
  *  SVG 생성
  * ===================================================================== */
+function hexToRgb(c) {
+  const m = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.exec(String(c == null ? '' : c).trim());
+  if (!m) return null;
+  let h = m[1];
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+function relLum(rgb) {
+  const f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+}
+function mixToward(c, r2, g2, b2, t) {
+  const rgb = hexToRgb(c); if (!rgb) return c;
+  const v = [0, 1, 2].map(function (i) { const tgt = [r2, g2, b2][i]; return Math.round(rgb[i] + (tgt - rgb[i]) * t); });
+  return '#' + v.map(function (x) { return ('0' + Math.max(0, Math.min(255, x)).toString(16)).slice(-2); }).join('').toUpperCase();
+}
+/* 고정 다크 테마(#0B0F17 바탕)에서 컬러 글자가 묻히지 않게 밝기를 끌어올림 */
+function inkFor(c) {
+  if (!hexToRgb(c)) return c;
+  let out = c;
+  for (let i = 0; i < 16 && relLum(hexToRgb(out)) < 0.42; i++) out = mixToward(out, 248, 250, 252, 0.16);
+  return out;
+}
+/* 노드 원 테두리 — 색은 유지하되 어두운 색만 살짝 밝게 (은은한 포인트 1줄) */
+function strokeFor(c) {
+  if (!hexToRgb(c)) return c;
+  let out = c;
+  for (let i = 0; i < 8 && relLum(hexToRgb(out)) < 0.15; i++) out = mixToward(out, 248, 250, 252, 0.16);
+  return out;
+}
+/* 어두운 원 안 라벨은 항상 흰색, 밝은 색 배지 글자만 어둡게 */
+function badgeInk(c) {
+  const rgb = hexToRgb(c);
+  return (rgb && relLum(rgb) > 0.42) ? '#0B0F17' : '#F8FAFC';
+}
+/* 연결선 — 기본은 밝은 슬레이트 점선, 강조(연계) 선만 은은한 포인트 색 */
+const EMPHASIS_EDGES = new Set([
+  'e-vllm-aidc', 'e-flywheel', 'e-3-aisec',
+  'e-153-llmg1', 'e-153-llmg2',
+  'e-lg1-01', 'e-lg1-02', 'e-lg1-03', 'e-lg1-04', 'e-lg1-05',
+  'e-lg2-06', 'e-lg2-07', 'e-lg2-08', 'e-lg2-09', 'e-lg2-10',
+  'e-mllm4-opc'
+]);
+function edgeStroke(e) {
+  if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
+  if (e.color === 'edge') return '#CBD5E1';
+  if (e.color === 'line') return '#64748B';
+  return (Number(e.width) || 3.5) >= 4 ? '#CBD5E1' : '#94A3B8';
+}
 function resolveColor(c) {
   if (c === 'edge') return P.edge;
-  if (c === 'line') return P.line;
+  if (c === 'line') return '#64748B';
   if (c === 'dim') return P.inkDim;
   return c || P.edge;
 }
@@ -1134,7 +1167,7 @@ function edgeLabelSVG(e, mid, col) {
   const h = lines.length * lh + padY * 2 - 2;
   const ax = mid.x + (e.lx || 0), ay = mid.y + (e.ly || 0);
   let s = '<g class="edge-label" data-edge-id="' + esc(e.id) + '">';
-  s += '<rect x="' + f1(ax - w / 2) + '" y="' + f1(ay - h / 2) + '" width="' + w + '" height="' + h + '" rx="10" fill="' + P.card + '" stroke="' + col + '" stroke-width="1.6"/>';
+  s += '<rect x="' + f1(ax - w / 2) + '" y="' + f1(ay - h / 2) + '" width="' + w + '" height="' + h + '" rx="10" fill="#0B0F17" stroke="' + col + '" stroke-width="1.6"/>';
   for (let i = 0; i < lines.length; i++) {
     s += '<text x="' + f1(ax) + '" y="' + f1(ay - h / 2 + padY + fs * 0.82 + i * lh) + '" font-size="' + fs + '" font-weight="800" fill="' + (i === 0 ? P.ink : col) + '" text-anchor="middle">' + esc(lines[i]) + '</text>';
   }
@@ -1144,20 +1177,20 @@ function edgeLabelSVG(e, mid, col) {
 
 function nodeSVG(n) {
   const lay = n.layout || 'side';
+  const st = strokeFor(n.color);
   let s = '<g class="node-g" data-node-id="' + esc(n.id) + '">';
   s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (n.r + 6) + '" fill="' + P.bg + '"/>';
   if (lay === 'hub') {
-    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="' + n.color + '"/>';
-    s += '<line x1="' + f1(n.x - n.r * 0.6) + '" y1="' + (n.y - 4) + '" x2="' + f1(n.x + n.r * 0.6) + '" y2="' + (n.y - 4) + '" stroke="#fff" stroke-width="2.5"/>';
+    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="#172033" stroke="' + st + '" stroke-width="3.2"/>';
+    s += '<line x1="' + f1(n.x - n.r * 0.6) + '" y1="' + (n.y - 4) + '" x2="' + f1(n.x + n.r * 0.6) + '" y2="' + (n.y - 4) + '" stroke="#64748B" stroke-width="2.2"/>';
   } else if (lay === 'branch') {
-    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="' + P.bgSub + '" stroke="' + P.line + '" stroke-width="2.5" stroke-dasharray="5 4"/>';
-    s += '<text x="' + n.x + '" y="' + f1(n.y + n.r * 0.34) + '" font-size="' + Math.round(n.r * 0.95) + '" font-weight="800" fill="' + P.inkDim + '" text-anchor="middle">' + esc(n.label || '+') + '</text>';
+    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="#111827" stroke="#64748B" stroke-width="2.4" stroke-dasharray="5 4"/>';
+    s += '<text x="' + n.x + '" y="' + f1(n.y + n.r * 0.34) + '" font-size="' + Math.round(n.r * 0.95) + '" font-weight="800" fill="#CBD5E1" text-anchor="middle">' + esc(n.label || '+') + '</text>';
   } else {
-    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="' + n.color + '"/>';
-    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + Math.max(6, n.r - 8) + '" fill="none" stroke="#fff" stroke-width="2.4"/>';
+    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="#111827" stroke="' + st + '" stroke-width="2.8"/>';
     if (n.label !== '') {
       const fs = labelFontSize(n);
-      s += '<text x="' + n.x + '" y="' + f1(n.y + fs * 0.36) + '" font-size="' + f1(fs) + '" font-weight="800" fill="#fff" text-anchor="middle">' + esc(n.label) + '</text>';
+      s += '<text x="' + n.x + '" y="' + f1(n.y + fs * 0.36) + '" font-size="' + f1(fs) + '" font-weight="800" fill="#F8FAFC" text-anchor="middle">' + esc(n.label) + '</text>';
     }
   }
   const L = layoutNodeText(n);
@@ -1178,7 +1211,7 @@ function buildSVG(forExport) {
   for (const e of S.edges) {
     const g = edgeGeom(e);
     if (!g) continue;
-    const col = resolveColor(e.color), w = e.width || 3.5;
+    const col = edgeStroke(e), w = e.width || 3.5;
     const dash = (e.dash && e.dash.length) ? ' stroke-dasharray="' + e.dash.join(' ') + '"' : '';
     lines += '<path d="' + g.d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + dash + ' stroke-linecap="round"/>';
     for (const p of g.arrows) lines += '<polygon points="' + p + '" fill="' + col + '"/>';
@@ -1189,8 +1222,8 @@ function buildSVG(forExport) {
 
   s += '<g pointer-events="none">';
   for (const b of S.banners) {
-    s += '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="12" fill="' + P.bgSub + '" stroke="' + b.color + '" stroke-width="1.5" stroke-dasharray="6 5"/>';
-    s += '<text x="' + f1(b.x + b.w / 2) + '" y="' + f1(b.y + b.h / 2 + 5.5) + '" font-size="16" font-weight="800" fill="' + b.color + '" text-anchor="middle">' + esc(b.text) + '</text>';
+    s += '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="12" fill="#111827" fill-opacity="0.9" stroke="' + strokeFor(b.color) + '" stroke-width="1.5" stroke-dasharray="6 5"/>';
+    s += '<text x="' + f1(b.x + b.w / 2) + '" y="' + f1(b.y + b.h / 2 + 5.5) + '" font-size="16" font-weight="800" fill="#F8FAFC" text-anchor="middle">' + esc(b.text) + '</text>';
   }
   for (const t of S.texts) {
     s += '<text x="' + t.x + '" y="' + t.y + '" font-size="' + (t.size || 19) + '" font-weight="700" fill="' + resolveColor(t.color || 'dim') + '" text-anchor="' + (t.anchor || 'middle') + '">' + esc(t.text) + '</text>';
@@ -1509,7 +1542,9 @@ function openNodeSheet(id) {
   if (!n) return;
   editingNodeId = id; selNode = id; sheetUndoPushed = false;
   $('ndBadge').textContent = n.label || '●';
-  $('ndBadge').style.background = /^#/.test(n.color || '') ? n.color : '#2563EB';
+  $('ndBadge').style.background = '#172033';
+  $('ndBadge').style.borderColor = /^#/.test(n.color || '') ? strokeFor(n.color) : '#2563EB';
+  $('ndBadge').style.color = '#F8FAFC';
   $('ndTitle').textContent = n.title || '(제목 없음)';
   $('ndCat').textContent = n.cat || '';
   $('ndTitleIn').value = (n.title || '').replace(/\n/g, ' ');
@@ -1520,7 +1555,7 @@ function openNodeSheet(id) {
   $('ndDescIn').value = n.desc || '';
   $('ndConfirm').hidden = true;
   (function paint(color) {
-    const pick = function (c) { pushUndoOnce(); n.color = c; $('ndBadge').style.background = c; paint(c); render(); scheduleSave(); };
+    const pick = function (c) { pushUndoOnce(); n.color = c; $('ndBadge').style.borderColor = strokeFor(c); paint(c); render(); scheduleSave(); };
     renderSwatches($('ndSwatches'), color, pick);
   })(n.color);
   renderLinks(n);
@@ -1850,11 +1885,6 @@ function init() {
   if (window.ResizeObserver) { try { new ResizeObserver(syncTop).observe(topbar); } catch (e) {} }
   window.addEventListener('resize', syncTop);
   window.addEventListener('orientationchange', function () { setTimeout(syncTop, 120); });
-  const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-  if (mq) {
-    const onChange = function () { readPalette(); render(); };
-    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
-  }
 }
 
 init();
