@@ -263,6 +263,7 @@
     <button class="jump-chip" data-jump="sec">🛡️ 보안</button>
     <button class="jump-chip" data-jump="cloud">☁️ 클라우드</button>
     <button class="jump-chip" data-jump="pm">📊 경영·PM</button>
+    <button class="jump-chip" data-jump="db">🗄️ DB</button>
     <button class="jump-chip" data-jump="fit">🔍 맞춤</button>
   </div>
 </div>
@@ -934,7 +935,32 @@ const INITIAL = {
       sub:["ITSM·#369 ITIL 5.0 · #287 SLA · #368 AI 감리"],
       desc:"성과를 측정하고 운영·감리로 닫는 단계예요. EVM(#233: PV·EV·AC·EAC)으로 일정·비용 성과를 측정하고 IT-ROI 사·중·사(#209)로 투자 성과를 평가해요. EA(#70 4대 뷰)와 ISP vs ISMP(#115)로 정보화 청사진을 세우고, ITSM/SLA(#212)·ITIL 5.0(#369)·공공 SLA 2027 의무(#287)·BCP/DR(#213·#214)로 운영을 이어가요. 감리 vs PMO(#251)·클라우드 감리(#248)·AI 감리(#368)·데이터 가치평가(#267)·ESG/GRC(#215)·AX 2.0(#224)까지 포함해요.",
       chips:["EVM(#233)","IT-ROI 사·중·사(#209)","EA(#70)","ISP vs ISMP(#115)","ITSM/SLA(#212)","ITIL 5.0(#369)","공공 SLA 2027 의무(#287)","BCP/DR(#213·#214)","감리 vs PMO(#251)","클라우드 감리(#248)","AI 감리(#368)","데이터 가치평가(#267)","ESG/GRC(#215)","AX 2.0(#224)"],
-      topics:[{n:233,label:"#233 획득가치관리 (EVM)"},{n:209,label:"#209 IT-ROI 투자성과평가모델"},{n:70,label:"#70 EA (전사적 아키텍처) 4대 뷰"},{n:115,label:"#115 ISP vs ISMP"},{n:251,label:"#251 정보시스템 감리 · PMO"},{n:368,label:"#368 AI 서비스 구축 사업 감리 점검 가이드"}] }
+      topics:[{n:233,label:"#233 획득가치관리 (EVM)"},{n:209,label:"#209 IT-ROI 투자성과평가모델"},{n:70,label:"#70 EA (전사적 아키텍처) 4대 뷰"},{n:115,label:"#115 ISP vs ISMP"},{n:251,label:"#251 정보시스템 감리 · PMO"},{n:368,label:"#368 AI 서비스 구축 사업 감리 점검 가이드"}] },
+    /* ===== 🗄️ DB 대륙 — 설계·무결성 → 트랜잭션·복구 → 인덱스·튜닝 → 분산·AI·품질 ===== */
+    { id:"db-design", layout:"top", tsize:15, label:"설계", x:-1000, y:1900, r:44, color:"#059669",
+      title:"설계·무결성 · #42·#271·#343", cat:"🗄️ DB 대륙 ① · 정규화·반정규화 · 무결성 제약 · 연결함정",
+      sub:["도·부·이·결 · 개·참·속·사·키·도 · 연결함정"],
+      desc:"DB 설계의 기초예요. 정규화(1NF~BCNF)로 중복과 이상현상을 없애고 성능을 위해 반정규화하는 도·부·이·결(#42), 개체·참조·속성·사용자정의·키·도메인 6대 무결성 제약(#271 개·참·속·사·키·도), 관계 차수가 모호해 조인 결과를 부풀리거나 빠뜨리는 연결함정(#343 부채꼴·균열 함정)이 핵심이에요.",
+      chips:["정규화(1NF~BCNF)·반정규화(#42 도·부·이·결)","DB 무결성 제약(#271 개·참·속·사·키·도)","연결함정(#343 부채꼴·균열 함정)"],
+      topics:[{n:42,label:"#42 정규화(1NF~BCNF)·반정규화"},{n:271,label:"#271 데이터베이스 무결성 제약"},{n:343,label:"#343 연결함정 (Connection Trap)"}] },
+    { id:"db-tx", layout:"top", tsize:15, label:"ACID", x:-1340, y:1900, r:44, color:"#059669",
+      title:"트랜잭션·복구 · #398·#6·#19·#150", cat:"🗄️ DB 대륙 ② · ACID · 격리 수준 · MVCC · WAL·ARIES 복구",
+      sub:["격리 수준 · MVCC · WAL·ARIES (로·체·리·언)"],
+      desc:"트랜잭션의 신뢰성을 지키는 단계예요. 원·일·격·지 ACID(#398), 언·커·리·시 4단계 격리 수준(#6)과 더·반·팬 3대 읽기 이상, 읽기를 비차단하는 MVCC 다중 버전 동시성 제어(#19), 로·체·리·언 WAL·ARIES 장애 복구(#150 · Steal/No-Force)가 핵심이에요.",
+      chips:["ACID(#398 원·일·격·지)","트랜잭션 격리 수준(#6 언·커·리·시)","MVCC 다중 버전 동시성 제어(#19)","장애 복구 WAL·ARIES(#150 로·체·리·언 · Steal/No-Force)"],
+      topics:[{n:398,label:"#398 ACID"},{n:6,label:"#6 트랜잭션 격리 수준"},{n:19,label:"#19 MVCC"},{n:150,label:"#150 DB 장애 복구 (WAL·ARIES)"}] },
+    { id:"db-idx", layout:"top", tsize:15, label:"색인", x:-1680, y:1900, r:44, color:"#059669",
+      title:"인덱스·튜닝 · #277·#8·#281·#342·#280", cat:"🗄️ DB 대륙 ③ · 클러스터드/논클러스터드 · B+/LSM-Tree · 다차원 색인 · SQL 튜닝",
+      sub:["B+/LSM-Tree · 다차원 · SQL 튜닝·힌트"],
+      desc:"조회 성능을 좌우하는 색인과 튜닝 단계예요. 클러스터드·논클러스터드 인덱스(#277), B-Tree vs LSM-Tree(#8), 다차원 색인 R-Tree·K-D·Grid·Quad(#281), DB 튜닝·힌트(#342), 정적/동적 SQL·바인드 변수(#280)가 핵심이에요.",
+      chips:["클러스터드·논클러스터드(#277)","B-Tree vs LSM-Tree(#8)","다차원 색인 R/K-D/Grid/Quad(#281)","DB 튜닝·힌트(#342)","정적/동적 SQL·바인드 변수(#280)"],
+      topics:[{n:277,label:"#277 DB 인덱스 (클러스터드)"},{n:8,label:"#8 B-Tree vs LSM-Tree"},{n:281,label:"#281 다차원 색인구조"},{n:342,label:"#342 DB 튜닝 · 힌트"},{n:280,label:"#280 정적 SQL vs 동적 SQL"}] },
+    { id:"db-dist", layout:"top", tsize:15, label:"분산", x:-2020, y:1900, r:44, color:"#059669",
+      title:"분산·AI·품질 · #268·#273·#272·#269·#270·#60", cat:"🗄️ DB 대륙 ④ · 분산 DB 투명성 · 파티셔닝·샤딩 · Lakehouse · DQM · Vector DB·RAG",
+      sub:["샤딩 · Lakehouse · DQM · Vector DB·RAG"],
+      desc:"여러 서버와 AI 데이터까지 넓히는 단계예요. 분산 DB 6대 투명성(#268), 파티셔닝·샤딩(#273), 오픈소스 DBMS 전환(#272), 데이터 레이크·스웜프·Lakehouse(#269), DQM·관측 5대 축(#270), Vector DB·ANN(#60 HNSW·IVF·PQ) · 하이브리드 검색(#300) · RAG(#18) · GraphRAG(#27)가 핵심이에요.",
+      chips:["분산 DB 6대 투명성(#268)","파티셔닝·샤딩(#273)","오픈소스 DBMS 전환(#272)","데이터 레이크·스웜프·Lakehouse(#269)","DQM·관측 5대 축(#270)","Vector DB·ANN(#60 HNSW·IVF·PQ)","하이브리드 검색(#300)","RAG(#18)","GraphRAG(#27)"],
+      topics:[{n:268,label:"#268 분산 데이터베이스 · 투명성"},{n:273,label:"#273 DB 분할 · 파티셔닝 · 샤딩"},{n:272,label:"#272 오픈소스 DBMS 전환"},{n:269,label:"#269 데이터 레이크 · 스웜프"},{n:270,label:"#270 데이터 품질관리 · 관측가능성"},{n:60,label:"#60 Vector DB · ANN"},{n:300,label:"#300 하이브리드 검색"},{n:18,label:"#18 RAG"},{n:27,label:"#27 GraphRAG"}] },
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -1046,6 +1072,13 @@ const INITIAL = {
     { id:"e-pm23", from:"pm-agile", to:"pm-pmbok", color:"#7C3AED", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-pm34", from:"pm-pmbok", to:"pm-value", color:"#7C3AED", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
 
+
+    /* ===== 🗄️ DB 대륙 연결: 설계·무결성 → 트랜잭션·복구 → 인덱스·튜닝 → 분산·AI·품질 ← 5 ===== */
+    { id:"e-db12", from:"db-design", to:"db-tx", color:"#059669", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-db23", from:"db-tx", to:"db-idx", color:"#059669", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-db34", from:"db-idx", to:"db-dist", color:"#059669", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-db-entry", from:"5", to:"db-design", color:"#059669", width:4, dash:[9,7], arrows:"end", label:"Vector DB·RAG·DQM", bend:-212, lx:0, ly:0 },
+
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -1057,7 +1090,8 @@ const INITIAL = {
     { id:"b-sec7", x:-850, y:832, w:660, h:34, color:"#B91C1C", text:"🛡️ 보안 7계층 대륙 (사·시·물 / 데·네·응·통): 인프라 위협↔대응 · 서비스 위협↔대응" },
     { id:"b-sov", x:-890, y:330, w:800, h:34, color:"#A16207", text:"🏛️ 데이터 주권 · 벤더 종속 탈피 대륙: 데이터 주권 → 소버린(인·데·모) → 오픈소스 → 멀티·하이브리드" },
     { id:"b-cloudops", x:-2067, y:868, w:690, h:34, color:"#0369A1", text:"♾️ DevOps → DevSecOps(Shift-Left) → *Ops → 클라우드 네이티브 → 보안·운영" },
-    { id:"b-pm", x:-2229, y:618, w:840, h:34, color:"#7C3AED", text:"📊 경영·PM·정보전략 대륙: 배포·테스트 → 애자일·린 → PMBOK·WBS·위험 → EVM·IT-ROI·EA·감리" }
+    { id:"b-pm", x:-2229, y:618, w:840, h:34, color:"#7C3AED", text:"📊 경영·PM·정보전략 대륙: 배포·테스트 → 애자일·린 → PMBOK·WBS·위험 → EVM·IT-ROI·EA·감리" },
+    { id:"b-db", x:-1840, y:1778, w:660, h:34, color:"#059669", text:"🗄️ DB 대륙: 설계·무결성 → 트랜잭션·복구 → 인덱스·튜닝 → 분산·Lakehouse·Vector DB" }
   ],
   texts: [
     { id:"t-next", x:540, y:2460, size:19, anchor:"middle", color:"dim", text:"+ 다음 척추 토픽 계속 연결 중…" }
@@ -1080,7 +1114,7 @@ const GROUPS = {
   sec: ['4','5','6','aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','sec7-infra','sec7-svc','n2sf','pet'],
   cloud: ['sov-data','sov-ai','sov-oss','sov-multi','cloudnative','cloudsec'],
   pm: ['sw-qa','pm-deploy','pm-agile','pm-pmbok','pm-value'],
-  /* db: [] — 🗄️ DB 대륙은 아직 미개설: 개설되면 노드 id를 여기 넣고 상단 칩 1개만 추가 */
+  db: ['db-design','db-tx','db-idx','db-dist'],
   /* ── 옛 세부 점프 그룹 (호환용 유지) ── */
   spine: ['1','2','3','4','5','6','7','8','9','br1','pet'],
   chipcloud: ['9','gpgpu','allreduce','aidc','net1'],
@@ -1104,7 +1138,8 @@ const FEATURES = [
   { name:'DevSecOps·*Ops·클라우드 대륙', ids:['devsecops','opsfam','cloudnative','cloudsec'] },
   { name:'N2SF(#35) 망 보안체계', ids:['n2sf'] },
   { name:'경영·PM·정보전략 대륙', ids:['pm-deploy','pm-agile','pm-pmbok','pm-value'] },
-  { name:'PET·CC(#186·#25)', ids:['pet'] }
+  { name:'PET·CC(#186·#25)', ids:['pet'] },
+  { name:'DB 대륙', ids:['db-design','db-tx','db-idx','db-dist'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10','br7'];
@@ -1355,7 +1390,8 @@ const EMPHASIS_EDGES = new Set([
   'e-ai2-sup', 'e-ai2-unsup', 'e-ai2-rl', 'e-ai2-over',
   'e-4-sec7', 'e-6-sec7', 'e-1-sov', 'e-sov12', 'e-sov23', 'e-sov34',
   'e-sw-devsecops', 'e-devsecops-ops', 'e-ops-cloud', 'e-cloud-cloudsec', 'e-6-n2sf', 'e-n2sf-cloudsec',
-  'e-7pet', 'e-swqa-pm', 'e-pm12', 'e-pm23', 'e-pm34'
+  'e-7pet', 'e-swqa-pm', 'e-pm12', 'e-pm23', 'e-pm34',
+  'e-db12', 'e-db23', 'e-db34', 'e-db-entry'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
