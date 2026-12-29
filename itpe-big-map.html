@@ -257,6 +257,7 @@
   </div>
   <div class="chipbar" id="chipbar">
     <button class="jump-chip" data-jump="spine">1→9 척추</button>
+    <button class="jump-chip" data-jump="chipcloud">🏗️ 칩→클라우드 5단</button>
     <button class="jump-chip" data-jump="net">🌐 네트워크 4층</button>
     <button class="jump-chip" data-jump="ai">🏭 AI Factory 6단</button>
     <button class="jump-chip" data-jump="aisec">🛡️ AISec</button>
@@ -433,7 +434,7 @@ const INITIAL = {
   nodes: [
     { id:"hub", layout:"hub", hub:true, label:"ITPE BIG", x:540, y:120, r:92, color:"#F2672E",
       title:"ITPE BIG\nFLOW", cat:"빅 흐름도 시작", sub:["1 → 9 + 🌐"],
-      desc:"빅 흐름도의 출발점이에요. 1번(#24 AI 기본법)에서 9번(HBM·PIM·CXL)까지 세로 척추가 이어지고, 오른쪽으로 네트워크 4층·NLP·LLM 계보(임베딩→트랜스포머→TurboQuant·KV 캐시)·AI Factory 6단·MLLM 진화 계보가 뻗어나가요. 원을 탭해 제목·메모를 고치거나 끌어서 옮길 수 있어요.",
+      desc:"빅 흐름도의 출발점이에요. 1번(#24 AI 기본법)에서 9번(HBM·PIM·CXL)까지 세로 척추가 이어지고, 9번에서 칩→클라우드 5단(①칩 GPGPU·HBM → ②노드 안 NVLink·NVSwitch → ③동기화 #152 All-Reduce → ④노드 밖 RDMA·CPO → ⑤AIDC → #429 네오클라우드)이 이어져요. 오른쪽으로 네트워크 4층·NLP·LLM 계보(임베딩→트랜스포머→TurboQuant·KV 캐시)·AI Factory 6단·MLLM 진화 계보가 뻗어나가요. 원을 탭해 제목·메모를 고치거나 끌어서 옮길 수 있어요.",
       chips:[], topics:[] },
 
     { id:"1", layout:"side", side:"left", label:"1", x:540, y:340, r:52, color:"#5BC0AF",
@@ -487,9 +488,23 @@ const INITIAL = {
     { id:"9", layout:"side", side:"left", label:"9", x:540, y:2000, r:52, color:"#EA580C",
       title:"HBM · PIM · CXL", cat:"AI 반도체 · Memory Wall 돌파",
       sub:["HBM(대역폭) · PIM(근접연산)","CXL(메모리 풀링·캐시 일관성)"],
-      desc:"8번 Memory Wall(CPU>RAM 병목)을 돌파하는 HW 3총사예요. GPU VRAM = HBM이 꽂힌 초고속 책상 → KV 캐시가 쌓임 → PagedAttention · 터보퀀트로 아껴 씀! 비싼 HBM을 vLLM(PagedAttention·TurboQuant)으로 아껴 써(블록 단위 배치·KV 캐시 양자화 → VRAM 낭비 <4%) → AIDC의 전력·냉각·비용(Perf/W)을 아낀다! 예: H100 = HBM3 80GB, B200 = HBM3E 192GB.",
-      chips:["HBM (TSV 수직적층)","PIM (Processing-in-Memory)","CXL (PCIe·캐시 일관성)","메모리 풀링","Memory Wall 돌파","GPU VRAM = HBM이 꽂힌 초고속 책상 → KV 캐시가 쌓임 → PagedAttention · 터보퀀트로 아껴 씀","H100 = HBM3 80GB","B200 = HBM3E 192GB"],
-      topics:[{n:117,label:"#117 AI 반도체·AIDC"},{n:91,label:"#91 AIDC"}] },
+      desc:"8번 Memory Wall(CPU>RAM 병목)을 돌파하는 HW 3총사예요. GPU VRAM = HBM이 꽂힌 초고속 책상 → KV 캐시가 쌓임 → PagedAttention · 터보퀀트로 아껴 씀! 비싼 HBM을 vLLM(PagedAttention·TurboQuant)으로 아껴 써(블록 단위 배치·KV 캐시 양자화 → VRAM 낭비 <4%) → AIDC의 전력·냉각·비용(Perf/W)을 아낀다! 예: H100 = HBM3 80GB, B200 = HBM3E 192GB. 칩→클라우드 5단의 ① 칩(메모리 축) — 지·엔·에이(GPU·NPU·TPU) 칩과 결합해 ② 노드 안(NVLink·NVSwitch) → ③ 동기화(#152 All-Reduce) → ④ 노드 밖(RDMA·CPO) → ⑤ #91 AIDC → #429 네오클라우드로 이어져요.",
+      chips:["HBM (TSV 수직적층)","PIM (Processing-in-Memory)","CXL (PCIe·캐시 일관성)","메모리 풀링","Memory Wall 돌파","GPU VRAM = HBM이 꽂힌 초고속 책상 → KV 캐시가 쌓임 → PagedAttention · 터보퀀트로 아껴 씀","H100 = HBM3 80GB","B200 = HBM3E 192GB","① 칩 · 지·엔·에이(GPU·NPU·TPU) / 에·피·씨(HBM·PIM·CXL)","①칩 → ②노드 안(NVLink·NVSwitch) → ③동기화(#152 All-Reduce) → ④노드 밖(RDMA·CPO #430) → ⑤AIDC(#91) → 네오클라우드(#429)"],
+      topics:[{n:117,label:"#117 AI 반도체·AIDC"},{n:91,label:"#91 AIDC"},{n:152,label:"#152 All-Reduce (집합 통신)"}] },
+
+    /* ===== 칩 → 클라우드 5단 — ① 칩(GPGPU) → ② 노드 안 → ③ 동기화(All-Reduce #152) → ④ 노드 밖 → ⑤ AIDC(#91) → 클라우드(#429) ===== */
+    { id:"gpgpu", layout:"top", tsize:14, label:"GPU", x:300, y:2260, r:42, color:"#EA580C",
+      title:"GPU · GPGPU · CUDA · NPU", cat:"① 칩 — AI 반도체 (지·엔·에이)",
+      sub:["지·엔·에이: GPU(SIMT·CUDA) · NPU · TPU · ASIC", "CUDA · ROCm · 텐서 코어 → HBM·PIM·CXL(에·피·씨)과 결합"],
+      desc:"그래픽 전용이던 GPU를 행렬·과학·AI 범용 연산에 쓰는 GPGPU(General-Purpose computing on GPU)예요. SIMT(Single Instruction Multiple Threads) 기반 수천 개 코어 + CUDA(Compute Unified Device Architecture)·ROCm 프로그래밍 모델 + 텐서 코어(Tensor Core)로 대규모 병렬 연산을 수행해요. 대표 제품은 NVIDIA H100(Hopper, HBM3)·B200(Blackwell, HBM3E). 함께 쓰는 AI 칩 — NPU(Neural Processing Unit, 신경망 MAC·TOPS/W 추론 특화) · TPU(Tensor Processing Unit, 구글 행렬 특화 ASIC — 시스톨릭 어레이·MXU) · ASIC · 뉴로모픽(SNN). 칩(지·엔·에이)은 HBM·PIM·CXL(에·피·씨) 메모리와 결합해 Memory Wall을 돌파하고, ①칩 → ②노드 안(NVLink·NVSwitch) → ③동기화(#152 All-Reduce) → ④노드 밖(RDMA·CPO #430) → ⑤AIDC(#91) → 네오클라우드(#429) 흐름으로 이어져요.",
+      chips:["① 칩 — 지·엔·에이 (GPU·NPU·TPU)","GPU: SIMT 수천 코어 행렬 병렬 연산 (학습 중심)","GPGPU: General-Purpose computing on GPU — CUDA 프로그래밍 모델","CUDA(Compute Unified Device Architecture) · ROCm · 텐서 코어(Tensor Core)","NPU: Neural Processing Unit — 신경망 MAC·TOPS/W 추론 특화","TPU: Tensor Processing Unit — 구글 행렬 특화 ASIC (시스톨릭 어레이·MXU)","ASIC · 뉴로모픽(SNN) · H100(HBM3)·B200(HBM3E)","에·피·씨(HBM·PIM·CXL)와 결합 → Memory Wall 돌파"],
+      topics:[{n:117,label:"#117 AI 반도체·AIDC"}] },
+    { id:"allreduce", layout:"top", tsize:14, label:"AR", x:640, y:2260, r:42, color:"#7C3AED",
+      title:"#152 All-Reduce", cat:"③ 동기화 — 집합 통신 (전·링·나·인)",
+      sub:["③ 동기화 · 전·링·나·인", "Reduce-Scatter + All-Gather (Ring)", "Ring 2(N−1)/N · Tree O(log N) · NCCL"],
+      desc:"모든 워커(GPU)의 Gradient를 합산해 전 노드에 같은 결과를 배포하는 집합 통신 연산이에요. Parameter Server의 중앙 병목(O(N))을 없애고 워커 간 P2P(Peer-to-Peer) 동기화를 해요. 두음 전·링·나·인 — ① 전체 동기화 ② Ring: Reduce-Scatter(N−1) + All-Gather(N−1) 2단계, 대역폭 최적 2(N−1)/N ③ 나무(Tree): 이진 트리 O(log N) 지연 최적(초거대 클러스터·소규모 텐서), NCCL이 Ring+Tree 자동 선택 ④ 인터커넥트: 노드 안 NVLink·NVSwitch, 노드 밖 InfiniBand·RoCEv2 + GPUDirect RDMA. 백워드 역전파와의 통신-연산 중첩(파이프라이닝·Gradient Bucketing)으로 유휴 시간을 줄이고, 데이터 병렬의 기울기 동기화 기반이에요(MoE 학습은 All-to-All과 혼용).",
+      chips:["③ 동기화 · 전·링·나·인 (전체·Ring·나무·인터커넥트)","정의: 모든 워커 Gradient 합산 → 전 노드 동일 결과 배포","Parameter Server 중앙 병목(O(N)) 제거 → P2P 동기화","Ring: Reduce-Scatter + All-Gather (2(N−1)/N 대역폭 최적)","Tree: 이진 트리 O(log N) 지연 최적 (초거대 클러스터·소규모 텐서)","인터커넥트: 노드 안 NVLink·NVSwitch · 노드 밖 InfiniBand/RoCEv2 + GPUDirect RDMA","NCCL(NVIDIA Collective Communications Library) · 통신-연산 중첩(Backward 파이프라이닝·Gradient Bucketing)","무손실 RoCEv2(PFC·ECN) · All-to-All(MoE)"],
+      topics:[{n:152,label:"#152 All-Reduce (집합 통신)"},{n:430,label:"#430 AI 클라우드 인프라 (RDMA·CPO)"},{n:91,label:"#91 AIDC"}] },
 
     /* ===== AISec 연계 묶음 — #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제) ===== */
     { id:"aisec", layout:"top", tsize:22, label:"AISec", x:1000, y:740, r:58, color:"#1D4ED8",
@@ -660,16 +675,16 @@ const INITIAL = {
       topics:[{n:148,label:"#148 vLLM·PagedAttention"},{n:149,label:"#149 KV Cache"},{n:305,label:"#305 LLM 추론 지표·벤치마크"},{n:117,label:"#117 AI 반도체·AIDC"}] },
     { id:"aidc", layout:"top", tsize:14, label:"AIDC", x:810, y:1940, r:44, color:"#0284C7",
       title:"#91 고·액·올·디", cat:"AIDC (AI 데이터센터)", sub:[],
-      desc:"랙당 40~130kW 초고밀도 전력과 액체냉각(DLC·액침), All-Reduce 집합통신, DCI로 AI 학습·추론에 맞춘 전용 데이터센터예요. 오른쪽으로 거리순 4층 네트워크 대계보가 쭉 뻗어나가요!",
-      chips:["고·액·올·디","랙당 40~130kW","액침·DLC","All-Reduce","PUE 1.1대","DCI"],
-      topics:[{n:91,label:"#91 AIDC"},{n:367,label:"#367 AI Native Infra"},{n:366,label:"#366 AI Factory"}] },
+      desc:"랙당 40~130kW 초고밀도 전력과 액체냉각(DLC·액침), All-Reduce 집합통신, DCI로 AI 학습·추론에 맞춘 전용 데이터센터예요. 오른쪽으로 거리순 4층 네트워크 대계보가 쭉 뻗어나가요! 칩→클라우드 5단의 ⑤ DC·클라우드 — 노드 밖 RDMA(InfiniBand·RoCE)·CPO(#430)로 묶인 GPU 클러스터가 AIDC에 집적되고, #429 네오클라우드가 GPU 전용 베어메탈로 임대해요.",
+      chips:["고·액·올·디","랙당 40~130kW","액침·DLC","All-Reduce","PUE 1.1대","DCI","⑤ DC·클라우드 — #91 AIDC → #429 네오클라우드","#429 네오클라우드: GPU 전용 베어메탈 임대 (InfiniBand/RoCE 기본 제공)"],
+      topics:[{n:91,label:"#91 AIDC"},{n:367,label:"#367 AI Native Infra"},{n:366,label:"#366 AI Factory"},{n:429,label:"#429 네오클라우드"},{n:430,label:"#430 AI 클라우드 인프라 (RDMA·CPO)"}] },
 
     { id:"net1", layout:"top", tsize:19, label:"①", x:1120, y:1940, r:42, color:"#2563EB",
       title:"1. DC 내부 (Scale-Up/Out)", cat:"칩 안(cm) → 데이터센터 안(m)",
       sub:["#430 RDMA·CPO · #429 네오클라우드","NVLink · InfiniBand · RoCE · All-Reduce"],
-      desc:"AIDC 안의 수많은 GPU/NPU를 초고속·초저지연으로 묶는 내부 인터커넥트 계층이에요. RDMA(InfiniBand·RoCE)로 CPU 개입을 없애고 CPO(공동패키징 광학)로 전력·지연을 획기적으로 줄여요.",
-      chips:["NVLink","RDMA","InfiniBand","RoCE","CPO(광학)","All-Reduce"],
-      topics:[{n:430,label:"#430 RDMA·CPO"},{n:429,label:"#429 네오클라우드"}] },
+      desc:"AIDC 안의 수많은 GPU/NPU를 초고속·초저지연으로 묶는 내부 인터커넥트 계층이에요. 칩→클라우드 5단의 ② 노드 안 — NVLink·NVSwitch(GPU↔GPU Scale-Up), ④ 노드 밖 — RDMA(InfiniBand·RoCE, Zero-Copy)로 CPU 개입을 없애고 CPO(공동패키징 광학)로 전력·지연을 획기적으로 줄여요. #429 네오클라우드는 이 고속 인터커넥트를 기본 제공하는 GPU 전용 베어메탈 임대 사업자예요.",
+      chips:["② 노드 안 NVLink·NVSwitch (GPU↔GPU Scale-Up)","④ 노드 밖 RDMA InfiniBand·RoCE (Zero-Copy)","CPO(공동패키징 광학) — 스위치 ASIC+광엔진 동일 패키지","All-Reduce (#152) 집합통신 패브릭","#429 네오클라우드 — GPU 전용 베어메탈 임대 (InfiniBand/RoCE 기본 제공)"],
+      topics:[{n:430,label:"#430 AI 클라우드 인프라 (RDMA·CPO)"},{n:429,label:"#429 네오클라우드"},{n:152,label:"#152 All-Reduce (집합 통신)"}] },
     { id:"net2", layout:"top", tsize:19, label:"②", x:1410, y:1940, r:42, color:"#4F46E5",
       title:"2. 제어 · 트래픽 (전송)", cat:"망 제어 · 품질 보장",
       sub:["#68 SDN/NFV · #165 QoS · #178 큐잉","제어·데이터 분리 · 대·지·지·패 · LLQ"],
@@ -840,13 +855,17 @@ const INITIAL = {
 
     { id:"e-8vllm", from:"8", to:"vllm", color:"#0D9488", width:3.5, dash:[8,6], arrows:"none", label:"", bend:0, lx:0, ly:0 },
     { id:"e-9aidc", from:"9", to:"aidc", color:"#0284C7", width:3.5, dash:[8,6], arrows:"none", label:"", bend:0, lx:0, ly:0 },
+    /* ===== 칩 → 클라우드 5단 화살표: ① 칩(9 ↔ GPGPU) → ② 노드 안 → ③ 동기화(AR) → ④ 노드 밖 → ⑤ AIDC → #429 ===== */
+    { id:"e-9-gpgpu", from:"9", to:"gpgpu", color:"#EA580C", width:4, dash:[9,7], arrows:"both", label:"① 칩 · GPU ↔ HBM\n지·엔·에이 / 에·피·씨", bend:-55, lx:0, ly:0 },
+    { id:"e-gpgpu-ar", from:"gpgpu", to:"allreduce", color:"#7C3AED", width:4, dash:[9,7], arrows:"end", label:"② 노드 안\nNVLink · NVSwitch\nGPU↔GPU(Scale-Up)", bend:0, lx:0, ly:12 },
+    { id:"e-ar-aidc", from:"allreduce", to:"aidc", color:"#7C3AED", width:4, dash:[9,7], arrows:"end", label:"④ 노드 밖 · #430\nRDMA(InfiniBand·RoCE)\n· CPO 광연결", bend:35, lx:-52, ly:-75 },
     { id:"e-vllm-aidc", from:"vllm", to:"aidc", color:"#0284C7", width:3.5, dash:[8,6], arrows:"end", label:"HBM 효율 극대화\n전력·냉각·비용↓", bend:0, lx:103, ly:2 },
     { id:"e-vllm-9", from:"vllm", to:"9", color:"#0D9488", width:3, dash:[7,6], arrows:"both", label:"PagedAttention·블록배치\nHBM VRAM 절약", bend:0, lx:-10, ly:0 },
 
     /* ===== vLLM(#148) → TurboQuant·KV 캐시(#305) 점선 연계 ===== */
     { id:"e-vllm-kv", from:"vllm", to:"kv305", color:"#0D9488", width:3.5, dash:[9,7], arrows:"end", label:"KV캐시 압축\nTurboQuant #305", bend:100, lx:0, ly:30 },
 
-    { id:"e-aidc-net1", from:"aidc", to:"net1", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-aidc-net1", from:"aidc", to:"net1", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"⑤ 클라우드\n#429 네오클라우드", bend:0, lx:0, ly:0 },
     { id:"e-net12", from:"net1", to:"net2", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-net23", from:"net2", to:"net3", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-net34", from:"net3", to:"net4", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -915,7 +934,7 @@ const INITIAL = {
     { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → Sim-to-Real(#449) → SDR(#340) → 응용 4종" }
   ],
   texts: [
-    { id:"t-next", x:540, y:2120, size:19, anchor:"middle", color:"dim", text:"+ 다음 척추 토픽 계속 연결 중…" }
+    { id:"t-next", x:540, y:2460, size:19, anchor:"middle", color:"dim", text:"+ 다음 척추 토픽 계속 연결 중…" }
   ]
 };
 
@@ -928,6 +947,7 @@ const FONT_CSS = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothi
 const PRESET = ['#5BC0AF','#B5179E','#F5B800','#E11D48','#4F46E5','#06B6D4','#059669','#EA580C','#2563EB','#7C3AED','#0EA5E9','#0D9488','#D97706','#EC4899','#10B981','#64748B','#F2672E','#0284C7'];
 const GROUPS = {
   spine: ['1','2','3','4','5','6','7','8','9','br1','br7'],
+  chipcloud: ['9','gpgpu','allreduce','aidc','net1'],
   net: ['net1','net2','net3','net4'],
   ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6','nlp-emb','tf291','kv305'],
   mllm: ['mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','opcua'],
@@ -939,7 +959,8 @@ const FEATURES = [
   { name:'AISec', ids:['aisec'] },
   { name:'LLM Top 10', ids:['llm01'] },
   { name:'Sim-to-Real·SDR 응용 4종', ids:['sim2real','app-dark','app-taxi','app-glass','app-aff'] },
-  { name:'NLP·LLM·RAFT 계보', ids:['nlp-emb','tf291','kv305'] }
+  { name:'NLP·LLM·RAFT 계보', ids:['nlp-emb','tf291','kv305'] },
+  { name:'칩→클라우드 5단', ids:['gpgpu','allreduce'] }
 ];
 function josaEun(word) {
   const t = String(word || '');
@@ -1178,7 +1199,8 @@ const EMPHASIS_EDGES = new Set([
   'e-lg1-01', 'e-lg1-02', 'e-lg1-03', 'e-lg1-04', 'e-lg1-05',
   'e-lg2-06', 'e-lg2-07', 'e-lg2-08', 'e-lg2-09', 'e-lg2-10',
   'e-mllm3-s2r', 'e-mllm4-dark', 'e-mllm4-taxi', 'e-mllm4-glass', 'e-mllm4-aff', 'e-dark-opc',
-  'e-emb-tf', 'e-tf-kv', 'e-kv-ai5', 'e-vllm-kv', 'e-vllm-9'
+  'e-emb-tf', 'e-tf-kv', 'e-kv-ai5', 'e-vllm-kv', 'e-vllm-9',
+  'e-9-gpgpu', 'e-gpgpu-ar', 'e-ar-aidc', 'e-aidc-net1'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
