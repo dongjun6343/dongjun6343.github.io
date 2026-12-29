@@ -263,6 +263,8 @@
     <button class="jump-chip" data-jump="aisec">🛡️ AISec</button>
     <button class="jump-chip" data-jump="mllm">🎬 MLLM → SDR</button>
     <button class="jump-chip" data-jump="sw">🧩 SW공학</button>
+    <button class="jump-chip" data-jump="sec7">🛡️ 보안7계층</button>
+    <button class="jump-chip" data-jump="sovereign">🏛️ 소버린</button>
     <button class="jump-chip" data-jump="fit">🔍 맞춤</button>
   </div>
 </div>
@@ -821,7 +823,58 @@ const INITIAL = {
       sub:["편향-분산 · 해결: 학·교·규"],
       desc:"학습 데이터에만 지나치게 맞춰져 새 데이터에서 성능이 떨어지는 과적합(고분산)과, 학습이 덜 돼 학습 데이터에서도 성능이 낮은 과소적합(고편향)을 다뤄요. 해결 두음 학·교·규 — 학습데이터 사이즈업(학)·교차검증(교)·규제화 L1/L2/Dropout(규) (#375).",
       chips:["편향-분산 트레이드오프","과적합(고분산) vs 과소적합(고편향)","해결: 학·교·규 (학습데이터 사이즈업 · 교차검증 · 규제화 L1/L2/Dropout)"],
-      topics:[{n:375,label:"#375 과적합·과소적합"}] }
+      topics:[{n:375,label:"#375 과적합·과소적합"}] },
+
+    /* ===== 🛡️ 보안 7계층 대륙 (사·시·물 / 데·네·응·통) — ZT·SOC 왼쪽 2줄 격자 ===== */
+    { id:"sec7-infra", layout:"top", tsize:18, label:"인프라", x:-590, y:990, r:52, color:"#B91C1C",
+      title:"인프라 (사·시·물)", cat:"🛡️ 보안 7계층 대륙 ① · 인프라 측면 (사·시·물)",
+      sub:["사(단말) · 시(시스템) · 물(물리환경)",
+           "사용자/단말: 위조단말·루팅·섀도IT ↔ MDM·단말 무결성·EDR",
+           "시스템: 권한상승·컨테이너·CNF 오류 ↔ TEE·컨테이너 격리",
+           "물리/환경: 기지국 파손·전원·화재·무단출입 ↔ 출입통제·CCTV·BCP·설비이중화"],
+      desc:"동준님 보안 7계층 정본의 인프라 측면(사·시·물) — 계층별 주요 위협 ↔ 대응. 사(사용자/단말): 위조 단말·루팅·섀도 IT ↔ MDM·단말 무결성·EDR. 시(시스템): 권한 상승·컨테이너 취약점·CNF 설정 오류 ↔ TEE(신뢰실행환경)·컨테이너 격리. 물(물리/환경): 기지국 파손·무단 침입·전원 단절·정전·화재·비인가 출입 ↔ 출입통제·CCTV·BCP 확보·설비 이중화. 바로 아래 서비스(데·네·응·통)와 한 쌍이에요.",
+      chips:["사용자/단말: 위조단말·루팅·섀도IT ↔ MDM·단말 무결성·EDR","시스템: 권한상승·컨테이너·CNF 오류 ↔ TEE·컨테이너 격리","물리/환경: 기지국 파손·전원·화재·무단출입 ↔ 출입통제·CCTV·BCP·설비이중화","인프라 = 사·시·물"],
+      topics:[{n:21,label:"#21 제로 트러스트"},{n:186,label:"#186 PET"}] },
+    { id:"sec7-svc", layout:"top", tsize:18, label:"서비스", x:-420, y:1280, r:52, color:"#B91C1C",
+      title:"서비스 (데·네·응·통)", cat:"🛡️ 보안 7계층 대륙 ② · 서비스 측면 (데·네·응·통)",
+      sub:["데(데이터)·네(네트워크)·응(응용)·통(통합)",
+           "데이터: 유출·변조·키 탈취 ↔ KMS/HSM·암호화",
+           "네트워크: 도청·재밍·백홀 ↔ 슬라이스·ZT·IPSec/MACSec·백홀 암호화",
+           "응용: API 취약점·인증 우회 ↔ 시큐어코딩·TLS·API GW·WAF",
+           "통합: 복합·다단계 공격·로그 단절 ↔ SIEM·SOAR·ISMS-P"],
+      desc:"보안 7계층 정본의 서비스 측면(데·네·응·통) — 계층별 주요 위협 ↔ 대응. 데(데이터): 데이터 유출·변조·인증 키 탈취 ↔ KMS/HSM·암호화. 네(네트워크): 도청·재밍·전파방해·백홀 ↔ 슬라이스·제로트러스트·IPSec/MACSec·백홀 구간 암호화. 응(응용): API 취약점·서비스 인증 우회/변조 ↔ 시큐어코딩·취약점 상시 진단·TLS 인증·API 게이트웨이·WAF. 통(통합): 복합·지능형 위협·가시성 공백·다단계 공격·이기종 로그 단절 ↔ SIEM·SOAR·ISMS-P.",
+      chips:["데이터: 유출·변조·키 탈취 ↔ KMS/HSM·암호화","네트워크: 도청·재밍·백홀 ↔ 슬라이스·ZT·IPSec/MACSec·백홀 암호화","응용: API 취약점·인증 우회 ↔ 시큐어코딩·TLS·API GW·WAF","통합: 복합·다단계 공격·로그 단절 ↔ SIEM·SOAR·ISMS-P","서비스 = 데·네·응·통"],
+      topics:[{n:357,label:"#357 AI-SOC"},{n:41,label:"#41 SOAR"},{n:283,label:"#283 정보보호 컴플라이언스"}] },
+
+    /* ===== 🏛️ 데이터 주권 · 소버린 · 클라우드 대륙 — AI법(#24) 왼쪽 가로 4단 체인 ===== */
+    { id:"sov-data", layout:"top", tsize:17, label:"주권", x:30, y:460, r:44, color:"#A16207",
+      title:"데이터 주권 · #161 공공 마이데이터", cat:"🏛️ 데이터 주권·소버린 대륙 ① · 데이터 주권 (Hybrid AI)",
+      sub:["민감 데이터 단말·국내 보존 · 전송요구권",
+           "Hybrid AI: 민감·단순 On-Device / 복잡·대형 Cloud"],
+      desc:"데이터 주권 대륙의 첫 칸이에요. 민감 데이터를 단말 안에 두고 국내에 보존하며 전송요구권(#161 공공 마이데이터)을 보장하는 흐름이에요. Hybrid AI는 민감·단순 작업은 On-Device(#56), 복잡·대형 추론은 Cloud/AIDC로 나눠 처리해요.",
+      chips:["Hybrid AI: 민감·단순=On-Device / 복잡·대형=Cloud","민감 데이터 단말 내 보존","국내 보존 · 전송요구권","#161 공공 마이데이터","#56 온디바이스·엣지 AI"],
+      topics:[{n:161,label:"#161 공공 마이데이터"},{n:56,label:"#56 온디바이스·엣지 AI"}] },
+    { id:"sov-ai", layout:"top", tsize:17, label:"소버린", x:-310, y:460, r:44, color:"#A16207",
+      title:"소버린 AI·클라우드 · #87", cat:"🏛️ 데이터 주권·소버린 대륙 ② · 국가·기업 AI 주권",
+      sub:["인·데·모 (인프라·데이터·모델 자립)",
+           "국가·기업 AI 주권 · 국·비·생"],
+      desc:"국가·기업이 AI 3대 주권 인·데·모(인프라·데이터·모델)를 자국 안에 두어 남의 나라 법(CLOUD Act 등)과 끊는 소버린 AI·소버린 클라우드예요. 도입 과제는 국·비·생(국산 NPU·비용·생태계), 자체 데이터·인프라·모델과 No Lock-in·Exit 전략이 핵심이에요.",
+      chips:["인·데·모 (인프라·데이터·모델 주권)","국·비·생 (국산 NPU·비용·생태계)","국가·기업 AI 주권","데이터 레지던시 · CLOUD Act 배제","CSAP 인증 · Exit 전략","#87 소버린 AI·소버린 클라우드"],
+      topics:[{n:87,label:"#87 소버린 AI·소버린 클라우드"}] },
+    { id:"sov-oss", layout:"top", tsize:17, label:"OSS", x:-650, y:460, r:44, color:"#A16207",
+      title:"오픈소스·탈피 · #94 · CNCF·K8s", cat:"🏛️ 데이터 주권·소버린 대륙 ③ · 종속 탈피 (SW)",
+      sub:["Open-weight · 벤더 락인(Lock-in) 탈피",
+           "MIT·GPL·SSPL · CNCF·K8s 표준화 · #272 오픈소스 DB"],
+      desc:"특정 빅테크 API·인프라에 묶이는 벤더 락인(Lock-in)을 끊는 단계예요. 오픈소스 라이선스(MIT·GPL·SSPL)와 Open-weight 모델, CNCF(#49)·쿠버네티스(#98) 표준화, #272 오픈소스 DBMS 전환·마이그레이션이 핵심이에요.",
+      chips:["Open-weight · 벤더 락인(Lock-in) 탈피","MIT · GPL · SSPL","#94 오픈소스 라이선스","#49 CNCF · #98 K8s 표준화","#272 오픈소스 DBMS 전환"],
+      topics:[{n:94,label:"#94 오픈소스 라이선스"},{n:49,label:"#49 클라우드 네이티브 & CNCF"},{n:98,label:"#98 쿠버네티스"}] },
+    { id:"sov-multi", layout:"top", tsize:17, label:"멀티", x:-990, y:460, r:44, color:"#A16207",
+      title:"멀티·하이브리드 · #100 · #421 Intercloud", cat:"🏛️ 데이터 주권·소버린 대륙 ④ · 클라우드 전략",
+      sub:["Fed·Mul·Int · 이식성·스필오버",
+           "Multi vs Hybrid Cloud · CSP 연합 · #432 Web 3.0"],
+      desc:"CSP 간 이식성·연합으로 종속을 피하는 클라우드 전략이에요. 멀티클라우드(#100)는 Multi vs Hybrid·이식성, 하이브리드·인터클라우드(#421)는 프라이빗↔퍼블릭 연계·CSP 간 연합(Fed·Mul·Int)·스필오버, #432 Web 3.0 분산 클라우드까지 이어져요.",
+      chips:["Fed·Mul·Int · 스필오버","Multi vs Hybrid Cloud","#100 멀티클라우드","#421 하이브리드·인터클라우드","#432 Web 3.0 분산 클라우드"],
+      topics:[{n:100,label:"#100 멀티클라우드"},{n:421,label:"#421 하이브리드·인터클라우드"}] }
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -909,6 +962,16 @@ const INITIAL = {
     { id:"e-ai2-rl", from:"ai2", to:"ml-rl", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"", bend:-110, lx:0, ly:0 },
     { id:"e-ai2-over", from:"ai2", to:"ml-over", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"", bend:-25, lx:0, ly:0 },
 
+    /* ===== 🛡️ 보안 7계층 대륙 연결: SOC(#357) → 인프라 · ZT(#21) → 서비스 ===== */
+    { id:"e-4-sec7", from:"4", to:"sec7-infra", color:"#B91C1C", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-6-sec7", from:"6", to:"sec7-svc", color:"#B91C1C", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+
+    /* ===== 🏛️ 데이터 주권·소버린·클라우드 대륙 연결: AI법(#24) → 데이터 주권 → 소버린 → OSS → 멀티·하이브리드 ===== */
+    { id:"e-1-sov", from:"1", to:"sov-data", color:"#A16207", width:4, dash:[9,7], arrows:"end", label:"", bend:-75, lx:0, ly:0 },
+    { id:"e-sov12", from:"sov-data", to:"sov-ai", color:"#A16207", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-sov23", from:"sov-ai", to:"sov-oss", color:"#A16207", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-sov34", from:"sov-oss", to:"sov-multi", color:"#A16207", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -916,7 +979,9 @@ const INITIAL = {
     { id:"b-ai", x:1060, y:2212, w:1570, h:34, color:"#D97706", text:"🧠 #366 AI Factory 내부 파이프라인 (① 데이터 → ② 학습 → ③ 정렬 → ④ 경량화 → ⑤ 추론 → ⑥ 평가 ↺ Flywheel)" },
     { id:"b-nlp", x:1410, y:1352, w:900, h:34, color:"#0EA5E9", text:"🧠 NLP → LLM·RAFT 계보: TF-IDF·임베딩 → 트랜스포머 → MoE·sLLM → TurboQuant·KV캐시 → RLHF·RAFT" },
     { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → Sim-to-Real(#449) → SDR(#340) → 응용 4종" },
-    { id:"b-sw", x:-905, y:604, w:760, h:34, color:"#0F766E", text:"🧩 SW공학·아키텍처 대륙: ModelOps(#04) → MLOps → DevOps·IDP → 아키텍처·배포 → 품질·부채" }
+    { id:"b-sw", x:-905, y:604, w:760, h:34, color:"#0F766E", text:"🧩 SW공학·아키텍처 대륙: ModelOps(#04) → MLOps → DevOps·IDP → 아키텍처·배포 → 품질·부채" },
+    { id:"b-sec7", x:-850, y:832, w:660, h:34, color:"#B91C1C", text:"🛡️ 보안 7계층 대륙 (사·시·물 / 데·네·응·통): 인프라 위협↔대응 · 서비스 위협↔대응" },
+    { id:"b-sov", x:-890, y:330, w:800, h:34, color:"#A16207", text:"🏛️ 데이터 주권 · 벤더 종속 탈피 대륙: 데이터 주권 → 소버린(인·데·모) → 오픈소스 → 멀티·하이브리드" }
   ],
   texts: [
     { id:"t-next", x:540, y:2460, size:19, anchor:"middle", color:"dim", text:"+ 다음 척추 토픽 계속 연결 중…" }
@@ -937,7 +1002,9 @@ const GROUPS = {
   ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6','nlp-emb','tf291','kv305','ml-sup','ml-unsup','ml-rl','ml-over'],
   sw: ['3','sw-mlops','sw-devops','sw-arch','sw-qa'],
   mllm: ['mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','opcua','ondevice'],
-  aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357']
+  aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357'],
+  sec7: ['sec7-infra','sec7-svc'],
+  sovereign: ['sov-data','sov-ai','sov-oss','sov-multi']
 };
 /* 초기값에 들어간 새 구역 — 저장본에 없으면 "⋯ → 초기값 복원" 안내에 동적으로 표시 */
 const FEATURES = [
@@ -947,7 +1014,9 @@ const FEATURES = [
   { name:'NLP·LLM·RAFT 계보', ids:['nlp-emb','tf291','kv305'] },
   { name:'칩→클라우드 5단', ids:['gpgpu','allreduce'] },
   { name:'SW공학·아키텍처 대륙', ids:['sw-mlops','sw-devops','sw-arch','sw-qa'] },
-  { name:'ML 학습 3형제·과적합(#375)', ids:['ml-sup','ml-unsup','ml-rl','ml-over'] }
+  { name:'ML 학습 3형제·과적합(#375)', ids:['ml-sup','ml-unsup','ml-rl','ml-over'] },
+  { name:'보안 7계층 대륙(사·시·물/데·네·응·통)', ids:['sec7-infra','sec7-svc'] },
+  { name:'데이터 주권·소버린·클라우드 대륙', ids:['sov-data','sov-ai','sov-oss','sov-multi'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10'];
@@ -1195,7 +1264,8 @@ const EMPHASIS_EDGES = new Set([
   'e-emb-tf', 'e-tf-kv', 'e-kv-ai5', 'e-vllm-kv', 'e-vllm-9',
   'e-9-gpgpu', 'e-gpgpu-ar', 'e-ar-aidc', 'e-aidc-net1',
   'e-3-sw1', 'e-sw12', 'e-sw23', 'e-sw34',
-  'e-ai2-sup', 'e-ai2-unsup', 'e-ai2-rl', 'e-ai2-over'
+  'e-ai2-sup', 'e-ai2-unsup', 'e-ai2-rl', 'e-ai2-over',
+  'e-4-sec7', 'e-6-sec7', 'e-1-sov', 'e-sov12', 'e-sov23', 'e-sov34'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
