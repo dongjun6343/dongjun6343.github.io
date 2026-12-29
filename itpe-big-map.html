@@ -433,7 +433,7 @@ const INITIAL = {
   nodes: [
     { id:"hub", layout:"hub", hub:true, label:"ITPE BIG", x:540, y:120, r:92, color:"#F2672E",
       title:"ITPE BIG\nFLOW", cat:"빅 흐름도 시작", sub:["1 → 9 + 🌐"],
-      desc:"빅 흐름도의 출발점이에요. 1번(#24 AI 기본법)에서 9번(HBM·PIM·CXL)까지 세로 척추가 이어지고, 오른쪽으로 네트워크 4층·AI Factory 6단·MLLM 진화 계보가 뻗어나가요. 원을 탭해 제목·메모를 고치거나 끌어서 옮길 수 있어요.",
+      desc:"빅 흐름도의 출발점이에요. 1번(#24 AI 기본법)에서 9번(HBM·PIM·CXL)까지 세로 척추가 이어지고, 오른쪽으로 네트워크 4층·NLP·LLM 계보(임베딩→트랜스포머→TurboQuant·KV 캐시)·AI Factory 6단·MLLM 진화 계보가 뻗어나가요. 원을 탭해 제목·메모를 고치거나 끌어서 옮길 수 있어요.",
       chips:[], topics:[] },
 
     { id:"1", layout:"side", side:"left", label:"1", x:540, y:340, r:52, color:"#5BC0AF",
@@ -487,7 +487,7 @@ const INITIAL = {
     { id:"9", layout:"side", side:"left", label:"9", x:540, y:2000, r:52, color:"#EA580C",
       title:"HBM · PIM · CXL", cat:"AI 반도체 · Memory Wall 돌파",
       sub:["HBM(대역폭) · PIM(근접연산)","CXL(메모리 풀링·캐시 일관성)"],
-      desc:"8번 Memory Wall(CPU>RAM 병목)을 돌파하는 HW 3총사예요. 비싼 HBM을 vLLM(PagedAttention)으로 아껴 써(VRAM 낭비 <4%) → AIDC의 전력·냉각·비용(Perf/W)을 아낀다!",
+      desc:"8번 Memory Wall(CPU>RAM 병목)을 돌파하는 HW 3총사예요. 비싼 HBM을 vLLM(PagedAttention·TurboQuant)으로 아껴 써(블록 단위 배치·KV 캐시 양자화 → VRAM 낭비 <4%) → AIDC의 전력·냉각·비용(Perf/W)을 아낀다!",
       chips:["HBM (TSV 수직적층)","PIM (Processing-in-Memory)","CXL (PCIe·캐시 일관성)","메모리 풀링","Memory Wall 돌파"],
       topics:[{n:117,label:"#117 AI 반도체·AIDC"},{n:91,label:"#91 AIDC"}] },
 
@@ -654,10 +654,10 @@ const INITIAL = {
       chips:[], topics:[] },
 
     { id:"vllm", layout:"top", tsize:14, label:"vLLM", x:810, y:1740, r:38, color:"#0D9488",
-      title:"#148 PagedAttention", cat:"가상메모리 페이징 → LLM 서빙 엔진", sub:[],
-      desc:"OS 가상메모리(virtual memory) 페이징 아이디어를 GPU KV Cache에 그대로 적용한 오픈소스 서빙 엔진이에요. 비싼 HBM VRAM 낭비(60~80%)를 4% 미만으로 줄여 AIDC의 전력·냉각·비용을 아껴줘요!",
-      chips:["페·블·연·카","Logical/Physical Block","Block Table","Continuous Batching","Copy-on-Write","VRAM <4%"],
-      topics:[{n:148,label:"#148 vLLM·PagedAttention"}] },
+      title:"#148 vLLM · PagedAttention", cat:"가상메모리 페이징 → LLM 서빙 엔진 · KV 캐시 최적화", sub:[],
+      desc:"OS 가상메모리(virtual memory) 페이징 아이디어를 GPU KV Cache에 그대로 적용한 오픈소스 LLM 서빙 엔진이에요. 비유하면 좁은 책상(GPU VRAM(HBM)) 안의 짐(KV 캐시)이 넘치지 않게 최적화하는 5가지 연계예요. ① KV 캐시 — 이전 토큰의 Key·Value 계산값을 GPU 메모리에 저장·재사용(어텐션 O(N²)→O(N)). ② PagedAttention — OS 가상메모리처럼 KV 캐시를 작은 블록(페이지) 단위로 분할 관리해 단편화·낭비 60~80% → 4% 미만. ③ Block Table — 논리 블록↔물리 블록 매핑(Logical/Physical Block). ④ CoW(Copy-on-Write) — 공통 프롬프트의 KV 블록을 공유해 중복 저장↓. ⑤ 터보퀀트(TurboQuant #305) — KV 캐시를 양자화해 압축·용량↓(추론 가속 메모리 압축). 이렇게 HBM VRAM을 아껴 AIDC(#91)의 전력·냉각·비용을 절감해요!",
+      chips:["GPU VRAM(HBM) = 좁은 책상","KV 캐시 = 짐","KV 캐시: 이전 토큰 계산값을 GPU 메모리에 저장·재사용","PagedAttention: OS 가상메모리처럼 작은 블록 단위 분할 관리","단편화·낭비 60~80% → 4% 미만","Block Table: 논리↔물리 매핑","CoW(Copy-on-Write): 공통 프롬프트 공유","TurboQuant(#305): KV 캐시 양자화 압축·용량↓","Continuous Batching","페·블·연·카","VRAM <4%"],
+      topics:[{n:148,label:"#148 vLLM·PagedAttention"},{n:149,label:"#149 KV Cache"},{n:305,label:"#305 LLM 추론 지표·벤치마크"},{n:117,label:"#117 AI 반도체·AIDC"}] },
     { id:"aidc", layout:"top", tsize:14, label:"AIDC", x:810, y:1940, r:44, color:"#0284C7",
       title:"#91 고·액·올·디", cat:"AIDC (AI 데이터센터)", sub:[],
       desc:"랙당 40~130kW 초고밀도 전력과 액체냉각(DLC·액침), All-Reduce 집합통신, DCI로 AI 학습·추론에 맞춘 전용 데이터센터예요. 오른쪽으로 거리순 4층 네트워크 대계보가 쭉 뻗어나가요!",
@@ -703,41 +703,61 @@ const INITIAL = {
       topics:[{n:366,label:"#366 AI Factory"},{n:148,label:"#148 vLLM"},{n:4,label:"#04 AI TRiSM"}] },
 
     { id:"ai1", layout:"top", tsize:18, label:"①", x:1120, y:2345, r:38, color:"#0D9488",
-      title:"1. 데이터 준비", cat:"AI Factory · 입력 계층",
-      sub:["#79 합성 데이터 · #74 연합학습·DP","모델 붕괴 방지 · ε-DP"],
-      desc:"고품질 학습·적응 데이터를 확보하는 단계예요. 희소 데이터 보완과 모델 붕괴 방지를 위한 합성 데이터(#79), 원본 반출 없이 학습하는 연합학습·차분 프라이버시(#74)가 핵심이에요.",
-      chips:["합성 데이터","모델 붕괴 방지","연합학습 (FL)","차분 프라이버시 (ε-DP)"],
-      topics:[{n:79,label:"#79 합성 데이터"},{n:74,label:"#74 연합학습·DP"}] },
+      title:"1. 데이터 준비", cat:"AI Factory · 입력 계층 · 통계적 임베딩 → 밀집 벡터",
+      sub:["TF·DF(흔함)·IDF(희귀)·TF-IDF → 임베딩","#60 Vector DB·ANN · #300 하이브리드 검색"],
+      desc:"고품질 학습·적응 데이터를 확보하는 단계예요. 텍스트는 통계적 임베딩 — TF(단어 빈도)·DF(문서 빈도, 흔함)·IDF(역문서 빈도, 희귀)·TF-IDF 가중치 — 를 거쳐 밀집 벡터 임베딩(Embedding)으로 바꾸고, #60 Vector DB·ANN(근사 최근접 이웃) 검색과 #300 하이브리드 검색(BM25 어휘 + 벡터 의미 검색 융합)의 입력으로 써요. 데이터 자체는 희소 데이터 보완과 모델 붕괴 방지를 위한 합성 데이터(#79), 원본 반출 없이 학습하는 연합학습·차분 프라이버시(#74)로 확보해요.",
+      chips:["TF · DF(흔함) · IDF(희귀)","TF-IDF","임베딩(Embedding)","#60 Vector DB·ANN","#300 하이브리드 검색","합성 데이터","모델 붕괴 방지","연합학습 (FL)","차분 프라이버시 (ε-DP)"],
+      topics:[{n:60,label:"#60 Vector DB·ANN"},{n:300,label:"#300 하이브리드 검색"},{n:79,label:"#79 합성 데이터"},{n:74,label:"#74 연합학습·DP"}] },
     { id:"ai2", layout:"top", tsize:18, label:"②", x:1410, y:2345, r:38, color:"#059669",
-      title:"2. 학습 · 적응", cat:"AI Factory · 가중치 업데이트",
-      sub:["#38 파인튜닝 · #34 LoRA·QLoRA","#376·#456·#457 (순/역전파·Adam)"],
-      desc:"사전학습된 모델에 도메인 지식을 추가 학습하는 단계예요. Full Fine-Tuning 대신 Freeze + 저랭크 어댑터 + 4-bit 양자화를 쓰는 PEFT(LoRA·QLoRA)와 분산학습(DP·TP·PP)이 핵심이에요.",
-      chips:["Full vs PEFT","LoRA · QLoRA","순전파·역전파","경사하강법·Adam","DP·TP·PP"],
-      topics:[{n:38,label:"#38 LLM 파인튜닝"},{n:34,label:"#34 LoRA·QLoRA"},{n:376,label:"#376 순/역전파"},{n:456,label:"#456 경사하강법"},{n:457,label:"#457 최적화"}] },
+      title:"2. 학습 · 적응", cat:"AI Factory · 가중치 업데이트 · 트랜스포머(#291)",
+      sub:["Self-Attention(전체 문맥·O(n²)) + PE","#291 트랜스포머 · #38 파인튜닝·#34 LoRA"],
+      desc:"사전학습된 모델에 도메인 지식을 추가 학습하는 단계예요. 트랜스포머(#291)는 셀프 어텐션(Self-Attention)으로 토큰이 서로를 한 번에 참조해 전체 문맥을 병렬로 파악하고(문맥이 길수록 O(n²)로 증가), 토큰 순서는 포지셔널 인코딩(Positional Encoding)으로 더해요. 사전학습 → 파인튜닝(Full Fine-Tuning 대신 Freeze + 저랭크 어댑터 + 4-bit 양자화를 쓰는 PEFT LoRA·QLoRA)과 분산학습(DP·TP·PP)이 핵심이고, 순전파·역전파와 경사하강법·Adam(#376·#456·#457)으로 가중치를 갱신해요.",
+      chips:["#291 트랜스포머","셀프 어텐션(Self-Attention)","전체 문맥 파악 · O(n²)","포지셔널 인코딩(Positional Encoding)","사전학습 → 파인튜닝","Full vs PEFT","LoRA · QLoRA","순전파·역전파","경사하강법·Adam","DP·TP·PP"],
+      topics:[{n:291,label:"#291 트랜스포머·셀프 어텐션"},{n:38,label:"#38 LLM 파인튜닝"},{n:34,label:"#34 LoRA·QLoRA"},{n:376,label:"#376 순/역전파"},{n:456,label:"#456 경사하강법"},{n:457,label:"#457 최적화"}] },
     { id:"ai3", layout:"top", tsize:18, label:"③", x:1700, y:2345, r:38, color:"#E11D48",
-      title:"3. 정렬 (Alignment)", cat:"AI Factory · 안전·선호도 정렬",
-      sub:["RLHF · DPO (선호도 정렬)","안전 가드레일 · #54 환각 완화"],
-      desc:"모델이 사람 의도와 안전 기준에 맞게 답하도록 정렬하는 단계예요. 보상 모델 기반 RLHF와 이를 단순화한 DPO로 선호도를 반영하고 가드레일·RAG(#54)로 환각을 억제해요.",
-      chips:["RLHF","DPO","가드레일","환각 완화"],
-      topics:[{n:38,label:"#38 RLHF·DPO"},{n:54,label:"#54 환각 완화"}] },
+      title:"3. 정렬 (Alignment)", cat:"AI Factory · 안전·선호도 정렬 · 강화학습 RLHF/DPO·RAFT",
+      sub:["RLHF · DPO · RAFT(RAG+FT) 정렬","안전 가드레일 · #54 환각 완화"],
+      desc:"모델이 사람 의도와 안전 기준에 맞게 답하도록 정렬하는 단계예요. 강화학습 기반 RLHF(보상 모델 + PPO)와 이를 단순화한 DPO로 선호도를 반영하고, RAFT(Retrieval Augmented Fine-Tuning = RAG + 미세조정, 검색증강 파인튜닝)로 오라클 문서·방해(Distractor) 문서를 섞은 검색증강 데이터에서 CoT 인용 답변을 학습해요. ※ RAFT(RAG+FT)는 AI 검색증강 파인튜닝(Retrieval Augmented Fine-Tuning)이며, 분산 합의 알고리즘 RAFT와는 다른 개념이에요. 가드레일·RAG(#54)로 환각을 억제해요.",
+      chips:["강화학습 · RLHF (보상 모델+PPO)","DPO","RAFT (RAG+FT 검색증강 파인튜닝)","RAG + 미세조정","오라클·방해(Distractor) 문서 · CoT 인용","가드레일","환각 완화"],
+      topics:[{n:38,label:"#38 LLM 파인튜닝 (RLHF·DPO·RAFT)"},{n:54,label:"#54 환각 완화"},{n:18,label:"#18 RAG"}] },
     { id:"ai4", layout:"top", tsize:18, label:"④", x:1990, y:2345, r:38, color:"#D97706",
-      title:"4. 경량화 · 압축", cat:"AI Factory · 양·프·지",
-      sub:["#02 양자화·지식 증류·프루닝","#39 sLLM · #31 MoE"],
-      desc:"모델 크기와 추론 비용을 확 줄이는 핵심 단계예요. 양자화(PTQ/QAT · INT8/4) · 프루닝(가지치기) · 지식 증류(교사→학생) 3종과 Sparse 활성화(MoE)로 sLLM·온디바이스 AI에 올릴 수 있게 압축해요.",
-      chips:["양자화 (PTQ·QAT)","지식 증류 (교사→학생)","프루닝","#39 sLLM","#31 MoE"],
+      title:"4. 경량화 · 압축", cat:"AI Factory · 양·프·지 · MoE(#31)·sLLM(#39)",
+      sub:["MoE(#31) 희소 활성화·게이팅(라우터)+전문가","LLM→sLLM(#39) 1B~13B · #02 양·증·프"],
+      desc:"모델 크기와 추론 비용을 확 줄이는 핵심 단계예요. 양자화(PTQ/QAT · INT8/4)·프루닝(가지치기)·지식 증류(교사→학생) 3종(#02)으로 압축하고, MoE(#31)는 희소 활성화(Sparse Activation)로 게이팅 네트워크(Gating Network = 라우터)가 Top-K 전문가를 골라 전문가 네트워크(Expert Network) 일부만 연산해요 — 게이팅이 라우터, 전문가가 실제 연산이에요. 이렇게 LLM을 경량·저자원 sLLM(#39)으로 만들어 파라미터 수조(trillion)급에서 수십억~수백억(1B~13B급)으로 줄여 온디바이스·온프레미스에 올려요.",
+      chips:["MoE(#31) 희소 활성화(Sparse Activation)","게이팅 네트워크(=라우터)","전문가 네트워크(Expert Network)","LLM → sLLM(#39) · 경량·저자원","파라미터 수조 → 1B~13B급","지식 증류 (교사→학생)","양자화 (PTQ·QAT)","프루닝"],
       topics:[{n:2,label:"#02 양자화·지식증류"},{n:39,label:"#39 sLLM"},{n:31,label:"#31 MoE"}] },
     { id:"ai5", layout:"top", tsize:18, label:"⑤", x:2280, y:2345, r:38, color:"#7C3AED",
-      title:"5. 추론 · 서빙 · 지표", cat:"AI Factory · 토큰 생산",
-      sub:["#148 vLLM · #120 투기적 디코딩","#56 온디바이스 · #305 TTFT·TPOT"],
-      desc:"압축·정렬된 모델을 실제 서비스로 돌리며 토큰을 생산하는 단계예요. vLLM(PagedAttention·연속 배칭), 투기적 디코딩(Draft→Target), 온디바이스 NPU, 그리고 추론 지표(TTFT·TPOT·Perf/W)로 최적화해요.",
-      chips:["#148 vLLM","투기적 디코딩","온디바이스 AI·NPU","TTFT · TPOT","Perf/W"],
-      topics:[{n:148,label:"#148 vLLM"},{n:120,label:"#120 투기적 디코딩"},{n:56,label:"#56 온디바이스 AI"},{n:305,label:"#305 추론 지표"}] },
+      title:"5. 추론 · 서빙 · 지표", cat:"AI Factory · 토큰 생산 · TurboQuant·KV 캐시·PagedAttention",
+      sub:["TurboQuant(#305): KV 캐시 양자화","#148 vLLM PagedAttention · #120 · #56"],
+      desc:"압축·정렬된 모델을 실제 서비스로 돌리며 토큰을 생산하는 단계예요. KV 캐시는 이전 토큰의 Key·Value 계산값을 재사용하는 메모리로, 길어질수록 VRAM을 많이 먹어요. 터보퀀트(TurboQuant)는 KV 캐시를 양자화해 메모리를 압축하는 추론 가속 기술(#305)이고, PagedAttention(#148 vLLM)은 OS 가상메모리처럼 KV 캐시를 페이지(블록) 단위로 관리해 VRAM 낭비를 4% 미만으로 줄여요. 투기적 디코딩(Draft→Target, #120), 온디바이스 NPU(#56), 추론 지표(TTFT·TPOT·Perf/W)로 최적화해요.",
+      chips:["TurboQuant (KV 캐시 양자화·추론 가속)","KV 캐시 (이전 토큰 계산값 재사용)","PagedAttention (#148 vLLM)","페이지(블록) 단위 관리","투기적 디코딩","온디바이스 AI·NPU","TTFT · TPOT","Perf/W"],
+      topics:[{n:305,label:"#305 LLM 추론 지표·벤치마크"},{n:149,label:"#149 KV Cache"},{n:148,label:"#148 vLLM·PagedAttention"},{n:120,label:"#120 투기적 디코딩"},{n:56,label:"#56 온디바이스 AI"}] },
     { id:"ai6", layout:"top", tsize:18, label:"⑥", x:2570, y:2345, r:38, color:"#0284C7",
       title:"6. 평가 · 피드백", cat:"AI Factory · Flywheel 환류",
       sub:["#289 혼동행렬 <정재TP> · F1·ROC-AUC","RAGAS · LLM-as-a-Judge → 재학습"],
-      desc:"모델 품질을 검증해 다시 ① 데이터·재학습으로 되돌리는 폐루프(Flywheel) 단계예요. 전통 ML은 혼동행렬·정확도·정밀도·재현율·F1·PR/ROC-AUC(<정재TP>), LLM/RAG는 RAGAS(충실도·관련성·문맥정밀/재현)·LLM-as-a-Judge로 평가해요.",
-      chips:["<정재TP> 혼동행렬","정밀도·재현율·F1","PR/ROC-AUC","RAGAS","LLM-as-a-Judge","Flywheel"],
+      desc:"모델 품질을 검증해 다시 ① 데이터·재학습으로 되돌리는 폐루프(Flywheel) 단계예요. 전통 ML은 혼동행렬·정확도·정밀도·재현율·F1·PR/ROC-AUC(<정재TP>), LLM/RAG는 RAGAS(충실도·관련성·문맥정밀/재현)·LLM-as-a-Judge로 평가하고, RAFT(RAG+FT)처럼 인용 답변을 학습한 모델은 충실도·인용 검증으로 평가해요.",
+      chips:["<정재TP> 혼동행렬","정밀도·재현율·F1","PR/ROC-AUC","RAGAS","LLM-as-a-Judge","RAFT(RAG+FT) 인용 검증","Flywheel"],
       topics:[{n:289,label:"#289 모델 평가 지표"},{n:304,label:"#304 메타모픽 테스트"},{n:305,label:"#305 추론 지표"}] },
+
+    /* ===== NLP → LLM 계보 (통계적 임베딩 → 트랜스포머 → TurboQuant·KV 캐시) ===== */
+    { id:"nlp-emb", layout:"top", tsize:18, label:"Emb", x:1480, y:1480, r:36, color:"#0EA5E9",
+      title:"TF-IDF → 임베딩 (#60)", cat:"NLP·LLM 계보 ① · 통계적 임베딩 → 밀집 벡터",
+      sub:["TF·DF(흔함)·IDF(희귀)·TF-IDF","→ 밀집 벡터 임베딩(Embedding)","#60 Vector DB·ANN · #300 하이브리드 검색"],
+      desc:"텍스트를 숫자로 바꾸는 NLP의 첫 단계예요. 단어 빈도(TF)·문서 빈도(DF — 흔한 단어일수록 큼)·역문서 빈도(IDF — 희귀할수록 큼)로 가중치를 매긴 TF-IDF(희소 벡터)에서, 단어·문장의 의미를 밀집 벡터 임베딩(Embedding)으로 표현하는 방식으로 발전했어요. 임베딩 벡터는 #60 Vector DB·ANN(근사 최근접 이웃) 검색과 #300 하이브리드 검색(BM25 어휘 + 벡터 의미 검색 융합)의 입력이 돼요.",
+      chips:["TF · DF(흔함) · IDF(희귀)","TF-IDF","밀집 벡터 임베딩(Embedding)","#60 Vector DB·ANN","#300 하이브리드 검색"],
+      topics:[{n:60,label:"#60 Vector DB·ANN"},{n:300,label:"#300 하이브리드 검색"}] },
+    { id:"tf291", layout:"top", tsize:18, label:"Tr", x:1860, y:1480, r:36, color:"#7C3AED",
+      title:"트랜스포머 (#291)", cat:"NLP·LLM 계보 ② · 셀프 어텐션 아키텍처",
+      sub:["셀프 어텐션: 한 번에 전체 문맥 파악 · O(n²)","포지셔널 인코딩(Positional Encoding)"],
+      desc:"RNN처럼 토큰을 하나씩 처리하지 않고, 셀프 어텐션(Self-Attention)으로 문장의 모든 토큰이 서로를 한 번에 참조해 전체 문맥을 병렬로 파악하는 아키텍처예요. 문맥이 길수록 어텐션 연산·메모리가 O(n²)로 커지고, 토큰의 순서 정보는 포지셔널 인코딩(Positional Encoding)으로 더해요. 이 블록이 LLM의 기반이며, FFN을 여러 전문가로 나눠 일부만 활성화하는 MoE(#31)로 확장돼요.",
+      chips:["셀프 어텐션(Self-Attention)","한 번에 전체 문맥 파악 · O(n²)","포지셔널 인코딩(Positional Encoding)","LLM 기반 아키텍처","→ MoE(#31) 확장"],
+      topics:[{n:291,label:"#291 트랜스포머·셀프 어텐션"},{n:31,label:"#31 MoE"}] },
+    { id:"kv305", layout:"top", tsize:18, label:"KV", x:2240, y:1480, r:36, color:"#0D9488",
+      title:"TurboQuant · KV 캐시 (#305)", cat:"NLP·LLM 계보 ③ · 추론 가속 · KV 캐시 양자화·페이징",
+      sub:["TurboQuant: KV 캐시 양자화·압축","KV 캐시: 이전 토큰 계산값 재사용","PagedAttention(#148 vLLM): 페이지(블록) 관리"],
+      desc:"이전 토큰의 Key·Value 계산값을 재사용하는 KV 캐시는 긴 문맥·큰 배치에서 VRAM을 많이 먹는 추론 병목이에요. 터보퀀트(TurboQuant)는 KV 캐시를 양자화해 메모리를 압축하는 추론 가속 기술(#305)이고, PagedAttention(#148 vLLM)은 OS 가상메모리처럼 KV 캐시를 페이지(블록) 단위로 나눠 관리해 VRAM 낭비를 4% 미만으로 줄여요. KV 캐시 덕분에 어텐션 연산은 O(N²)→O(N)으로 줄어요.",
+      chips:["TurboQuant (KV 캐시 양자화·메모리 압축)","KV 캐시 (이전 토큰 계산값 재사용)","PagedAttention (#148 vLLM)","페이지(블록) 단위 관리","TTFT·TPOT"],
+      topics:[{n:305,label:"#305 LLM 추론 지표·벤치마크"},{n:149,label:"#149 KV Cache"},{n:148,label:"#148 vLLM·PagedAttention"}] },
 
     { id:"mllm1", layout:"top", tsize:18, label:"M", x:1120, y:2700, r:40, color:"#EC4899",
       title:"MLLM · VLM (#66)", cat:"멀티모달 AI (인·정·융)",
@@ -821,7 +841,10 @@ const INITIAL = {
     { id:"e-8vllm", from:"8", to:"vllm", color:"#0D9488", width:3.5, dash:[8,6], arrows:"none", label:"", bend:0, lx:0, ly:0 },
     { id:"e-9aidc", from:"9", to:"aidc", color:"#0284C7", width:3.5, dash:[8,6], arrows:"none", label:"", bend:0, lx:0, ly:0 },
     { id:"e-vllm-aidc", from:"vllm", to:"aidc", color:"#0284C7", width:3.5, dash:[8,6], arrows:"end", label:"HBM 효율 극대화\n전력·냉각·비용↓", bend:0, lx:103, ly:2 },
-    { id:"e-vllm-9", from:"vllm", to:"9", color:"#0D9488", width:3, dash:[7,6], arrows:"both", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-vllm-9", from:"vllm", to:"9", color:"#0D9488", width:3, dash:[7,6], arrows:"both", label:"PagedAttention·블록배치\nHBM VRAM 절약", bend:0, lx:-10, ly:0 },
+
+    /* ===== vLLM(#148) → TurboQuant·KV 캐시(#305) 점선 연계 ===== */
+    { id:"e-vllm-kv", from:"vllm", to:"kv305", color:"#0D9488", width:3.5, dash:[9,7], arrows:"end", label:"KV캐시 압축\nTurboQuant #305", bend:100, lx:0, ly:30 },
 
     { id:"e-aidc-net1", from:"aidc", to:"net1", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-net12", from:"net1", to:"net2", color:"#2563EB", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -833,11 +856,16 @@ const INITIAL = {
 
     { id:"e-factory-ai1", from:"factory366", to:"ai1", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-ai12", from:"ai1", to:"ai2", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
-    { id:"e-ai23", from:"ai2", to:"ai3", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
-    { id:"e-ai34", from:"ai3", to:"ai4", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-ai23", from:"ai2", to:"ai3", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"정렬·환각", bend:0, lx:0, ly:0 },
+    { id:"e-ai34", from:"ai3", to:"ai4", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"크기·비용", bend:0, lx:0, ly:0 },
     { id:"e-ai45", from:"ai4", to:"ai5", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-ai56", from:"ai5", to:"ai6", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-flywheel", from:"ai6", to:"ai1", color:"#0284C7", width:3.5, dash:[10,7], arrows:"end", label:"🔄 Flywheel 피드백 → 데이터·재학습", bend:-135, lx:0, ly:10 },
+
+    /* ===== NLP → LLM 계보 점선 화살표 (임베딩 → 트랜스포머 → TurboQuant·KV 캐시 → ⑤ 추론) ===== */
+    { id:"e-emb-tf", from:"nlp-emb", to:"tf291", color:"#0EA5E9", width:4, dash:[9,7], arrows:"end", label:"의미·어순", bend:0, lx:0, ly:0 },
+    { id:"e-tf-kv", from:"tf291", to:"kv305", color:"#7C3AED", width:4, dash:[9,7], arrows:"end", label:"메모리·속도", bend:0, lx:0, ly:0 },
+    { id:"e-kv-ai5", from:"kv305", to:"ai5", color:"#D97706", width:3.5, dash:[9,7], arrows:"end", label:"", bend:-450, lx:0, ly:0 },
 
     { id:"e-ai1-mllm1", from:"ai1", to:"mllm1", color:"#EC4899", width:3.5, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-mllm12", from:"mllm1", to:"mllm2", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -883,6 +911,7 @@ const INITIAL = {
     { id:"b-llm", x:2430, y:66, w:820, h:34, color:"#EA580C", text:"⚠️ OWASP LLM Top 10 · 2026.08 개정: 프·민·과·공·오 / 무·잘·숨·벡·부" },
     { id:"b-net", x:1060, y:1806, w:990, h:34, color:"#2563EB", text:"🌐 AIDC → 네트워크 대계보 (거리순: 칩 안 cm → DC 안 m → 지상 무선 → 우주망)" },
     { id:"b-ai", x:1060, y:2212, w:1570, h:34, color:"#D97706", text:"🧠 #366 AI Factory 내부 파이프라인 (① 데이터 → ② 학습 → ③ 정렬 → ④ 경량화 → ⑤ 추론 → ⑥ 평가 ↺ Flywheel)" },
+    { id:"b-nlp", x:1410, y:1352, w:900, h:34, color:"#0EA5E9", text:"🧠 NLP → LLM·RAFT 계보: TF-IDF·임베딩 → 트랜스포머 → MoE·sLLM → TurboQuant·KV캐시 → RLHF·RAFT" },
     { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → Sim-to-Real(#449) → SDR(#340) → 응용 4종" }
   ],
   texts: [
@@ -900,7 +929,7 @@ const PRESET = ['#5BC0AF','#B5179E','#F5B800','#E11D48','#4F46E5','#06B6D4','#05
 const GROUPS = {
   spine: ['1','2','3','4','5','6','7','8','9','br1','br7'],
   net: ['net1','net2','net3','net4'],
-  ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6'],
+  ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6','nlp-emb','tf291','kv305'],
   mllm: ['mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','opcua'],
   aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357'],
   llm: ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10']
@@ -909,8 +938,16 @@ const GROUPS = {
 const FEATURES = [
   { name:'AISec', ids:['aisec'] },
   { name:'LLM Top 10', ids:['llm01'] },
-  { name:'Sim-to-Real·SDR 응용 4종', ids:['sim2real','app-dark','app-taxi','app-glass','app-aff'] }
+  { name:'Sim-to-Real·SDR 응용 4종', ids:['sim2real','app-dark','app-taxi','app-glass','app-aff'] },
+  { name:'NLP·LLM·RAFT 계보', ids:['nlp-emb','tf291','kv305'] }
 ];
+function josaEun(word) {
+  const t = String(word || '');
+  if (!t) return '은';
+  const c = t.charCodeAt(t.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return '은';
+  return ((c - 0xAC00) % 28 === 0) ? '는' : '은';
+}
 function missingFeatureNames(nodes) {
   const has = new Set((nodes || []).map(function (n) { return n && String(n.id); }));
   return FEATURES.filter(function (f) { return f.ids.some(function (id) { return !has.has(id); }); }).map(function (f) { return f.name; });
@@ -1140,7 +1177,8 @@ const EMPHASIS_EDGES = new Set([
   'e-153-llmg1', 'e-153-llmg2',
   'e-lg1-01', 'e-lg1-02', 'e-lg1-03', 'e-lg1-04', 'e-lg1-05',
   'e-lg2-06', 'e-lg2-07', 'e-lg2-08', 'e-lg2-09', 'e-lg2-10',
-  'e-mllm3-s2r', 'e-mllm4-dark', 'e-mllm4-taxi', 'e-mllm4-glass', 'e-mllm4-aff', 'e-dark-opc'
+  'e-mllm3-s2r', 'e-mllm4-dark', 'e-mllm4-taxi', 'e-mllm4-glass', 'e-mllm4-aff', 'e-dark-opc',
+  'e-emb-tf', 'e-tf-kv', 'e-kv-ai5', 'e-vllm-kv', 'e-vllm-9'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
@@ -1932,7 +1970,7 @@ function init() {
   initialView();
   if (saved) {
     const miss = missingFeatureNames(saved.nodes);
-    toast(miss.length ? ('저장본을 불러왔어요 · 새 ' + miss.join('·') + '은 ⋯ → 초기값 복원에서') : '저장해 둔 편집본을 불러왔어요');
+    toast(miss.length ? ('저장본을 불러왔어요 · 새 ' + miss.join('·') + josaEun(miss.join('·')) + ' ⋯ → 초기값 복원에서') : '저장해 둔 편집본을 불러왔어요');
   }
   if (window.ResizeObserver) { try { new ResizeObserver(syncTop).observe(topbar); } catch (e) {} }
   window.addEventListener('resize', syncTop);
