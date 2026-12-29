@@ -412,7 +412,7 @@
         <button class="menu-btn danger" id="mnReset" type="button">♻️ 초기값 복원</button>
       </div>
       <div class="confirm-row" id="mnConfirm" hidden>
-        <span id="mnConfirmText">처음 상태(노드 54개)로 되돌릴까요? 내 저장본이 지워져요.</span>
+        <span id="mnConfirmText">처음 상태(노드 55개)로 되돌릴까요? 내 저장본이 지워져요.</span>
         <button class="btn danger solid" id="mnConfirmYes" type="button">복원</button>
         <button class="btn" id="mnConfirmNo" type="button">취소</button>
       </div>
@@ -776,9 +776,17 @@ const INITIAL = {
     { id:"mllm4", layout:"top", tsize:18, label:"SDR", x:2290, y:2700, r:42, color:"#10B981",
       title:"SDR · 현실 응용 확장", cat:"SDx 로봇 · 자율주행 · 감성 AI",
       sub:["#340 SDR(ROS 2·OTA) · #95 다크팩토리","#339 로보택시 · #338 안경 · #458 정서AI"],
-      desc:"표준 모듈 HW 위에 SW·AI(OTA)로 기능을 바꾸는 소프트웨어 정의 로봇(#340 SDR)과, 이를 활용한 다크팩토리(#95)·로보택시(#339)·AI 스마트안경(#338)·정서 AI(#458★) 응용 생태계예요!",
-      chips:["#340 SDR (ROS 2·OTA)","#95 다크 팩토리","#339 로보택시","#338 AI 스마트안경","#458★ 정서 AI"],
-      topics:[{n:340,label:"#340 SDR"},{n:95,label:"#95 다크 팩토리"},{n:339,label:"#339 로보택시"},{n:338,label:"#338 AI 스마트안경"},{n:458,label:"#458★ 정서 AI"}] }
+      desc:"표준 모듈 HW 위에 SW·AI(OTA)로 기능을 바꾸는 소프트웨어 정의 로봇(#340 SDR)과, 이를 활용한 다크팩토리(#95)·로보택시(#339)·AI 스마트안경(#338)·정서 AI(#458★) 응용 생태계예요! 오른쪽 OT 설비 통신은 #173 OPC UA (IEC 62541)로 이어져요.",
+      chips:["#340 SDR (ROS 2·OTA)","#95 다크 팩토리","#339 로보택시","#338 AI 스마트안경","#458★ 정서 AI","→ #173 OPC UA"],
+      topics:[{n:340,label:"#340 SDR"},{n:95,label:"#95 다크 팩토리"},{n:339,label:"#339 로보택시"},{n:338,label:"#338 AI 스마트안경"},{n:458,label:"#458★ 정서 AI"},{n:173,label:"#173 OPC UA (IEC 62541)"}] },
+
+    /* ===== SDR · 다크 팩토리 → OT 설비 통신 #173 OPC UA (IEC 62541) ===== */
+    { id:"opcua", layout:"top", tsize:18, label:"OPC", x:2700, y:2700, r:34, color:"#0F766E",
+      title:"#173 OPC UA (IEC 62541)", cat:"산업용(OT) 표준 통신 규격",
+      sub:["정보 모델 · X.509 상호 인증","Client-Server · Pub/Sub (TCP 4840)"],
+      desc:"스마트팩토리·로봇·전력 등 이기종 설비 간 상호운용성을 보장하는 산업용(OT) 표준 통신 규격(IEC 62541)이에요. OPC Classic(COM/DCOM)의 한계를 넘어 ① 정보 모델·Companion Spec(상호운용성) ② Client-Server + Pub/Sub(MQTT·UDP) ③ X.509 상호 인증·SecurityPolicy(보안) 3대 축을 내장해요.",
+      chips:["IEC 62541","정보 모델·Companion Spec","X.509 상호 인증","Pub/Sub (MQTT·UDP)","TCP 4840"],
+      topics:[{n:173,label:"#173 OPC UA (IEC 62541)"}] }
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -819,6 +827,7 @@ const INITIAL = {
     { id:"e-mllm12", from:"mllm1", to:"mllm2", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-mllm23", from:"mllm2", to:"mllm3", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-mllm34", from:"mllm3", to:"mllm4", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-mllm4-opc", from:"mllm4", to:"opcua", color:"#0F766E", width:3.5, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
 
     /* ===== #04 AI TRiSM (Sec 기둥) → AISec 연계 점선 화살표 ===== */
     { id:"e-3-aisec", from:"3", to:"aisec", color:"#1D4ED8", width:4, dash:[9,7], arrows:"end", label:"Sec → AISec", bend:0, lx:0, ly:0 },
@@ -871,7 +880,7 @@ const GROUPS = {
   spine: ['1','2','3','4','5','6','7','8','9','br1','br7'],
   net: ['net1','net2','net3','net4'],
   ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6'],
-  mllm: ['mllm1','mllm2','mllm3','mllm4'],
+  mllm: ['mllm1','mllm2','mllm3','mllm4','opcua'],
   aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357'],
   llm: ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10']
 };
