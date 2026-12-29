@@ -256,16 +256,13 @@
     </div>
   </div>
   <div class="chipbar" id="chipbar">
-    <button class="jump-chip" data-jump="spine">1→9 척추</button>
-    <button class="jump-chip" data-jump="chipcloud">🏗️ 칩→클라우드 5단</button>
-    <button class="jump-chip" data-jump="net">🌐 네트워크 4층</button>
-    <button class="jump-chip" data-jump="ai">🏭 AI Factory 6단</button>
-    <button class="jump-chip" data-jump="aisec">🛡️ AISec</button>
-    <button class="jump-chip" data-jump="mllm">🎬 MLLM → SDR</button>
-    <button class="jump-chip" data-jump="sw">🧩 SW공학</button>
-    <button class="jump-chip" data-jump="sec7">🛡️ 보안7계층</button>
-    <button class="jump-chip" data-jump="sovereign">🏛️ 소버린</button>
-    <button class="jump-chip" data-jump="cloudops">☁️ *Ops·클라우드</button>
+    <button class="jump-chip" data-jump="ai">🤖 AI</button>
+    <button class="jump-chip" data-jump="caos">⚡ CA/OS</button>
+    <button class="jump-chip" data-jump="net">🌐 네트워크</button>
+    <button class="jump-chip" data-jump="sw">🧩 SW</button>
+    <button class="jump-chip" data-jump="sec">🛡️ 보안</button>
+    <button class="jump-chip" data-jump="cloud">☁️ 클라우드</button>
+    <button class="jump-chip" data-jump="pm">📊 경영·PM</button>
     <button class="jump-chip" data-jump="fit">🔍 맞춤</button>
   </div>
 </div>
@@ -590,11 +587,13 @@ const INITIAL = {
       sub:["직장·교육 감정금지"],
       desc:"EU AI Act는 AI 기본법에 대응하는 유럽의 AI 규제법이에요. 직장·교육 현장에서의 감정 인식 금지처럼 고위험·금지 AI를 폭넓게 다뤄요.",
       chips:[], topics:[] },
-    { id:"br7", layout:"branch", branch:true, side:"left", label:"+", x:160, y:1540, r:24, color:"#94A3B8",
-      title:"+ 부채널 공격", cat:"하드웨어 보안 위협",
-      sub:["Meltdown · Spectre"],
-      desc:"TEE·CPU 안 비밀 금고를 겨냥하는 부채널 공격이에요. Meltdown(권한 검사 우회)과 Spectre(추론 실행 악용)처럼 실행 시간·전력·캐시 흔적을 통해 비밀을 엿봐요.",
-      chips:[], topics:[] },
+    { id:"pet", layout:"top", tsize:15, label:"PET", x:120, y:1700, r:44, color:"#0891B2",
+      title:"#186 PET · #25 CC·TEE", cat:"🔐 개인정보 강화 기술 · TEE(#186) → PET ↔ CC·TEE(#25)",
+      sub:["변·암·실 (가명·동형암호·DP·TEE·FL)",
+           "CC(EAL1~7) · TPM·HSM · 부채널 방어"],
+      desc:"개인정보를 안전하게 쓰는 개인정보 강화 기술(PET, #186)이에요. 변·암·실(가명처리·동형암호 FHE·차분 프라이버시 DP·합성데이터·TEE·연합학습 FL)로 원본을 노출하지 않고 활용하고, CC 공통평가기준(#25 EAL1~7) · TPM/HSM으로 신뢰 기반을 검증해요. 타이밍·전력·Meltdown/Spectre 같은 부채널 공격에는 마스킹·하이딩·상수시간 실행으로 대응해요.",
+      chips:["PET #186 변·암·실 (가명·동형암호 FHE·DP·합성데이터·TEE·FL)","CC 공통평가기준 #25 (EAL1~7)","TPM·HSM","부채널 공격 (타이밍·전력·Meltdown/Spectre)","대응: 마스킹·하이딩·상수시간 실행"],
+      topics:[{n:186,label:"#186 PET (개인정보 강화 기술)"},{n:25,label:"#25 CC(공통평가기준) · TEE"}] },
 
     { id:"vllm", layout:"top", tsize:14, label:"vLLM", x:810, y:1740, r:38, color:"#0D9488",
       title:"#148 vLLM · PagedAttention", cat:"가상메모리 페이징 → LLM 서빙 엔진 · KV 캐시 최적화", sub:[],
@@ -909,7 +908,33 @@ const INITIAL = {
            "Classified(기밀) · Sensitive(민감) · Open(공개)"],
       desc:"기존 획일적 물리 망분리를 데이터 중요도별 차등 보안으로 바꾸는 국가 망 보안체계(N2SF)예요. 기밀·민감·공개(C·S·O) 3등급과 6대 통제(권·인·격·통·데·정)를 적용해 제로 트러스트(#21)를 접목하고, O(공개) 등급에서 생성형 AI·클라우드 활용을 확대하되 공공 클라우드는 CSAP(#101) 인증으로 검증해요.",
       chips:["망분리 개선 · C·S·O 3등급","Classified(기밀) · Sensitive(민감) · Open(공개)","6대 통제 (권·인·격·통·데·정)","제로 트러스트(#21)","클라우드·AI 활용 확대","CSAP(#101)"],
-      topics:[{n:35,label:"#35 N2SF (국가 망 보안체계)"}] }
+      topics:[{n:35,label:"#35 N2SF (국가 망 보안체계)"}] },
+
+    /* ===== 📊 경영·PM·정보전략 대륙 — sw-qa(#304 품질·부채) 왼쪽 가로 4단: 배포·테스트 → 애자일·린 → PM·PMBOK·발주 → 가치·운영·감리 ===== */
+    { id:"pm-deploy", layout:"top", tsize:13, label:"배포", x:-1330, y:740, r:44, color:"#7C3AED",
+      title:"배포·테스트 · #193 CI/CD · #16 무중단 · #103 A/B", cat:"📊 경영·PM·정보전략 대륙 ① · 배포·테스트 (CI/CD · 무중단 배포 · A/B · 테스팅)",
+      sub:["BG·카나리·롤링 · A/B · 화이트/블랙박스"],
+      desc:"SW를 안전하게 내보내고 검증하는 단계예요. CI/CD(#193)로 빌드·테스트·배포를 자동화하고, 무중단 배포(#16 Blue-Green·Canary·Rolling)와 LB/Service Mesh(#72)로 트래픽을 무중단 전환해요. A/B 테스팅(#103)으로 두 버전을 비교 실험하고, 화이트박스/SAST(#177)와 블랙박스 테스트로 품질을 검증해요.",
+      chips:["CI/CD(#193)","무중단 배포(#16 Blue-Green·Canary·Rolling)","LB/Service Mesh(#72)","A/B 테스팅(#103)","화이트박스/SAST(#177)","블랙박스 테스트"],
+      topics:[{n:193,label:"#193 CI/CD"},{n:16,label:"#16 무중단 배포 (Blue-Green·Canary·Rolling)"},{n:103,label:"#103 A/B 테스팅"},{n:177,label:"#177 샌드박스·화이트박스 보안"}] },
+    { id:"pm-agile", layout:"top", tsize:13, label:"애자일", x:-1641, y:740, r:44, color:"#7C3AED",
+      title:"애자일·린 · #64 스크럼 · #10 번다운/번업", cat:"📊 경영·PM·정보전략 대륙 ② · 애자일·린 (스크럼 · 번다운/번업 · 테일러링)",
+      sub:["피에개·스플데리회·제스증 · #202 테일러링"],
+      desc:"폭포수에서 애자일·린으로 옮겨가는 단계예요. 스크럼(#64)은 3역할·5이벤트·3산출물(피·에·개 / 스·플·데·리·회 / 제·스·증)로 짧은 주기마다 가치를 내고, 번다운 vs 번업(#10) 차트로 남은 일과 완료를 추적해요. #202 방법론 테일러링(삭·추·병·대)으로 조직·프로젝트에 맞게 방법론을 조정하고, #372 초소형 자율팀으로 소수 인원이 자율적으로 운영해요.",
+      chips:["폭포수 → 애자일·린","스크럼 3·5·3(#64)","번다운 vs 번업(#10)","방법론 테일러링(#202 삭·추·병·대)","초소형 자율팀(#372)"],
+      topics:[{n:64,label:"#64 애자일 스크럼 3·5·3"},{n:10,label:"#10 번다운 차트 vs 번업 차트"},{n:202,label:"#202 개발방법론 테일러링"}] },
+    { id:"pm-pmbok", layout:"top", tsize:13, label:"PMBOK", x:-1949, y:740, r:44, color:"#7C3AED",
+      title:"PM·PMBOK·발주 · #197 WBS · #198 위험 · #264", cat:"📊 경영·PM·정보전략 대륙 ③ · PM·PMBOK·발주 (WBS · 위험 · PMC/PMO · 대가산정)",
+      sub:["프·프·포 · #191 PMC/PMO · #252 대가산정"],
+      desc:"프로젝트를 계획·관리·발주하는 관리 축이에요. PMBOK 6·7·8판(#208)을 기준으로 WBS 100% 규칙(#197)으로 범위를 쪼개고, 위험관리 에·회·전·완·수(#198: 에스컬레이션·회피·전가·완화·수용)로 대응해요. 프·프·포(#264 프로젝트·프로그램·포트폴리오)와 #191 PMC vs PMO 조직, #252 SW 대가산정·#253 영향평가·#254 디지털서비스 전문계약·#255 대형 SW 평가까지 발주 전반을 다뤄요.",
+      chips:["PMBOK 6·7·8판(#208)","WBS 100% 규칙(#197)","위험관리 에·회·전·완·수(#198)","프·프·포(#264)","PMC vs PMO(#191)","SW 대가산정(#252)·영향평가(#253)·디지털서비스(#254)·대형 SW 평가(#255)"],
+      topics:[{n:208,label:"#208 PMBOK"},{n:197,label:"#197 WBS"},{n:198,label:"#198 프로젝트 위험관리"},{n:264,label:"#264 프로젝트·프로그램·포트폴리오(PPM)"},{n:191,label:"#191 PMC vs PMO"},{n:252,label:"#252 SW 사업 대가산정 가이드"}] },
+    { id:"pm-value", layout:"top", tsize:13, label:"EVM", x:-2290, y:740, r:44, color:"#7C3AED",
+      title:"가치·운영·감리 · #233 EVM · #209 ROI · #70 EA · #115 ISP", cat:"📊 경영·PM·정보전략 대륙 ④ · 가치·운영·감리 (EVM · IT-ROI · EA · ISP · ITSM · 감리)",
+      sub:["ITSM·#369 ITIL 5.0 · #287 SLA · #368 AI 감리"],
+      desc:"성과를 측정하고 운영·감리로 닫는 단계예요. EVM(#233: PV·EV·AC·EAC)으로 일정·비용 성과를 측정하고 IT-ROI 사·중·사(#209)로 투자 성과를 평가해요. EA(#70 4대 뷰)와 ISP vs ISMP(#115)로 정보화 청사진을 세우고, ITSM/SLA(#212)·ITIL 5.0(#369)·공공 SLA 2027 의무(#287)·BCP/DR(#213·#214)로 운영을 이어가요. 감리 vs PMO(#251)·클라우드 감리(#248)·AI 감리(#368)·데이터 가치평가(#267)·ESG/GRC(#215)·AX 2.0(#224)까지 포함해요.",
+      chips:["EVM(#233)","IT-ROI 사·중·사(#209)","EA(#70)","ISP vs ISMP(#115)","ITSM/SLA(#212)","ITIL 5.0(#369)","공공 SLA 2027 의무(#287)","BCP/DR(#213·#214)","감리 vs PMO(#251)","클라우드 감리(#248)","AI 감리(#368)","데이터 가치평가(#267)","ESG/GRC(#215)","AX 2.0(#224)"],
+      topics:[{n:233,label:"#233 획득가치관리 (EVM)"},{n:209,label:"#209 IT-ROI 투자성과평가모델"},{n:70,label:"#70 EA (전사적 아키텍처) 4대 뷰"},{n:115,label:"#115 ISP vs ISMP"},{n:251,label:"#251 정보시스템 감리 · PMO"},{n:368,label:"#368 AI 서비스 구축 사업 감리 점검 가이드"}] }
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -923,7 +948,7 @@ const INITIAL = {
     { id:"e-89", from:"8", to:"9", color:"edge", width:5, dash:[12,9], arrows:"end", label:"연산 ≫ 메모리 속도 (병목 해소)\nL1·L2·L3로 부족한 AI 데이터 → HBM(차선↑)·PIM(내부연산)·CXL(공유)", bend:0, lx:-232, ly:0 },
 
     { id:"e-1br", from:"1", to:"br1", color:"line", width:3.5, dash:[7,7], arrows:"none", label:"", bend:0, lx:0, ly:0 },
-    { id:"e-7br", from:"7", to:"br7", color:"line", width:3.5, dash:[7,7], arrows:"none", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-7pet", from:"7", to:"pet", color:"#0891B2", width:4, dash:[9,7], arrows:"end", label:"", bend:-40, lx:0, ly:0 },
 
     { id:"e-8vllm", from:"8", to:"vllm", color:"#0D9488", width:3.5, dash:[8,6], arrows:"none", label:"", bend:0, lx:0, ly:0 },
     { id:"e-9aidc", from:"9", to:"aidc", color:"#0284C7", width:3.5, dash:[8,6], arrows:"none", label:"", bend:0, lx:0, ly:0 },
@@ -1015,6 +1040,12 @@ const INITIAL = {
     { id:"e-sov23", from:"sov-ai", to:"sov-oss", color:"#A16207", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-sov34", from:"sov-oss", to:"sov-multi", color:"#A16207", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
 
+    /* ===== 📊 경영·PM·정보전략 대륙 연결: sw-qa(#304 품질·부채) → 배포·테스트 → 애자일·린 → PM·PMBOK·발주 → 가치·운영·감리 ===== */
+    { id:"e-swqa-pm", from:"sw-qa", to:"pm-deploy", color:"#7C3AED", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-pm12", from:"pm-deploy", to:"pm-agile", color:"#7C3AED", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-pm23", from:"pm-agile", to:"pm-pmbok", color:"#7C3AED", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-pm34", from:"pm-pmbok", to:"pm-value", color:"#7C3AED", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -1025,7 +1056,8 @@ const INITIAL = {
     { id:"b-sw", x:-905, y:604, w:760, h:34, color:"#0F766E", text:"🧩 SW공학·아키텍처 대륙: ModelOps(#04) → MLOps → DevOps·IDP → 아키텍처·배포 → 품질·부채" },
     { id:"b-sec7", x:-850, y:832, w:660, h:34, color:"#B91C1C", text:"🛡️ 보안 7계층 대륙 (사·시·물 / 데·네·응·통): 인프라 위협↔대응 · 서비스 위협↔대응" },
     { id:"b-sov", x:-890, y:330, w:800, h:34, color:"#A16207", text:"🏛️ 데이터 주권 · 벤더 종속 탈피 대륙: 데이터 주권 → 소버린(인·데·모) → 오픈소스 → 멀티·하이브리드" },
-    { id:"b-cloudops", x:-2067, y:868, w:690, h:34, color:"#0369A1", text:"♾️ DevOps → DevSecOps(Shift-Left) → *Ops → 클라우드 네이티브 → 보안·운영" }
+    { id:"b-cloudops", x:-2067, y:868, w:690, h:34, color:"#0369A1", text:"♾️ DevOps → DevSecOps(Shift-Left) → *Ops → 클라우드 네이티브 → 보안·운영" },
+    { id:"b-pm", x:-2229, y:618, w:840, h:34, color:"#7C3AED", text:"📊 경영·PM·정보전략 대륙: 배포·테스트 → 애자일·린 → PMBOK·WBS·위험 → EVM·IT-ROI·EA·감리" }
   ],
   texts: [
     { id:"t-next", x:540, y:2460, size:19, anchor:"middle", color:"dim", text:"+ 다음 척추 토픽 계속 연결 중…" }
@@ -1040,11 +1072,18 @@ const LS_KEY = 'itpe-bigmap-editor-v1';
 const FONT_CSS = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
 const PRESET = ['#5BC0AF','#B5179E','#F5B800','#E11D48','#4F46E5','#06B6D4','#059669','#EA580C','#2563EB','#7C3AED','#0EA5E9','#0D9488','#D97706','#EC4899','#10B981','#64748B','#F2672E','#0284C7'];
 const GROUPS = {
-  spine: ['1','2','3','4','5','6','7','8','9','br1','br7'],
-  chipcloud: ['9','gpgpu','allreduce','aidc','net1'],
+  /* ── 상단 대륙 칩 (대륙 단위 묶음) ── */
+  ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua'],
+  caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366'],
   net: ['net1','net2','net3','net4'],
-  ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6','nlp-emb','tf291','kv305','ml-sup','ml-unsup','ml-rl','ml-over'],
-  sw: ['3','sw-mlops','sw-devops','sw-arch','sw-qa'],
+  sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam'],
+  sec: ['4','5','6','aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','sec7-infra','sec7-svc','n2sf','pet'],
+  cloud: ['sov-data','sov-ai','sov-oss','sov-multi','cloudnative','cloudsec'],
+  pm: ['sw-qa','pm-deploy','pm-agile','pm-pmbok','pm-value'],
+  /* db: [] — 🗄️ DB 대륙은 아직 미개설: 개설되면 노드 id를 여기 넣고 상단 칩 1개만 추가 */
+  /* ── 옛 세부 점프 그룹 (호환용 유지) ── */
+  spine: ['1','2','3','4','5','6','7','8','9','br1','pet'],
+  chipcloud: ['9','gpgpu','allreduce','aidc','net1'],
   mllm: ['mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','opcua','ondevice'],
   aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357'],
   sec7: ['sec7-infra','sec7-svc'],
@@ -1063,10 +1102,12 @@ const FEATURES = [
   { name:'보안 7계층 대륙(사·시·물/데·네·응·통)', ids:['sec7-infra','sec7-svc'] },
   { name:'데이터 주권·소버린·클라우드 대륙', ids:['sov-data','sov-ai','sov-oss','sov-multi'] },
   { name:'DevSecOps·*Ops·클라우드 대륙', ids:['devsecops','opsfam','cloudnative','cloudsec'] },
-  { name:'N2SF(#35) 망 보안체계', ids:['n2sf'] }
+  { name:'N2SF(#35) 망 보안체계', ids:['n2sf'] },
+  { name:'경영·PM·정보전략 대륙', ids:['pm-deploy','pm-agile','pm-pmbok','pm-value'] },
+  { name:'PET·CC(#186·#25)', ids:['pet'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
-const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10'];
+const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10','br7'];
 function hasRemovedNodes(nodes) {
   const has = new Set((nodes || []).map(function (n) { return n && String(n.id); }));
   return REMOVED_IDS.some(function (id) { return has.has(id); });
@@ -1313,7 +1354,8 @@ const EMPHASIS_EDGES = new Set([
   'e-3-sw1', 'e-sw12', 'e-sw23', 'e-sw34',
   'e-ai2-sup', 'e-ai2-unsup', 'e-ai2-rl', 'e-ai2-over',
   'e-4-sec7', 'e-6-sec7', 'e-1-sov', 'e-sov12', 'e-sov23', 'e-sov34',
-  'e-sw-devsecops', 'e-devsecops-ops', 'e-ops-cloud', 'e-cloud-cloudsec', 'e-6-n2sf', 'e-n2sf-cloudsec'
+  'e-sw-devsecops', 'e-devsecops-ops', 'e-ops-cloud', 'e-cloud-cloudsec', 'e-6-n2sf', 'e-n2sf-cloudsec',
+  'e-7pet', 'e-swqa-pm', 'e-pm12', 'e-pm23', 'e-pm34'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
@@ -2106,7 +2148,7 @@ function init() {
   if (saved) {
     const miss = missingFeatureNames(saved.nodes);
     if (hasRemovedNodes(saved.nodes)) {
-      toast('저장본에 예전 OWASP LLM 펼침 가지가 남아 있어요 ⋯ → 초기값 복원에서 정리');
+      toast('저장본에 예전 판 예고 가지가 남아 있어요 ⋯ → 초기값 복원에서 정리');
     } else {
       toast(miss.length ? ('저장본을 불러왔어요 · 새 ' + miss.join('·') + josaEun(miss.join('·')) + ' ⋯ → 초기값 복원에서') : '저장해 둔 편집본을 불러왔어요');
     }
