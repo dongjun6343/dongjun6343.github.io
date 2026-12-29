@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover" />
-<meta name="theme-color" content="#0B0F17" />
+<meta name="theme-color" content="#000000" />
 <title>ITPE 빅 흐름도 — 인터랙티브 에디터</title>
 <style>
   /* 고정 다크 테마 — OS 라이트/다크 설정과 무관하게 항상 검정 바탕 + 흰 글자 */
   :root {
     color-scheme: dark;
-    --bg: #0B0F17;
+    --bg: #000000;
     --bg-sub: #111827;
     --ink: #F8FAFC;
     --ink-sub: #CBD5E1;
@@ -138,7 +138,7 @@
   #toast {
     position: fixed; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom));
     transform: translate(-50%, 10px); z-index: 70;
-    background: #F8FAFC; color: #0B0F17; padding: 9px 14px; border-radius: 12px;
+    background: #F8FAFC; color: #000000; padding: 9px 14px; border-radius: 12px;
     font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none;
     transition: opacity 0.18s, transform 0.18s; max-width: calc(100vw - 24px); text-align: center;
   }
@@ -1064,7 +1064,7 @@ function mixToward(c, r2, g2, b2, t) {
   const v = [0, 1, 2].map(function (i) { const tgt = [r2, g2, b2][i]; return Math.round(rgb[i] + (tgt - rgb[i]) * t); });
   return '#' + v.map(function (x) { return ('0' + Math.max(0, Math.min(255, x)).toString(16)).slice(-2); }).join('').toUpperCase();
 }
-/* 고정 다크 테마(#0B0F17 바탕)에서 컬러 글자가 묻히지 않게 밝기를 끌어올림 */
+/* 고정 다크 테마(#000000 바탕)에서 컬러 글자가 묻히지 않게 밝기를 끌어올림 */
 function inkFor(c) {
   if (!hexToRgb(c)) return c;
   let out = c;
@@ -1081,7 +1081,7 @@ function strokeFor(c) {
 /* 어두운 원 안 라벨은 항상 흰색, 밝은 색 배지 글자만 어둡게 */
 function badgeInk(c) {
   const rgb = hexToRgb(c);
-  return (rgb && relLum(rgb) > 0.42) ? '#0B0F17' : '#F8FAFC';
+  return (rgb && relLum(rgb) > 0.42) ? '#000000' : '#F8FAFC';
 }
 /* 연결선 — 기본은 밝은 슬레이트 점선, 강조(연계) 선만 은은한 포인트 색 */
 const EMPHASIS_EDGES = new Set([
@@ -1167,7 +1167,7 @@ function edgeLabelSVG(e, mid, col) {
   const h = lines.length * lh + padY * 2 - 2;
   const ax = mid.x + (e.lx || 0), ay = mid.y + (e.ly || 0);
   let s = '<g class="edge-label" data-edge-id="' + esc(e.id) + '">';
-  s += '<rect x="' + f1(ax - w / 2) + '" y="' + f1(ay - h / 2) + '" width="' + w + '" height="' + h + '" rx="10" fill="#0B0F17" stroke="' + col + '" stroke-width="1.6"/>';
+  s += '<rect x="' + f1(ax - w / 2) + '" y="' + f1(ay - h / 2) + '" width="' + w + '" height="' + h + '" rx="10" fill="#000000" stroke="' + col + '" stroke-width="1.6"/>';
   for (let i = 0; i < lines.length; i++) {
     s += '<text x="' + f1(ax) + '" y="' + f1(ay - h / 2 + padY + fs * 0.82 + i * lh) + '" font-size="' + fs + '" font-weight="800" fill="' + (i === 0 ? P.ink : col) + '" text-anchor="middle">' + esc(lines[i]) + '</text>';
   }
@@ -1204,7 +1204,7 @@ function nodeSVG(n) {
 function buildSVG(forExport) {
   let s = '';
   s += '<g pointer-events="none">';
-  for (const dd of DOTS) s += '<circle cx="' + dd[0] + '" cy="' + dd[1] + '" r="' + dd[2] + '" fill="' + dd[3] + '" opacity="0.75"/>';
+  // 배경 장식 점(DOTS) 제거 — 순수 검정(#000000) 단색 바탕
   s += '</g>';
 
   let lines = '', hits = '', labels = '';
