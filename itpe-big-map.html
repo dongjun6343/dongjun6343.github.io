@@ -487,8 +487,8 @@ const INITIAL = {
     { id:"9", layout:"side", side:"left", label:"9", x:540, y:2000, r:52, color:"#EA580C",
       title:"HBM · PIM · CXL", cat:"AI 반도체 · Memory Wall 돌파",
       sub:["HBM(대역폭) · PIM(근접연산)","CXL(메모리 풀링·캐시 일관성)"],
-      desc:"8번 Memory Wall(CPU>RAM 병목)을 돌파하는 HW 3총사예요. 비싼 HBM을 vLLM(PagedAttention·TurboQuant)으로 아껴 써(블록 단위 배치·KV 캐시 양자화 → VRAM 낭비 <4%) → AIDC의 전력·냉각·비용(Perf/W)을 아낀다!",
-      chips:["HBM (TSV 수직적층)","PIM (Processing-in-Memory)","CXL (PCIe·캐시 일관성)","메모리 풀링","Memory Wall 돌파"],
+      desc:"8번 Memory Wall(CPU>RAM 병목)을 돌파하는 HW 3총사예요. GPU VRAM = HBM이 꽂힌 초고속 책상 → KV 캐시가 쌓임 → PagedAttention · 터보퀀트로 아껴 씀! 비싼 HBM을 vLLM(PagedAttention·TurboQuant)으로 아껴 써(블록 단위 배치·KV 캐시 양자화 → VRAM 낭비 <4%) → AIDC의 전력·냉각·비용(Perf/W)을 아낀다! 예: H100 = HBM3 80GB, B200 = HBM3E 192GB.",
+      chips:["HBM (TSV 수직적층)","PIM (Processing-in-Memory)","CXL (PCIe·캐시 일관성)","메모리 풀링","Memory Wall 돌파","GPU VRAM = HBM이 꽂힌 초고속 책상 → KV 캐시가 쌓임 → PagedAttention · 터보퀀트로 아껴 씀","H100 = HBM3 80GB","B200 = HBM3E 192GB"],
       topics:[{n:117,label:"#117 AI 반도체·AIDC"},{n:91,label:"#91 AIDC"}] },
 
     /* ===== AISec 연계 묶음 — #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제) ===== */
@@ -655,8 +655,8 @@ const INITIAL = {
 
     { id:"vllm", layout:"top", tsize:14, label:"vLLM", x:810, y:1740, r:38, color:"#0D9488",
       title:"#148 vLLM · PagedAttention", cat:"가상메모리 페이징 → LLM 서빙 엔진 · KV 캐시 최적화", sub:[],
-      desc:"OS 가상메모리(virtual memory) 페이징 아이디어를 GPU KV Cache에 그대로 적용한 오픈소스 LLM 서빙 엔진이에요. 비유하면 좁은 책상(GPU VRAM(HBM)) 안의 짐(KV 캐시)이 넘치지 않게 최적화하는 5가지 연계예요. ① KV 캐시 — 이전 토큰의 Key·Value 계산값을 GPU 메모리에 저장·재사용(어텐션 O(N²)→O(N)). ② PagedAttention — OS 가상메모리처럼 KV 캐시를 작은 블록(페이지) 단위로 분할 관리해 단편화·낭비 60~80% → 4% 미만. ③ Block Table — 논리 블록↔물리 블록 매핑(Logical/Physical Block). ④ CoW(Copy-on-Write) — 공통 프롬프트의 KV 블록을 공유해 중복 저장↓. ⑤ 터보퀀트(TurboQuant #305) — KV 캐시를 양자화해 압축·용량↓(추론 가속 메모리 압축). 이렇게 HBM VRAM을 아껴 AIDC(#91)의 전력·냉각·비용을 절감해요!",
-      chips:["GPU VRAM(HBM) = 좁은 책상","KV 캐시 = 짐","KV 캐시: 이전 토큰 계산값을 GPU 메모리에 저장·재사용","PagedAttention: OS 가상메모리처럼 작은 블록 단위 분할 관리","단편화·낭비 60~80% → 4% 미만","Block Table: 논리↔물리 매핑","CoW(Copy-on-Write): 공통 프롬프트 공유","TurboQuant(#305): KV 캐시 양자화 압축·용량↓","Continuous Batching","페·블·연·카","VRAM <4%"],
+      desc:"OS 가상메모리(virtual memory) 페이징 아이디어를 GPU KV Cache에 그대로 적용한 오픈소스 LLM 서빙 엔진이에요. 비유하면 좁은 책상(GPU VRAM(HBM)) 안의 짐(KV 캐시)이 넘치지 않게 최적화하는 5가지 연계예요. ① KV 캐시 — 이전 토큰의 Key·Value 계산값을 GPU 메모리에 저장·재사용(어텐션 O(N²)→O(N)). ② PagedAttention — OS 가상메모리처럼 KV 캐시를 작은 블록(페이지) 단위로 분할 관리해 단편화·낭비 60~80% → 4% 미만. ③ Block Table — 논리 블록↔물리 블록 매핑(Logical/Physical Block). ④ CoW(Copy-on-Write) — 공통 프롬프트의 KV 블록을 공유해 중복 저장↓. ⑤ 터보퀀트(TurboQuant #305) — KV 캐시를 양자화해 압축·용량↓(추론 가속 메모리 압축). 이렇게 HBM VRAM을 아껴 AIDC(#91)의 전력·냉각·비용을 절감해요! 한 줄로: GPU VRAM = HBM이 꽂힌 초고속 책상 → KV 캐시가 쌓임 → PagedAttention · 터보퀀트로 아껴 씀!",
+      chips:["GPU VRAM = HBM이 꽂힌 초고속 책상 → KV 캐시가 쌓임 → PagedAttention · 터보퀀트로 아껴 씀","GPU VRAM(HBM) = 좁은 책상","KV 캐시 = 짐","KV 캐시: 이전 토큰 계산값을 GPU 메모리에 저장·재사용","PagedAttention: OS 가상메모리처럼 작은 블록 단위 분할 관리","단편화·낭비 60~80% → 4% 미만","Block Table: 논리↔물리 매핑","CoW(Copy-on-Write): 공통 프롬프트 공유","TurboQuant(#305): KV 캐시 양자화 압축·용량↓","H100 = HBM3 80GB","B200 = HBM3E 192GB","Continuous Batching","페·블·연·카","VRAM <4%"],
       topics:[{n:148,label:"#148 vLLM·PagedAttention"},{n:149,label:"#149 KV Cache"},{n:305,label:"#305 LLM 추론 지표·벤치마크"},{n:117,label:"#117 AI 반도체·AIDC"}] },
     { id:"aidc", layout:"top", tsize:14, label:"AIDC", x:810, y:1940, r:44, color:"#0284C7",
       title:"#91 고·액·올·디", cat:"AIDC (AI 데이터센터)", sub:[],
