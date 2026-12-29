@@ -275,6 +275,7 @@
     <button class="jump-chip" data-jump="spine">1→9 척추</button>
     <button class="jump-chip" data-jump="net">🌐 네트워크 4층</button>
     <button class="jump-chip" data-jump="ai">🏭 AI Factory 6단</button>
+    <button class="jump-chip" data-jump="aisec">🛡️ AISec</button>
     <button class="jump-chip" data-jump="mllm">🎬 MLLM → SDR</button>
     <button class="jump-chip" data-jump="fit">🔍 맞춤</button>
   </div>
@@ -410,7 +411,7 @@
         <button class="menu-btn danger" id="mnReset" type="button">♻️ 초기값 복원</button>
       </div>
       <div class="confirm-row" id="mnConfirm" hidden>
-        <span id="mnConfirmText">처음 상태(노드 27개)로 되돌릴까요? 내 저장본이 지워져요.</span>
+        <span id="mnConfirmText">처음 상태(노드 42개)로 되돌릴까요? 내 저장본이 지워져요.</span>
         <button class="btn danger solid" id="mnConfirmYes" type="button">복원</button>
         <button class="btn" id="mnConfirmNo" type="button">취소</button>
       </div>
@@ -464,10 +465,10 @@ const INITIAL = {
       topics:[{n:44,label:"#44 ISO/IEC 42001"},{n:307,label:"#307 AI RMF·CAT"}] },
     { id:"3", layout:"side", side:"left", label:"3", x:540, y:740, r:52, color:"#F5B800",
       title:"#04 AI TRiSM", cat:"기술 · 실행 (How)",
-      sub:["X:#51 · M:#292 · Sec:#293 · 프","실시간 운영 로그 생성"],
-      desc:"표준을 현장에서 매일 돌리는 기술 프레임워크예요. 4대 기둥(X·M·Sec·프)이 병렬로 돌아가면서 실시간 운영 로그를 만들어 4단계(SIEM·SOAR·증적)로 넘겨요.",
-      chips:["X·M·Sec·프","X=#51 XAI (리·샤·L·G)","M=#292 MLOps","Sec=#293 레드팀","프=AI DLP·비식별화"],
-      topics:[{n:4,label:"#04 AI TRiSM"},{n:51,label:"#51 XAI"},{n:292,label:"#292 MLOps"},{n:293,label:"#293 레드팀"}] },
+      sub:["X:#51 · M:#322·#292 · Sec:AISec · 프:#186·#74","실시간 운영 로그 생성"],
+      desc:"표준을 현장에서 매일 돌리는 기술 프레임워크예요. 4대 기둥(X·M·Sec·프)이 병렬로 돌아가면서 실시간 운영 로그를 만들어 4단계(SIEM·SOAR·증적)로 넘겨요. 짝꿍 요약 — X:#51 XAI · M:#322 DataOps·ModelOps / #292 MLOps · Sec:AISec (#293 AI 레드팀·#78 프롬프트 인젝션·#401 메모리 포이즈닝·#153 OWASP LLM Top 10·#127 AI 공급망·#158 모델 전도·#187 AI 가드레일·#357 AI-SOC) · 프:#186 PET / #74 연합학습·차분 프라이버시.",
+      chips:["X·M·Sec·프","X=#51 XAI (리·샤·L·G)","M=#292 MLOps","M:#322 DataOps·ModelOps","Sec=#293 레드팀","Sec:AISec (검증·공격 / 취약점·공급망 / 방어·관제)","Sec:AISec 8토픽 #293·#78·#401·#153·#127·#158·#187·#357","프=AI DLP·비식별화","프:#186 PET · #74 연합학습·DP"],
+      topics:[{n:4,label:"#04 AI TRiSM"},{n:51,label:"#51 XAI"},{n:322,label:"#322 DataOps·ModelOps"},{n:292,label:"#292 MLOps"},{n:293,label:"#293 레드팀"},{n:78,label:"#78 프롬프트 인젝션"},{n:401,label:"#401 메모리 포이즈닝"},{n:153,label:"#153 OWASP LLM Top 10"},{n:127,label:"#127 AI 공급망 공격"},{n:158,label:"#158 모델 전도 공격"},{n:187,label:"#187 AI 가드레일"},{n:357,label:"#357 AI-SOC"},{n:186,label:"#186 PET"},{n:74,label:"#74 연합학습·DP"}] },
     { id:"4", layout:"side", side:"right", label:"4", x:540, y:940, r:52, color:"#B5179E",
       title:"#357 AI-SOC", cat:"로그 · 관제 · 증적 (Act)",
       sub:["Sec·프 → SIEM·SOAR 자동대응","‖ X·M → WORM 5년 증적"],
@@ -504,6 +505,82 @@ const INITIAL = {
       desc:"8번 Memory Wall(CPU>RAM 병목)을 돌파하는 HW 3총사예요. 비싼 HBM을 vLLM(PagedAttention)으로 아껴 써(VRAM 낭비 <4%) → AIDC의 전력·냉각·비용(Perf/W)을 아낀다!",
       chips:["HBM (TSV 수직적층)","PIM (Processing-in-Memory)","CXL (PCIe·캐시 일관성)","메모리 풀링","Memory Wall 돌파"],
       topics:[{n:117,label:"#117 AI 반도체·AIDC"},{n:91,label:"#91 AIDC"}] },
+
+    /* ===== AISec 연계 묶음 — #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제) ===== */
+    { id:"aisec", layout:"top", tsize:22, label:"AISec", x:1000, y:740, r:58, color:"#1D4ED8",
+      title:"AISec (AI 보안)", cat:"AI TRiSM Sec 기둥 → AISec 연계 허브",
+      sub:["Sec 기둥 8토픽","검증·공격 / 취약점·공급망","방어·관제 (#187·#357)"],
+      desc:"AI TRiSM 4기둥 중 Sec(AI 보안) 기둥에서 뻗어 나오는 AISec 연계 허브예요. ① 검증·공격(#293 AI 레드팀·적대적 공격 · #78 프롬프트 인젝션 · #401 메모리 포이즈닝) ② 취약점·공급망(#153 OWASP LLM Top 10 · #127 AI 공급망 공격 · #158 모델 전도 공격) ③ 방어·관제(#187 AI 가드레일 · #357 AI-SOC) 3갈래 8토픽으로 이어져요.",
+      chips:["Sec 기둥 = AISec","검증·공격 / 취약점·공급망 / 방어·관제","8토픽: #293·#78·#401·#153·#127·#158·#187·#357"],
+      topics:[{n:293,label:"#293 AI 레드팀·적대적 공격"},{n:78,label:"#78 프롬프트 인젝션"},{n:401,label:"#401 메모리 포이즈닝"},{n:153,label:"#153 OWASP LLM Top 10"},{n:127,label:"#127 AI 공급망 공격"},{n:158,label:"#158 모델 전도 공격"},{n:187,label:"#187 AI 가드레일"},{n:357,label:"#357 AI-SOC"}] },
+
+    { id:"ais-g1", layout:"top", tsize:19, label:"검증", x:1360, y:420, r:42, color:"#DC2626",
+      title:"검증 · 공격", cat:"AISec ① 레드팀 · 적대적 공격",
+      sub:["#293 · #78 · #401"],
+      desc:"공격자 관점에서 AI를 시험하고 입력·기억을 오염시키는 위협 갈래예요. #293 AI 레드팀·적대적 공격(회·중·추·백), #78 프롬프트 인젝션(직·간 · 입·권·출), #401 메모리 포이즈닝(지·지·전)이 묶여요.",
+      chips:["AI 레드팀 (회·중·추·백)","프롬프트 인젝션 (직·간)","메모리 포이즈닝 (지·지·전)"],
+      topics:[{n:293,label:"#293 AI 레드팀·적대적 공격"},{n:78,label:"#78 프롬프트 인젝션"},{n:401,label:"#401 메모리 포이즈닝"}] },
+    { id:"ais-g2", layout:"top", tsize:19, label:"취약", x:1360, y:770, r:42, color:"#EA580C",
+      title:"취약점 · 공급망", cat:"AISec ② OWASP · 공급망 · 전도",
+      sub:["#153 · #127 · #158"],
+      desc:"모델·데이터·도구 공급망과 프라이버시 취약점 갈래예요. #153 OWASP LLM Top 10(2026), #127 AI 공급망 공격(데·모·도 → 명·서·샌), #158 모델 전도 공격(질·역·복 → 차·출·질·정)이 묶여요.",
+      chips:["OWASP LLM Top 10 (프·민·과·공·오)","AI 공급망 (데·모·도)","모델 전도 (질·역·복)"],
+      topics:[{n:153,label:"#153 OWASP LLM Top 10"},{n:127,label:"#127 AI 공급망 공격"},{n:158,label:"#158 모델 전도 공격"}] },
+    { id:"ais-g3", layout:"top", tsize:19, label:"방어", x:1360, y:1060, r:42, color:"#0D9488",
+      title:"방어 · 관제", cat:"AISec ③ 가드레일 · AI-SOC",
+      sub:["#187 · #357"],
+      desc:"가드레일로 입·권·출을 통제하고 AI-SOC가 탐지·대응을 자동화하는 방어 갈래예요. #187 AI 가드레일(입·권·출 · 규·모·하), #357 AI-SOC(SIEM·SOAR·XDR → ML·LLM·RAG·UEBA 자동관제)이 묶여요.",
+      chips:["AI 가드레일 (입·권·출)","AI-SOC (탐지·분석·대응 자동화)","HITL · Feedback Loop"],
+      topics:[{n:187,label:"#187 AI 가드레일"},{n:357,label:"#357 AI-SOC"}] },
+
+    { id:"ais-293", layout:"right", label:"293", x:1790, y:300, r:32, color:"#DC2626",
+      title:"#293 AI 레드팀 · 적대적 공격", cat:"AISec · 검증·공격",
+      sub:["레드팀 · 적대적 공격(회·중·추·백) · 영향평가","신뢰 AI 6요소: 안·강·공·설·투·프"],
+      desc:"공격자 관점에서 AI 시스템의 취약점과 오용 가능성을 체계적으로 시험하는 AI 레드팀, 회피·중독·추출·역전·백도어 적대적 공격 4유형, 공정성 지표와 AI 영향평가를 다뤄요.",
+      chips:["AI 레드팀","적대적 공격 (회·중·추·백)","신뢰 AI 6요소 (안·강·공·설·투·프)","공정성·영향평가"],
+      topics:[{n:293,label:"#293 AI 레드팀·적대적 공격"}] },
+    { id:"ais-78", layout:"right", label:"78", x:1790, y:420, r:32, color:"#DC2626",
+      title:"#78 프롬프트 인젝션", cat:"AISec · 검증·공격",
+      sub:["직·간 2유형 · 탈·역·구·멀 4기법","입·권·출 3중 통제 · OWASP LLM01"],
+      desc:"직접·간접 악성 입력으로 시스템 지침을 우회해 LLM의 제어권을 탈취하는 공격이에요. Goal Hijacking, 4기법(탈·역·구·멀), 입·권·출 3중 통제와 Spotlighting·Dual-LLM 방어를 다뤄요.",
+      chips:["직·간 2유형","탈·역·구·멀 4기법","입·권·출 3중 통제","Goal Hijacking","OWASP LLM01"],
+      topics:[{n:78,label:"#78 프롬프트 인젝션"}] },
+    { id:"ais-401", layout:"right", label:"401", x:1790, y:540, r:32, color:"#DC2626",
+      title:"#401 메모리 포이즈닝", cat:"AISec · 검증·공격",
+      sub:["지·지·전 (지속성·지연발현·전파)","MINJA·AgentPoison · 쓰기 검증·출처 태깅·TTL"],
+      desc:"에이전트 기억(단기·장기 기억·RAG 벡터 저장소)에 허위 정보를 심어 이후 세션의 응답·계획·도구 선택을 왜곡하는 공격기법이에요. 지·지·전 3특징, OWASP ASI06, 4축 대응(쓰기 검증·출처 태깅·격리/TTL·무결성 감사)이 핵심이에요.",
+      chips:["지·지·전","단기·장기·RAG 메모리","MINJA · AgentPoison","OWASP ASI06","쓰기 검증·출처 태깅·TTL"],
+      topics:[{n:401,label:"#401 메모리 포이즈닝"}] },
+    { id:"ais-153", layout:"right", label:"153", x:1790, y:650, r:32, color:"#EA580C",
+      title:"#153 OWASP LLM Top 10", cat:"AISec · 취약점·공급망",
+      sub:["프·민·과·공·오 / 무·잘·숨·벡·부","2026 개정 · LLM03 과도한 위임·LLM06 무제한 소비"],
+      desc:"2026년 8월 개정 LLM 10대 위협 보안 분류 기준이에요. 상위 5(프·민·과·공·오) / 하위 5(무·잘·숨·벡·부), LLM01 프롬프트 인젝션 1위 유지, LLM03 과도한 위임(6→3위↑), LLM06 무제한 소비(Denial of Wallet)가 핵심이에요.",
+      chips:["프·민·과·공·오 / 무·잘·숨·벡·부","LLM01 프롬프트 인젝션","LLM03 과도한 위임","LLM06 무제한 소비","ASI 2026 연계"],
+      topics:[{n:153,label:"#153 OWASP LLM Top 10"}] },
+    { id:"ais-127", layout:"right", label:"127", x:1790, y:770, r:32, color:"#EA580C",
+      title:"#127 AI 공급망 공격", cat:"AISec · 취약점·공급망",
+      sub:["데·모·도 3대 공격면","대응 명·서·샌 · Safetensors · 샌드박스"],
+      desc:"학습 데이터 오염·Pickle 역직렬화 RCE·악성 MCP로 판단을 왜곡하는 AI 공급망 위협이에요. 공격면 데·모·도(데이터·모델·도구), 대응 명·서·샌(AI-BOM·Sigstore 서명·샌드박스 실행), Safetensors 안전 포맷이 핵심이에요.",
+      chips:["데·모·도 3대 공격면","Pickle 역직렬화 RCE","악성 MCP·Tool Poisoning","AI-BOM","명·서·샌"],
+      topics:[{n:127,label:"#127 AI 공급망 공격"}] },
+    { id:"ais-158", layout:"right", label:"158", x:1790, y:890, r:32, color:"#EA580C",
+      title:"#158 모델 전도 공격", cat:"AISec · 취약점·공급망",
+      sub:["질·역·복 3단계 · White/Black-box","방어 차·출·질·정 · MIA와 구분"],
+      desc:"추론 API의 신뢰도·로짓을 반복 질의해 역최적화로 학습 데이터를 복원하는 프라이버시 공격이에요. 3단계(질·역·복), White-box·Black-box 위협 모델, 방어 4축(차분 프라이버시·출력 제한·질의 쿼터·정규화/TEE), MIA와의 구분이 핵심이에요.",
+      chips:["질·역·복 3단계","신뢰도 벡터·로짓 수집","역최적화 (경사하강·GAN)","차·출·질·정 4축 방어","MIA와 구분"],
+      topics:[{n:158,label:"#158 모델 전도 공격"}] },
+    { id:"ais-187", layout:"right", label:"187", x:1790, y:1000, r:32, color:"#0D9488",
+      title:"#187 AI 가드레일", cat:"AISec · 방어·관제",
+      sub:["입·권·출 3계층 · 규·모·하 구현","NeMo Guardrails · Llama Guard · HITL"],
+      desc:"LLM 입출력·도구 호출 전 과정을 정책 기반으로 검증·차단하는 다계층 AI 안전 통제 체계예요. 입·권·출 3계층, 규칙·모델·하이브리드 구현, 시스템 프롬프트와의 차이(강제 장치), 오·우·지 한계가 핵심이에요.",
+      chips:["입·권·출 3계층","규·모·하 구현","HITL·도구 화이트리스트","NeMo Guardrails · Llama Guard","오·우·지 한계"],
+      topics:[{n:187,label:"#187 AI 가드레일"}] },
+    { id:"ais-357", layout:"right", label:"357", x:1790, y:1120, r:32, color:"#0D9488",
+      title:"#357 AI-SOC", cat:"AISec · 방어·관제",
+      sub:["SIEM·SOAR·XDR → ML·LLM·RAG·UEBA","MTTD·MTTR↓ · HITL · Feedback Loop"],
+      desc:"LLM·AI 에이전트로 위협 탐지·분석·대응을 자동화하는 차세대 보안관제센터예요. 수집→통합→분석·판단→자동 대응→모니터링 5계층, 기존 SOC와의 비교, 도입 리스크(HITL·가드레일·감사)가 핵심이에요.",
+      chips:["AI 중심 지능형 관제","SIEM·SOAR·XDR·UEBA","LLM·RAG 위협 분석","HITL","MTTD·MTTR·오탐률·자동화율"],
+      topics:[{n:357,label:"#357 AI-SOC"}] },
 
     { id:"br1", layout:"branch", branch:true, side:"right", label:"+", x:810, y:340, r:24, color:"#94A3B8",
       title:"+ EU AI Act", cat:"EU AI 규제",
@@ -665,9 +742,24 @@ const INITIAL = {
     { id:"e-ai1-mllm1", from:"ai1", to:"mllm1", color:"#EC4899", width:3.5, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-mllm12", from:"mllm1", to:"mllm2", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-mllm23", from:"mllm2", to:"mllm3", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
-    { id:"e-mllm34", from:"mllm3", to:"mllm4", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 }
+    { id:"e-mllm34", from:"mllm3", to:"mllm4", color:"#EC4899", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+
+    /* ===== #04 AI TRiSM (Sec 기둥) → AISec 연계 점선 화살표 ===== */
+    { id:"e-3-aisec", from:"3", to:"aisec", color:"#1D4ED8", width:4, dash:[9,7], arrows:"end", label:"Sec → AISec", bend:0, lx:0, ly:0 },
+    { id:"e-aisec-g1", from:"aisec", to:"ais-g1", color:"#DC2626", width:3.5, dash:[9,7], arrows:"end", label:"", bend:60, lx:0, ly:0 },
+    { id:"e-aisec-g2", from:"aisec", to:"ais-g2", color:"#EA580C", width:3.5, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-aisec-g3", from:"aisec", to:"ais-g3", color:"#0D9488", width:3.5, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-g1-293", from:"ais-g1", to:"ais-293", color:"#DC2626", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-g1-78", from:"ais-g1", to:"ais-78", color:"#DC2626", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-g1-401", from:"ais-g1", to:"ais-401", color:"#DC2626", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-g2-153", from:"ais-g2", to:"ais-153", color:"#EA580C", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-g2-127", from:"ais-g2", to:"ais-127", color:"#EA580C", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-g2-158", from:"ais-g2", to:"ais-158", color:"#EA580C", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-g3-187", from:"ais-g3", to:"ais-187", color:"#0D9488", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-g3-357", from:"ais-g3", to:"ais-357", color:"#0D9488", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 }
   ],
   banners: [
+    { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
     { id:"b-net", x:1060, y:1806, w:990, h:34, color:"#2563EB", text:"🌐 AIDC → 네트워크 대계보 (거리순: 칩 안 cm → DC 안 m → 지상 무선 → 우주망)" },
     { id:"b-ai", x:1060, y:2212, w:1570, h:34, color:"#D97706", text:"🧠 #366 AI Factory 내부 파이프라인 (① 데이터 → ② 학습 → ③ 정렬 → ④ 경량화 → ⑤ 추론 → ⑥ 평가 ↺ Flywheel)" },
     { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → SDR·응용(#340)" }
@@ -688,7 +780,8 @@ const GROUPS = {
   spine: ['1','2','3','4','5','6','7','8','9','br1','br7'],
   net: ['net1','net2','net3','net4'],
   ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6'],
-  mllm: ['mllm1','mllm2','mllm3','mllm4']
+  mllm: ['mllm1','mllm2','mllm3','mllm4'],
+  aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357']
 };
 
 const $ = (id) => document.getElementById(id);
@@ -1100,7 +1193,7 @@ function jump(name) {
   if (!b) return;
   // 좌우로 긴 줄(네트워크·AI Factory·MLLM)은 좁은 화면에서 전체를 맞추면 너무 작아지므로
   // 읽을 수 있는 최소 배율을 두고 가운데를 보여 준다.
-  const minS = (window.innerWidth < 720 && name !== 'spine') ? 0.5 : 0.04;
+  const minS = (window.innerWidth < 720 && name !== 'spine') ? (name === 'aisec' ? 0.28 : 0.5) : 0.04;
   fitBBox(padBox(b, 26), 2.4, minS);
 }
 
@@ -1416,6 +1509,7 @@ function saveNewNode() {
 
 function openMenuSheet() {
   $('mnStatus').textContent = '노드 ' + S.nodes.length + ' · 선 ' + S.edges.length + ' · 자동 저장 (이 브라우저)';
+  $('mnConfirmText').textContent = '처음 상태(노드 ' + normalize(JSON.parse(JSON.stringify(INITIAL))).nodes.length + '개)로 되돌릴까요? 내 저장본이 지워져요.';
   $('mnConfirm').hidden = true;
   openSheet('menu');
 }
@@ -1641,7 +1735,10 @@ function init() {
   render();
   syncTop();
   initialView();
-  if (saved) toast('저장해 둔 편집본을 불러왔어요');
+  if (saved) {
+    const hasAisec = saved.nodes.some(function (n) { return n && String(n.id) === 'aisec'; });
+    toast(hasAisec ? '저장해 둔 편집본을 불러왔어요' : '저장본을 불러왔어요 · 새 AISec은 ⋯ → 초기값 복원에서');
+  }
   if (window.ResizeObserver) { try { new ResizeObserver(syncTop).observe(topbar); } catch (e) {} }
   window.addEventListener('resize', syncTop);
   window.addEventListener('orientationchange', function () { setTimeout(syncTop, 120); });
