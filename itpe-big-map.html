@@ -265,6 +265,7 @@
     <button class="jump-chip" data-jump="sw">🧩 SW공학</button>
     <button class="jump-chip" data-jump="sec7">🛡️ 보안7계층</button>
     <button class="jump-chip" data-jump="sovereign">🏛️ 소버린</button>
+    <button class="jump-chip" data-jump="cloudops">☁️ *Ops·클라우드</button>
     <button class="jump-chip" data-jump="fit">🔍 맞춤</button>
   </div>
 </div>
@@ -868,13 +869,47 @@ const INITIAL = {
       desc:"특정 빅테크 API·인프라에 묶이는 벤더 락인(Lock-in)을 끊는 단계예요. 오픈소스 라이선스(MIT·GPL·SSPL)와 Open-weight 모델, CNCF(#49)·쿠버네티스(#98) 표준화, #272 오픈소스 DBMS 전환·마이그레이션이 핵심이에요.",
       chips:["Open-weight · 벤더 락인(Lock-in) 탈피","MIT · GPL · SSPL","#94 오픈소스 라이선스","#49 CNCF · #98 K8s 표준화","#272 오픈소스 DBMS 전환"],
       topics:[{n:94,label:"#94 오픈소스 라이선스"},{n:49,label:"#49 클라우드 네이티브 & CNCF"},{n:98,label:"#98 쿠버네티스"}] },
-    { id:"sov-multi", layout:"top", tsize:17, label:"멀티", x:-990, y:460, r:44, color:"#A16207",
+    { id:"sov-multi", layout:"top", tsize:17, label:"멀티", x:-1005, y:460, r:44, color:"#A16207",
       title:"멀티·하이브리드 · #100 · #421 Intercloud", cat:"🏛️ 데이터 주권·소버린 대륙 ④ · 클라우드 전략",
       sub:["Fed·Mul·Int · 이식성·스필오버",
            "Multi vs Hybrid Cloud · CSP 연합 · #432 Web 3.0"],
       desc:"CSP 간 이식성·연합으로 종속을 피하는 클라우드 전략이에요. 멀티클라우드(#100)는 Multi vs Hybrid·이식성, 하이브리드·인터클라우드(#421)는 프라이빗↔퍼블릭 연계·CSP 간 연합(Fed·Mul·Int)·스필오버, #432 Web 3.0 분산 클라우드까지 이어져요.",
       chips:["Fed·Mul·Int · 스필오버","Multi vs Hybrid Cloud","#100 멀티클라우드","#421 하이브리드·인터클라우드","#432 Web 3.0 분산 클라우드"],
-      topics:[{n:100,label:"#100 멀티클라우드"},{n:421,label:"#421 하이브리드·인터클라우드"}] }
+      topics:[{n:100,label:"#100 멀티클라우드"},{n:421,label:"#421 하이브리드·인터클라우드"}] },
+
+    /* ===== ♾️ DevSecOps · *Ops · 클라우드 대륙 — sw-devops(#239) 왼쪽 아래 가로 4단 + N2SF(#35) 보안 다리 ===== */
+    { id:"devsecops", layout:"top", tsize:15, label:"SecOps", x:-1120, y:990, r:44, color:"#0369A1",
+      title:"DevSecOps · #7 · #14 SBOM · #86 SLSA", cat:"♾️ DevSecOps·*Ops·클라우드 대륙 ① · Shift-Left · 공급망 보안 자동화",
+      sub:["Shift-Left · 공급망 보안 자동화",
+           "SAST·DAST · SBOM · SLSA (소·빌·아·배)"],
+      desc:"DevOps(#239)에 보안을 개발 왼쪽(Shift-Left)으로 끌어들인 DevSecOps예요. 요구·설계 단계부터 SAST/DAST·SCA를 파이프라인에 넣어 취약점을 조기 제거하고, 공급망 보안은 SBOM(#14 자재명세서)으로 구성요소를 식별하고 SLSA(#86 소·빌·아·배 / 출·호·격)로 빌드·출처의 공정 무결성을 등급화해 증명해요.",
+      chips:["Shift-Left","SAST/DAST","SBOM(자재명세서)","SLSA(소·빌·아·배 / 출·호·격)","공급망 보안 자동화","#7 DevSecOps · #14 SBOM · #86 SLSA"],
+      topics:[{n:7,label:"#7 DevSecOps & Shift-Left 보안"},{n:14,label:"#14 SBOM"},{n:86,label:"#86 소프트웨어 공급망 보안 & SLSA"}] },
+    { id:"opsfam", layout:"top", tsize:15, label:"*Ops", x:-1460, y:990, r:44, color:"#0D9488",
+      title:"*Ops 패밀리 · #185 AIOps · #12 FinOps", cat:"♾️ DevSecOps·*Ops·클라우드 대륙 ② · 운영 자동화 · 비용 최적화",
+      sub:["AIOps(MELT·RCA·관·분·대) · FinOps(재무)"],
+      desc:"DevOps에서 갈라진 *Ops 패밀리예요. MLOps(#292)는 학습·배포·모니터링을, LLMOps(#37)는 프롬프트·평가·토큰 비용까지 LLM 운영을 자동화하고, AIOps(#185)는 MELT(메트릭·이벤트·로그·트레이스) 수집 → 이상 탐지·상관분석·RCA(Root Cause Analysis) → Self-Healing의 관·분·대로 운영을 자동화해요. FinOps(#12)는 가시성·할당·예측·최적화로 클라우드 비용을 최적화하는 재무·운영 체계예요.",
+      chips:["MLOps(#292)","LLMOps(#37)","AIOps(#185 MELT·RCA·Self-Healing)","FinOps(#12 클라우드 비용 최적화)","관·분·대 (관찰·분석·대응)","#185 AIOps · #12 FinOps"],
+      topics:[{n:185,label:"#185 AIOps"},{n:12,label:"#12 FinOps"}] },
+    { id:"cloudnative", layout:"top", tsize:15, label:"Cloud", x:-1810, y:990, r:44, color:"#2563EB",
+      title:"클라우드 네이티브 · #49 CNCF · #98 K8s · #90 FaaS", cat:"♾️ DevSecOps·*Ops·클라우드 대륙 ③ · CNCF · 쿠버네티스 · 서버리스",
+      sub:["마·컨·데·시 · HPA/VPA/CA · #184 VM vs 컨테이너"],
+      desc:"CNCF의 클라우드 네이티브 4대 기둥(마·컨·데·시: MSA·컨테이너/K8s·DevOps/IaC·CI/CD/GitOps) 위에서 쿠버네티스(#98)가 HPA·VPA·CA로 오토스케일링하고 서버리스/FaaS(#90)가 서버를 추상화해요. VM vs 컨테이너(#184)는 HW 가상화 vs OS 수준 가상화 차이고, 서비스 모델은 #99 I/P/SaaS로 나뉘어요.",
+      chips:["CNCF(마·컨·데·시)","쿠버네티스(#98)","서버리스/FaaS(#90)","VM vs 컨테이너(#184)","#99 I/P/SaaS","HPA/VPA/CA"],
+      topics:[{n:49,label:"#49 클라우드 네이티브 & CNCF"},{n:98,label:"#98 쿠버네티스"},{n:90,label:"#90 서버리스 컴퓨팅 · FaaS"}] },
+    { id:"cloudsec", layout:"top", tsize:15, label:"CNAPP", x:-2250, y:990, r:44, color:"#B91C1C",
+      title:"클라우드 보안·운영 · #53 CNAPP · #425 6R · #424 CMP · #81 DR", cat:"♾️ DevSecOps·*Ops·클라우드 대륙 ④ · 클라우드 보안 · 전환 · 운영",
+      sub:["피·씨·아·워 · 6R 전략 · Single Pane · RTO/RPO"],
+      desc:"클라우드 도입을 마무리하는 보안·운영 단계예요. CNAPP·CSPM(#53)은 피·씨·아·워(CSPM 태세·IaC/CDR·CIEM 권한·CWPP 워크로드)를 Code to Cloud 단일 창구로 통합하고, 6R 마이그레이션(#425)으로 전환 전략을 세워요. CMP(#424)는 멀티·하이브리드 자원을 Single Pane of Glass로 관리, 클라우드 DR(#81)은 백·파·웜·멀 4단계(RTO/RPO)로 복구를 설계하고, 공공 클라우드는 CSAP(#101) 인증으로 검증해요.",
+      chips:["CNAPP·CSPM(#53 피·씨·아·워)","6R 마이그레이션(#425)","CMP(#424)","클라우드 DR(#81 백·파·웜·멀)","CSAP(#101)","Single Pane · RTO/RPO"],
+      topics:[{n:53,label:"#53 CNAPP · CSPM"},{n:425,label:"#425 클라우드 마이그레이션 (6R)"},{n:424,label:"#424 클라우드 관리 플랫폼 (CMP)"},{n:81,label:"#81 온프레미스 DR vs 클라우드 DR"}] },
+    { id:"n2sf", layout:"top", tsize:15, label:"N2SF", x:-900, y:1460, r:44, color:"#4F46E5",
+      title:"#35 N2SF (국가 망 보안체계)", cat:"🔗 보안 다리 · ZT(#21) ↔ 보안 7계층 ↔ 클라우드 보안·운영(CSAP #101)",
+      sub:["망분리 개선 · C·S·O 3등급",
+           "Classified(기밀) · Sensitive(민감) · Open(공개)"],
+      desc:"기존 획일적 물리 망분리를 데이터 중요도별 차등 보안으로 바꾸는 국가 망 보안체계(N2SF)예요. 기밀·민감·공개(C·S·O) 3등급과 6대 통제(권·인·격·통·데·정)를 적용해 제로 트러스트(#21)를 접목하고, O(공개) 등급에서 생성형 AI·클라우드 활용을 확대하되 공공 클라우드는 CSAP(#101) 인증으로 검증해요.",
+      chips:["망분리 개선 · C·S·O 3등급","Classified(기밀) · Sensitive(민감) · Open(공개)","6대 통제 (권·인·격·통·데·정)","제로 트러스트(#21)","클라우드·AI 활용 확대","CSAP(#101)"],
+      topics:[{n:35,label:"#35 N2SF (국가 망 보안체계)"}] }
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -966,6 +1001,14 @@ const INITIAL = {
     { id:"e-4-sec7", from:"4", to:"sec7-infra", color:"#B91C1C", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-6-sec7", from:"6", to:"sec7-svc", color:"#B91C1C", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
 
+    /* ===== ♾️ DevSecOps·*Ops·클라우드 대륙 연결: sw-devops(#239) → DevSecOps → *Ops → 클라우드 네이티브 → 클라우드 보안·운영 ← n2sf ← ZT(#21) ===== */
+    { id:"e-sw-devsecops", from:"sw-devops", to:"devsecops", color:"#0369A1", width:4, dash:[9,7], arrows:"end", label:"", bend:-20, lx:0, ly:0 },
+    { id:"e-devsecops-ops", from:"devsecops", to:"opsfam", color:"#0369A1", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-ops-cloud", from:"opsfam", to:"cloudnative", color:"#0369A1", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-cloud-cloudsec", from:"cloudnative", to:"cloudsec", color:"#0369A1", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-6-n2sf", from:"6", to:"n2sf", color:"#4F46E5", width:4, dash:[9,7], arrows:"end", label:"", bend:-70, lx:0, ly:0 },
+    { id:"e-n2sf-cloudsec", from:"n2sf", to:"cloudsec", color:"#4F46E5", width:4, dash:[9,7], arrows:"end", label:"", bend:15, lx:0, ly:0 },
+
     /* ===== 🏛️ 데이터 주권·소버린·클라우드 대륙 연결: AI법(#24) → 데이터 주권 → 소버린 → OSS → 멀티·하이브리드 ===== */
     { id:"e-1-sov", from:"1", to:"sov-data", color:"#A16207", width:4, dash:[9,7], arrows:"end", label:"", bend:-75, lx:0, ly:0 },
     { id:"e-sov12", from:"sov-data", to:"sov-ai", color:"#A16207", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -981,7 +1024,8 @@ const INITIAL = {
     { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → Sim-to-Real(#449) → SDR(#340) → 응용 4종" },
     { id:"b-sw", x:-905, y:604, w:760, h:34, color:"#0F766E", text:"🧩 SW공학·아키텍처 대륙: ModelOps(#04) → MLOps → DevOps·IDP → 아키텍처·배포 → 품질·부채" },
     { id:"b-sec7", x:-850, y:832, w:660, h:34, color:"#B91C1C", text:"🛡️ 보안 7계층 대륙 (사·시·물 / 데·네·응·통): 인프라 위협↔대응 · 서비스 위협↔대응" },
-    { id:"b-sov", x:-890, y:330, w:800, h:34, color:"#A16207", text:"🏛️ 데이터 주권 · 벤더 종속 탈피 대륙: 데이터 주권 → 소버린(인·데·모) → 오픈소스 → 멀티·하이브리드" }
+    { id:"b-sov", x:-890, y:330, w:800, h:34, color:"#A16207", text:"🏛️ 데이터 주권 · 벤더 종속 탈피 대륙: 데이터 주권 → 소버린(인·데·모) → 오픈소스 → 멀티·하이브리드" },
+    { id:"b-cloudops", x:-2067, y:868, w:690, h:34, color:"#0369A1", text:"♾️ DevOps → DevSecOps(Shift-Left) → *Ops → 클라우드 네이티브 → 보안·운영" }
   ],
   texts: [
     { id:"t-next", x:540, y:2460, size:19, anchor:"middle", color:"dim", text:"+ 다음 척추 토픽 계속 연결 중…" }
@@ -1004,7 +1048,8 @@ const GROUPS = {
   mllm: ['mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','opcua','ondevice'],
   aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357'],
   sec7: ['sec7-infra','sec7-svc'],
-  sovereign: ['sov-data','sov-ai','sov-oss','sov-multi']
+  sovereign: ['sov-data','sov-ai','sov-oss','sov-multi'],
+  cloudops: ['devsecops','opsfam','cloudnative','cloudsec','n2sf']
 };
 /* 초기값에 들어간 새 구역 — 저장본에 없으면 "⋯ → 초기값 복원" 안내에 동적으로 표시 */
 const FEATURES = [
@@ -1016,7 +1061,9 @@ const FEATURES = [
   { name:'SW공학·아키텍처 대륙', ids:['sw-mlops','sw-devops','sw-arch','sw-qa'] },
   { name:'ML 학습 3형제·과적합(#375)', ids:['ml-sup','ml-unsup','ml-rl','ml-over'] },
   { name:'보안 7계층 대륙(사·시·물/데·네·응·통)', ids:['sec7-infra','sec7-svc'] },
-  { name:'데이터 주권·소버린·클라우드 대륙', ids:['sov-data','sov-ai','sov-oss','sov-multi'] }
+  { name:'데이터 주권·소버린·클라우드 대륙', ids:['sov-data','sov-ai','sov-oss','sov-multi'] },
+  { name:'DevSecOps·*Ops·클라우드 대륙', ids:['devsecops','opsfam','cloudnative','cloudsec'] },
+  { name:'N2SF(#35) 망 보안체계', ids:['n2sf'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10'];
@@ -1265,7 +1312,8 @@ const EMPHASIS_EDGES = new Set([
   'e-9-gpgpu', 'e-gpgpu-ar', 'e-ar-aidc', 'e-aidc-net1',
   'e-3-sw1', 'e-sw12', 'e-sw23', 'e-sw34',
   'e-ai2-sup', 'e-ai2-unsup', 'e-ai2-rl', 'e-ai2-over',
-  'e-4-sec7', 'e-6-sec7', 'e-1-sov', 'e-sov12', 'e-sov23', 'e-sov34'
+  'e-4-sec7', 'e-6-sec7', 'e-1-sov', 'e-sov12', 'e-sov23', 'e-sov34',
+  'e-sw-devsecops', 'e-devsecops-ops', 'e-ops-cloud', 'e-cloud-cloudsec', 'e-6-n2sf', 'e-n2sf-cloudsec'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
