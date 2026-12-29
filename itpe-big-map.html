@@ -262,6 +262,7 @@
     <button class="jump-chip" data-jump="ai">🏭 AI Factory 6단</button>
     <button class="jump-chip" data-jump="aisec">🛡️ AISec</button>
     <button class="jump-chip" data-jump="mllm">🎬 MLLM → SDR</button>
+    <button class="jump-chip" data-jump="sw">🧩 SW공학</button>
     <button class="jump-chip" data-jump="fit">🔍 맞춤</button>
   </div>
 </div>
@@ -765,10 +766,62 @@ const INITIAL = {
     /* ===== #56 온디바이스 · 엣지 AI (SDR 응용 4종 → 온디바이스·엣지) ===== */
     { id:"ondevice", layout:"right", label:"Edge", x:2975, y:3150, r:34, color:"#06B6D4",
       title:"#56 온디바이스 · 엣지 AI", cat:"SDR 응용 · 기기 안·근접에서 돌리는 경량 AI",
-      sub:["저·프·비·오 (저지연·프라이버시·비용↓·오프라인)","sLLM · 양자화 · NPU"],
+      sub:["저·프·비·오 (저지연·프라이버시·비용↓·오프라인)","sLLM · 양자화 · NPU","온디바이스(단말·NPU) vs 엣지(MEC·현장)"],
       desc:"온디바이스 AI는 스마트안경·폰 등 기기 본체 안에서 저전력·프라이버시를 지키며 추론하고, 엣지 AI는 근접 게이트웨이·기지국(MEC)·공장 서버에서 저지연·다중 센서를 묶어 추론하는 방식이에요. 4대 응용 역할은 스마트안경=온디바이스, 로보택시=차량 엣지, 다크팩토리=엣지+AIDC 하이브리드, 정서AI=엣지+클라우드 혼합이에요. 저전력 = sLLM(#39) × 양자화·지식증류·프루닝(#02) × NPU(행렬 연산 MAC·TOPS/W) 조합으로 만들어요.",
       chips:["저·프·비·오 (저지연·프라이버시·비용↓·오프라인)","온디바이스 AI: 기기 본체 안(스마트안경·폰) · 저전력·프라이버시","엣지 AI: 근접 게이트웨이·기지국(MEC)·공장 서버 · 저지연·다중 센서","저전력 = sLLM(#39) × 양자화·지식증류·프루닝(#02) × NPU(행렬 연산 MAC·TOPS/W)","4대 응용: 스마트안경=온디바이스 · 로보택시=차량 엣지 · 다크팩토리=엣지+AIDC 하이브리드 · 정서AI=엣지+클라우드 혼합","sLLM · 양자화 · NPU"],
-      topics:[{n:56,label:"#56 온디바이스·엣지 AI"}] }
+      topics:[{n:56,label:"#56 온디바이스·엣지 AI"}] },
+
+    /* ===== 🧩 SW공학·아키텍처 대륙 — #04 AI TRiSM → MLOps → DevOps·IDP → 아키텍처·배포 → 품질·부채 ===== */
+    { id:"sw-mlops", layout:"top", tsize:15, label:"MLOps", x:-30, y:740, r:44, color:"#0F766E",
+      title:"#292 MLOps · #37 LLMOps", cat:"SW공학·아키텍처 대륙 ① · ModelOps(#04) → MLOps",
+      sub:["CI/CD/CT · 모델 레지스트리 · 드리프트"],
+      desc:"ModelOps(#04 AI TRiSM의 M 기둥)에서 이어지는 SW공학·아키텍처 대륙의 첫 단계예요. MLOps는 학습·배포·모니터링을 자동화하는 파이프라인(CI/CD/CT · 모델 레지스트리 · 드리프트 감지)이고, #37 LLMOps는 프롬프트·평가셋·토큰 비용 관리까지 더한 LLM 운영이에요.",
+      chips:["ModelOps → 학습·배포·모니터링 자동화 파이프라인","CI/CD/CT (지속적 학습·Continuous Training)","모델 레지스트리","데이터·개념 드리프트 감지","#292 MLOps · #37 LLMOps"],
+      topics:[{n:292,label:"#292 MLOps"},{n:37,label:"#37 LLMOps"}] },
+    { id:"sw-devops", layout:"top", tsize:15, label:"DevOps", x:-360, y:740, r:44, color:"#0369A1",
+      title:"#239 DevOps · #260 IDP · #195 카오스", cat:"SW공학·아키텍처 대륙 ② · 전통 SW 자동화 파이프라인",
+      sub:["CALMS · 골든 패스 · 폭발 반경"],
+      desc:"전통 SW 자동화 파이프라인 · 플랫폼 엔지니어링(IDP) · 카오스 엔지니어링을 묶은 단계예요. DevOps(#239)는 CALMS(문화·자동화·린·측정·공유)로 개발·운영을 하나로 잇고, IDP(#260, Internal Developer Platform)는 골든 패스로 셀프서비스 플랫폼을 제공하며, 카오스 엔지니어링(#195)은 폭발 반경을 줄이려 일부러 장애를 주입해 복원력을 검증해요.",
+      chips:["전통 SW 자동화 파이프라인","CALMS (문화·자동화·린·측정·공유)","IDP · 골든 패스 (플랫폼 엔지니어링)","카오스 엔지니어링 · 폭발 반경","#239 DevOps · #260 IDP · #195 카오스"],
+      topics:[{n:239,label:"#239 DevOps"},{n:260,label:"#260 플랫폼 엔지니어링 (IDP)"},{n:195,label:"#195 카오스 엔지니어링"}] },
+    { id:"sw-arch", layout:"top", tsize:15, label:"Arch", x:-690, y:740, r:44, color:"#6D28D9",
+      title:"아키텍처 · #36 ATAM · MSA · #403", cat:"SW공학·아키텍처 대륙 ③ · ATAM · 마이크로서비스 · 피처 플래그",
+      sub:["트레이드오프 평가 · 다크 론치"],
+      desc:"ATAM(시나리오·민감점·트레이드오프)으로 아키텍처 품질 속성의 트레이드오프를 평가하고, 마이크로서비스(MSA)로 독립 배포 단위를 나누고, #403 피처 플래그·다크 론치로 배포≠릴리스를 분리해 새 기능을 위험 없이 켜고 꺼요.",
+      chips:["ATAM (시나리오·민감점·트레이드오프)","마이크로서비스 (MSA)","피처 플래그 · 다크 론치 (#403)","배포 ≠ 릴리스"],
+      topics:[{n:36,label:"#36 ATAM & SAAM"},{n:403,label:"#403 배포와 릴리스 · 피처 플래그 · 다크 런치"}] },
+    { id:"sw-qa", layout:"top", tsize:15, label:"QA", x:-1020, y:740, r:44, color:"#BE123C",
+      title:"품질·부채 · #304 · ISO 25010 · #404", cat:"SW공학·아키텍처 대륙 ④ · 메타모픽 테스트 · 품질 특성 · SW 3대 부채",
+      sub:["오라클·MR · 품질 특성 · 기술/설계/AI 부채"],
+      desc:"메타모픽 테스트(#304, 불변·동등·단조·MR)로 오라클 없는 시스템도 검증하고, ISO/IEC 25010 품질 특성으로 품질을 정의하며, #404 SW 3대 부채(기술·설계·AI 부채)로 부채를 관리하는 대륙의 마지막 단계예요.",
+      chips:["메타모픽 테스트 (불·동·단 · MR)","ISO/IEC 25010 품질 특성","SW 3대 부채 (기술·설계·AI)","#304 · #404"],
+      topics:[{n:304,label:"#304 메타모픽 테스트"},{n:404,label:"#404 SW 3대 부채"}] },
+
+    /* ===== ML 학습 3형제 + #375 과적합·과소적합 — AI Factory ② 학습·적응 아래 ===== */
+    { id:"ml-sup", layout:"top", tsize:16, label:"지도", x:225, y:2620, r:40, color:"#059669",
+      title:"지도학습 (Supervised)", cat:"ML 학습 3형제 ① · 라벨 있는 데이터",
+      sub:["라벨 O · 분류·회귀"],
+      desc:"라벨(정답)이 있는 데이터로 입력→출력 매핑을 학습하는 방식이에요. 분류(Classification)·회귀(Regression)로 나뉘고, KNN·SVM·의사결정트리·랜덤포레스트·로지스틱 회귀가 대표 알고리즘이에요 (#374).",
+      chips:["라벨 O · 분류·회귀","KNN","SVM","의사결정트리","랜덤포레스트","로지스틱 회귀"],
+      topics:[{n:374,label:"#374 지도·비지도·강화학습"}] },
+    { id:"ml-unsup", layout:"top", tsize:16, label:"비지도", x:675, y:2560, r:40, color:"#2563EB",
+      title:"비지도학습 (Unsupervised)", cat:"ML 학습 3형제 ② · 라벨 없는 데이터",
+      sub:["라벨 X · 군집·차원축소·연관"],
+      desc:"라벨(정답) 없이 데이터의 구조·패턴을 찾는 방식이에요. 군집(K-Means·DBSCAN), 차원축소(PCA·t-SNE), 연관규칙(Apriori·FP-Growth)이 대표예요 (#374).",
+      chips:["라벨 X · 군집·차원축소·연관","K-Means","DBSCAN","PCA","t-SNE","Apriori","FP-Growth"],
+      topics:[{n:374,label:"#374 지도·비지도·강화학습"}] },
+    { id:"ml-rl", layout:"top", tsize:16, label:"강화", x:225, y:2780, r:40, color:"#7C3AED",
+      title:"강화학습 (RL)", cat:"ML 학습 3형제 ③ · 보상으로 시행착오 학습",
+      sub:["보상·환경 · MDP·PPO → RLHF/DPO"],
+      desc:"에이전트가 환경과 상호작용하며 보상을 최대화하는 행동 정책을 시행착오로 학습하는 방식이에요. 상태·행동·보상의 MDP(Markov Decision Process)와 PPO가 핵심이고, ③ 정렬(RLHF/DPO)로 직결돼요 (#374·#38).",
+      chips:["에이전트·상태·행동·보상","MDP (Markov Decision Process)","PPO","③ 정렬(RLHF/DPO) 직결"],
+      topics:[{n:374,label:"#374 지도·비지도·강화학습"},{n:38,label:"#38 LLM 파인튜닝 (RLHF·DPO)"}] },
+    { id:"ml-over", layout:"top", tsize:16, label:"과적합", x:650, y:2865, r:40, color:"#E11D48",
+      title:"과적합 · 과소적합 (#375)", cat:"ML 학습 3형제 ④ · 편향-분산 트레이드오프",
+      sub:["편향-분산 · 해결: 학·교·규"],
+      desc:"학습 데이터에만 지나치게 맞춰져 새 데이터에서 성능이 떨어지는 과적합(고분산)과, 학습이 덜 돼 학습 데이터에서도 성능이 낮은 과소적합(고편향)을 다뤄요. 해결 두음 학·교·규 — 학습데이터 사이즈업(학)·교차검증(교)·규제화 L1/L2/Dropout(규) (#375).",
+      chips:["편향-분산 트레이드오프","과적합(고분산) vs 과소적합(고편향)","해결: 학·교·규 (학습데이터 사이즈업 · 교차검증 · 규제화 L1/L2/Dropout)"],
+      topics:[{n:375,label:"#375 과적합·과소적합"}] }
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -844,13 +897,26 @@ const INITIAL = {
     { id:"e-g3-187", from:"ais-g3", to:"ais-187", color:"#0D9488", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-g3-357", from:"ais-g3", to:"ais-357", color:"#0D9488", width:3, dash:[8,6], arrows:"end", label:"", bend:0, lx:0, ly:0 },
 
+    /* ===== 🧩 SW공학·아키텍처 대륙 연결: TRiSM(#04) → MLOps → DevOps → 아키텍처 → 품질·부채 ===== */
+    { id:"e-3-sw1", from:"3", to:"sw-mlops", color:"#0F766E", width:4, dash:[9,7], arrows:"end", label:"M = ModelOps", bend:75, lx:0, ly:0 },
+    { id:"e-sw12", from:"sw-mlops", to:"sw-devops", color:"#0F766E", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-sw23", from:"sw-devops", to:"sw-arch", color:"#0F766E", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+    { id:"e-sw34", from:"sw-arch", to:"sw-qa", color:"#0F766E", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
+
+    /* ===== ML 학습 3형제 + #375 과적합·과소적합 — ai2(학습)에서 분기 ===== */
+    { id:"e-ai2-sup", from:"ai2", to:"ml-sup", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"", bend:-130, lx:0, ly:0 },
+    { id:"e-ai2-unsup", from:"ai2", to:"ml-unsup", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"", bend:-65, lx:0, ly:0 },
+    { id:"e-ai2-rl", from:"ai2", to:"ml-rl", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"", bend:-110, lx:0, ly:0 },
+    { id:"e-ai2-over", from:"ai2", to:"ml-over", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"", bend:-25, lx:0, ly:0 },
+
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
     { id:"b-net", x:1060, y:1806, w:990, h:34, color:"#2563EB", text:"🌐 AIDC → 네트워크 대계보 (거리순: 칩 안 cm → DC 안 m → 지상 무선 → 우주망)" },
     { id:"b-ai", x:1060, y:2212, w:1570, h:34, color:"#D97706", text:"🧠 #366 AI Factory 내부 파이프라인 (① 데이터 → ② 학습 → ③ 정렬 → ④ 경량화 → ⑤ 추론 → ⑥ 평가 ↺ Flywheel)" },
     { id:"b-nlp", x:1410, y:1352, w:900, h:34, color:"#0EA5E9", text:"🧠 NLP → LLM·RAFT 계보: TF-IDF·임베딩 → 트랜스포머 → MoE·sLLM → TurboQuant·KV캐시 → RLHF·RAFT" },
-    { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → Sim-to-Real(#449) → SDR(#340) → 응용 4종" }
+    { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → Sim-to-Real(#449) → SDR(#340) → 응용 4종" },
+    { id:"b-sw", x:-905, y:604, w:760, h:34, color:"#0F766E", text:"🧩 SW공학·아키텍처 대륙: ModelOps(#04) → MLOps → DevOps·IDP → 아키텍처·배포 → 품질·부채" }
   ],
   texts: [
     { id:"t-next", x:540, y:2460, size:19, anchor:"middle", color:"dim", text:"+ 다음 척추 토픽 계속 연결 중…" }
@@ -868,7 +934,8 @@ const GROUPS = {
   spine: ['1','2','3','4','5','6','7','8','9','br1','br7'],
   chipcloud: ['9','gpgpu','allreduce','aidc','net1'],
   net: ['net1','net2','net3','net4'],
-  ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6','nlp-emb','tf291','kv305'],
+  ai: ['factory366','ai1','ai2','ai3','ai4','ai5','ai6','nlp-emb','tf291','kv305','ml-sup','ml-unsup','ml-rl','ml-over'],
+  sw: ['3','sw-mlops','sw-devops','sw-arch','sw-qa'],
   mllm: ['mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','opcua','ondevice'],
   aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357']
 };
@@ -878,7 +945,9 @@ const FEATURES = [
   { name:'Sim-to-Real·SDR 응용 4종', ids:['sim2real','app-dark','app-taxi','app-glass','app-aff'] },
   { name:'온디바이스·엣지 AI(#56)', ids:['ondevice'] },
   { name:'NLP·LLM·RAFT 계보', ids:['nlp-emb','tf291','kv305'] },
-  { name:'칩→클라우드 5단', ids:['gpgpu','allreduce'] }
+  { name:'칩→클라우드 5단', ids:['gpgpu','allreduce'] },
+  { name:'SW공학·아키텍처 대륙', ids:['sw-mlops','sw-devops','sw-arch','sw-qa'] },
+  { name:'ML 학습 3형제·과적합(#375)', ids:['ml-sup','ml-unsup','ml-rl','ml-over'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10'];
@@ -1124,7 +1193,9 @@ const EMPHASIS_EDGES = new Set([
   'e-lg2-06', 'e-lg2-07', 'e-lg2-08', 'e-lg2-09', 'e-lg2-10',
   'e-mllm3-s2r', 'e-mllm4-dark', 'e-mllm4-taxi', 'e-mllm4-glass', 'e-mllm4-aff', 'e-dark-opc', 'e-glass-edge', 'e-aff-edge',
   'e-emb-tf', 'e-tf-kv', 'e-kv-ai5', 'e-vllm-kv', 'e-vllm-9',
-  'e-9-gpgpu', 'e-gpgpu-ar', 'e-ar-aidc', 'e-aidc-net1'
+  'e-9-gpgpu', 'e-gpgpu-ar', 'e-ar-aidc', 'e-aidc-net1',
+  'e-3-sw1', 'e-sw12', 'e-sw23', 'e-sw34',
+  'e-ai2-sup', 'e-ai2-unsup', 'e-ai2-rl', 'e-ai2-over'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
