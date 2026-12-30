@@ -309,7 +309,7 @@
       <label class="fld"><span>키워드 (쉼표로 구분)</span><input id="ndChipsIn" type="text" autocomplete="off" placeholder="예: HBM, PIM, CXL" /></label>
       <div class="fld-row">
         <label class="fld"><span>#topic= 번호 (쉼표)</span><input id="ndTopicsIn" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 148, 91" /></label>
-        <label class="fld"><span>원 라벨</span><input id="ndLabelIn" type="text" autocomplete="off" maxlength="8" /></label>
+        <label class="fld"><span>원 라벨</span><input id="ndLabelIn" type="text" autocomplete="off" maxlength="14" /></label>
       </div>
       <label class="fld"><span>메모</span><textarea id="ndDescIn" rows="3"></textarea></label>
       <div class="fld"><span>색상</span><div class="swatches" id="ndSwatches"></div></div>
@@ -369,7 +369,7 @@
       <label class="fld"><span>부제</span><input id="addCat" type="text" autocomplete="off" placeholder="예: LLM 서빙 엔진" /></label>
       <div class="fld-row">
         <label class="fld"><span>#topic= 번호</span><input id="addTopic" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 148" /></label>
-        <label class="fld"><span>원 라벨 (선택)</span><input id="addLabel" type="text" autocomplete="off" maxlength="8" placeholder="자동" /></label>
+        <label class="fld"><span>원 라벨 (선택)</span><input id="addLabel" type="text" autocomplete="off" maxlength="14" placeholder="자동" /></label>
       </div>
       <label class="fld"><span>키워드 (쉼표)</span><input id="addChips" type="text" autocomplete="off" /></label>
       <label class="fld"><span>메모</span><textarea id="addDesc" rows="2"></textarea></label>
@@ -444,7 +444,7 @@ const INITIAL = {
       desc:"AI 산업 진흥(진)과 신뢰 기반 규제(신)의 양대 축을 정한 기본법이에요. 그 안의 핵심 규제 대상이 #324 고영향 AI(10개 영역·확인 30일·6대 조치·영향평가·5년 보관)예요.",
       chips:["진·신·투·안·책","제31조 투명성","제32조 안전성","제34조 책무","5년 보관"],
       topics:[{n:24,label:"#24 AI 기본법"},{n:324,label:"#324 고영향 AI"}] },
-    { id:"2", layout:"side", side:"right", label:"42001", x:540, y:540, r:52, color:"#B5179E",
+    { id:"2", layout:"side", side:"right", label:"ISO 42001", x:540, y:540, r:52, color:"#B5179E",
       title:"표준 · 인증", cat:"표준 · 인증 (What)",
       sub:["#44 ISO 42001 (조직 인증)","‖ #307 AI RMF · TTA CAT"],
       desc:"법적 책무를 실제 조직 체계와 제품 인증으로 구체화해요. ISO/IEC 42001(AIMS)은 조직 경영시스템 인증, NIST AI RMF와 TTA CAT은 위험관리·제품 신뢰성 인증이에요.",
@@ -456,7 +456,7 @@ const INITIAL = {
       desc:"표준을 현장에서 매일 돌리는 기술 프레임워크예요. 4대 기둥(X·M·Sec·프)이 병렬로 돌아가면서 실시간 운영 로그를 만들어 4단계(SIEM·SOAR·증적)로 넘겨요. 짝꿍 요약 — X:#51 XAI · M:#322 DataOps·ModelOps / #292 MLOps · Sec:AISec (#293 AI 레드팀·#78 프롬프트 인젝션·#401 메모리 포이즈닝·#153 OWASP LLM Top 10·#127 AI 공급망·#158 모델 전도·#187 AI 가드레일·#357 AI-SOC) · 프:#186 PET / #74 연합학습·차분 프라이버시.",
       chips:["X·M·Sec·프","X=#51 XAI (리·샤·L·G)","M=#292 MLOps","M:#322 DataOps·ModelOps","Sec=#293 레드팀","Sec:AISec (검증·공격 / 취약점·공급망 / 방어·관제)","Sec:AISec 8토픽 #293·#78·#401·#153·#127·#158·#187·#357","프=AI DLP·비식별화","프:#186 PET · #74 연합학습·DP"],
       topics:[{n:4,label:"#04 AI TRiSM"},{n:51,label:"#51 XAI"},{n:322,label:"#322 DataOps·ModelOps"},{n:292,label:"#292 MLOps"},{n:293,label:"#293 레드팀"},{n:78,label:"#78 프롬프트 인젝션"},{n:401,label:"#401 메모리 포이즈닝"},{n:153,label:"#153 OWASP LLM Top 10"},{n:127,label:"#127 AI 공급망 공격"},{n:158,label:"#158 모델 전도 공격"},{n:187,label:"#187 AI 가드레일"},{n:357,label:"#357 AI-SOC"},{n:186,label:"#186 PET"},{n:74,label:"#74 연합학습·DP"}] },
-    { id:"4", layout:"side", side:"right", label:"SOC", x:540, y:940, r:52, color:"#B5179E",
+    { id:"4", layout:"side", side:"right", label:"AI-SOC", x:540, y:940, r:52, color:"#B5179E",
       title:"#357 AI-SOC", cat:"로그 · 관제 · 증적 (Act)",
       sub:["Sec·프 → SIEM·SOAR 자동대응","‖ X·M → WORM 5년 증적"],
       desc:"AI TRiSM에서 나온 로그는 2갈래로 흘러가요. 보안 로그(Sec·프)는 SIEM·SOAR를 거쳐 AI-SOC가 실시간 대응하고, 설명·성능 로그(X·M)는 WORM 저장소에 5년간 감사 증적으로 보관해요.",
@@ -468,7 +468,7 @@ const INITIAL = {
       desc:"AI-SOC가 AI Agent로 자동 차단·격리하다 보니, 악성 로그 속에 숨은 간접 프롬프트 인젝션으로 Agent가 하이재킹당할 위험이 커져요. Agent ID · 1회성 최소 권한(JIT) · 사람 승인(HITL)으로 막아요.",
       chips:["간접 프롬프트 인젝션","Agent ID (#136)","JIT 최소 권한","HITL 사람 승인"],
       topics:[{n:78,label:"#78 프롬프트 인젝션"},{n:136,label:"#136 Agent ID"}] },
-    { id:"6", layout:"side", side:"right", label:"ZT", x:540, y:1340, r:52, color:"#4F46E5",
+    { id:"6", layout:"side", side:"right", label:"제로 트러스트", x:540, y:1340, r:52, color:"#4F46E5",
       title:"#21 제로 트러스트", cat:"보안 원칙 (관리·기술)",
       sub:["침 (Assume Breach) · 최 (JIT)","검 (Verify Explicitly)"],
       desc:"기술적(핵심: PEP·PA·PE·mTLS·JIT)과 관리적(침해 가정 정책·감사)에 걸친 보안 철학이에요. AI Agent와 내부망조차 절대 믿지 않고 매 요청을 검증해요.",
@@ -480,13 +480,13 @@ const INITIAL = {
       desc:"제로 트러스트 '검(명시적 검증)'의 대표 구현체가 FIDO2(패스키·생체인증)예요. 생체정보·개인키는 서버로 안 가고 CPU 안 비밀 금고(TEE · Enclave)에 격리해 OS가 해킹돼도 못 읽게 막아요.",
       chips:["FIDO2 (WebAuthn·CTAP2)","피싱 저항성 MFA","TEE (TrustZone·SGX·TDX·SEV)","TPM·SE","기밀 컴퓨팅"],
       topics:[{n:186,label:"#186 PET (TEE)"}] },
-    { id:"8", layout:"side", side:"left", label:"VM", x:540, y:1800, r:52, color:"#059669",
+    { id:"8", layout:"side", side:"left", label:"가상 메모리", x:540, y:1800, r:52, color:"#059669",
       title:"CA/OS 바닥", cat:"CPU ‖ 가상메모리 · 스래싱",
       sub:["#363 CPU 스케줄링 · Memory Wall","페이지 교체(피·오·루·엘·클) → 스래싱"],
       desc:"TEE가 돌아가는 무대인 CPU(시간 배정: 비선점 미용실 의자 vs 선점 10분 게임기)와 메모리 계층(레지스터↔L1~L3↔RAM↔SSD)이에요. 페이지 부재가 폭증하면 교체만 반복하는 스래싱에 빠져요. CPU·GPU는 빠른데 데이터 가져오는 길이 느려 계속 놀기 때문!",
       chips:["비선점 vs 선점","L1·L2·L3 캐시","Memory Wall","피·오·루·엘·클","스래싱","워킹셋·PFF"],
       topics:[{n:363,label:"#363 CPU 스케줄링"},{n:148,label:"#148 vLLM·PagedAttention"}] },
-    { id:"9", layout:"side", side:"left", label:"HBM", x:540, y:2000, r:52, color:"#EA580C",
+    { id:"9", layout:"side", side:"left", label:"HBM·PIM", x:540, y:2000, r:52, color:"#EA580C",
       title:"HBM · PIM · CXL", cat:"AI 반도체 · Memory Wall 돌파",
       sub:["HBM(대역폭) · PIM(근접연산)","CXL(메모리 풀링·캐시 일관성)"],
       desc:"8번 Memory Wall(CPU>RAM 병목)을 돌파하는 HW 3총사예요. GPU VRAM = HBM이 꽂힌 초고속 책상 → KV 캐시가 쌓임 → PagedAttention · 터보퀀트로 아껴 씀! 비싼 HBM을 vLLM(PagedAttention·TurboQuant)으로 아껴 써(블록 단위 배치·KV 캐시 양자화 → VRAM 낭비 <4%) → AIDC의 전력·냉각·비용(Perf/W)을 아낀다! 예: H100 = HBM3 80GB, B200 = HBM3E 192GB. 칩→클라우드 5단의 ① 칩(메모리 축) — 지·엔·에이(GPU·NPU·TPU) 칩과 결합해 ② 노드 안(NVLink·NVSwitch) → ③ 동기화(#152 All-Reduce) → ④ 노드 밖(RDMA·CPO) → ⑤ #91 AIDC → #429 네오클라우드로 이어져요.",
@@ -500,7 +500,7 @@ const INITIAL = {
       desc:"그래픽 전용이던 GPU를 행렬·과학·AI 범용 연산에 쓰는 GPGPU(General-Purpose computing on GPU)예요. SIMT(Single Instruction Multiple Threads) 기반 수천 개 코어 + CUDA(Compute Unified Device Architecture)·ROCm 프로그래밍 모델 + 텐서 코어(Tensor Core)로 대규모 병렬 연산을 수행해요. 대표 제품은 NVIDIA H100(Hopper, HBM3)·B200(Blackwell, HBM3E). 함께 쓰는 AI 칩 — NPU(Neural Processing Unit, 신경망 MAC·TOPS/W 추론 특화) · TPU(Tensor Processing Unit, 구글 행렬 특화 ASIC — 시스톨릭 어레이·MXU) · ASIC · 뉴로모픽(SNN). 칩(지·엔·에이)은 HBM·PIM·CXL(에·피·씨) 메모리와 결합해 Memory Wall을 돌파하고, ①칩 → ②노드 안(NVLink·NVSwitch) → ③동기화(#152 All-Reduce) → ④노드 밖(RDMA·CPO #430) → ⑤AIDC(#91) → 네오클라우드(#429) 흐름으로 이어져요.",
       chips:["① 칩 — 지·엔·에이 (GPU·NPU·TPU)","GPU: SIMT 수천 코어 행렬 병렬 연산 (학습 중심)","GPGPU: General-Purpose computing on GPU — CUDA 프로그래밍 모델","CUDA(Compute Unified Device Architecture) · ROCm · 텐서 코어(Tensor Core)","NPU: Neural Processing Unit — 신경망 MAC·TOPS/W 추론 특화","TPU: Tensor Processing Unit — 구글 행렬 특화 ASIC (시스톨릭 어레이·MXU)","ASIC · 뉴로모픽(SNN) · H100(HBM3)·B200(HBM3E)","에·피·씨(HBM·PIM·CXL)와 결합 → Memory Wall 돌파"],
       topics:[{n:117,label:"#117 AI 반도체·AIDC"}] },
-    { id:"allreduce", layout:"top", tsize:14, label:"AR", x:640, y:2260, r:42, color:"#7C3AED",
+    { id:"allreduce", layout:"top", tsize:14, label:"All-Reduce", x:640, y:2260, r:42, color:"#7C3AED",
       title:"#152 All-Reduce", cat:"③ 동기화 — 집합 통신 (전·링·나·인)",
       sub:["③ 동기화 · 전·링·나·인", "Reduce-Scatter + All-Gather (Ring)", "Ring 2(N−1)/N · Tree O(log N) · NCCL"],
       desc:"모든 워커(GPU)의 Gradient를 합산해 전 노드에 같은 결과를 배포하는 집합 통신 연산이에요. Parameter Server의 중앙 병목(O(N))을 없애고 워커 간 P2P(Peer-to-Peer) 동기화를 해요. 두음 전·링·나·인 — ① 전체 동기화 ② Ring: Reduce-Scatter(N−1) + All-Gather(N−1) 2단계, 대역폭 최적 2(N−1)/N ③ 나무(Tree): 이진 트리 O(log N) 지연 최적(초거대 클러스터·소규모 텐서), NCCL이 Ring+Tree 자동 선택 ④ 인터커넥트: 노드 안 NVLink·NVSwitch, 노드 밖 InfiniBand·RoCEv2 + GPUDirect RDMA. 백워드 역전파와의 통신-연산 중첩(파이프라이닝·Gradient Bucketing)으로 유휴 시간을 줄이고, 데이터 병렬의 기울기 동기화 기반이에요(MoE 학습은 All-to-All과 혼용).",
@@ -546,7 +546,7 @@ const INITIAL = {
       desc:"직접·간접 악성 입력으로 시스템 지침을 우회해 LLM의 제어권을 탈취하는 공격이에요. Goal Hijacking, 4기법(탈·역·구·멀), 입·권·출 3중 통제와 Spotlighting·Dual-LLM 방어를 다뤄요.",
       chips:["직·간 2유형","탈·역·구·멀 4기법","입·권·출 3중 통제","Goal Hijacking","OWASP LLM01"],
       topics:[{n:78,label:"#78 프롬프트 인젝션"}] },
-    { id:"ais-401", layout:"right", label:"포이즈", x:1790, y:540, r:32, color:"#DC2626",
+    { id:"ais-401", layout:"right", label:"포이즈닝", x:1790, y:540, r:38, color:"#DC2626",
       title:"#401 메모리 포이즈닝", cat:"AISec · 검증·공격",
       sub:["지·지·전 (지속성·지연발현·전파)","MINJA·AgentPoison · 쓰기 검증·출처 태깅·TTL"],
       desc:"에이전트 기억(단기·장기 기억·RAG 벡터 저장소)에 허위 정보를 심어 이후 세션의 응답·계획·도구 선택을 왜곡하는 공격기법이에요. 지·지·전 3특징, OWASP ASI06, 4축 대응(쓰기 검증·출처 태깅·격리/TTL·무결성 감사)이 핵심이에요.",
@@ -570,20 +570,20 @@ const INITIAL = {
       desc:"추론 API의 신뢰도·로짓을 반복 질의해 역최적화로 학습 데이터를 복원하는 프라이버시 공격이에요. 3단계(질·역·복), White-box·Black-box 위협 모델, 방어 4축(차분 프라이버시·출력 제한·질의 쿼터·정규화/TEE), MIA와의 구분이 핵심이에요.",
       chips:["질·역·복 3단계","신뢰도 벡터·로짓 수집","역최적화 (경사하강·GAN)","차·출·질·정 4축 방어","MIA와 구분"],
       topics:[{n:158,label:"#158 모델 전도 공격"}] },
-    { id:"ais-187", layout:"right", label:"가드", x:1790, y:1000, r:32, color:"#0D9488",
+    { id:"ais-187", layout:"right", label:"가드레일", x:1790, y:1000, r:38, color:"#0D9488",
       title:"#187 AI 가드레일", cat:"AISec · 방어·관제",
       sub:["입·권·출 3계층 · 규·모·하 구현","NeMo Guardrails · Llama Guard · HITL"],
       desc:"LLM 입출력·도구 호출 전 과정을 정책 기반으로 검증·차단하는 다계층 AI 안전 통제 체계예요. 입·권·출 3계층, 규칙·모델·하이브리드 구현, 시스템 프롬프트와의 차이(강제 장치), 오·우·지 한계가 핵심이에요.",
       chips:["입·권·출 3계층","규·모·하 구현","HITL·도구 화이트리스트","NeMo Guardrails · Llama Guard","오·우·지 한계"],
       topics:[{n:187,label:"#187 AI 가드레일"}] },
-    { id:"ais-357", layout:"right", label:"SOC", x:1790, y:1120, r:32, color:"#0D9488",
+    { id:"ais-357", layout:"right", label:"AI-SOC", x:1790, y:1120, r:36, color:"#0D9488",
       title:"#357 AI-SOC", cat:"AISec · 방어·관제",
       sub:["SIEM·SOAR·XDR → ML·LLM·RAG·UEBA","MTTD·MTTR↓ · HITL · Feedback Loop"],
       desc:"LLM·AI 에이전트로 위협 탐지·분석·대응을 자동화하는 차세대 보안관제센터예요. 수집→통합→분석·판단→자동 대응→모니터링 5계층, 기존 SOC와의 비교, 도입 리스크(HITL·가드레일·감사)가 핵심이에요.",
       chips:["AI 중심 지능형 관제","SIEM·SOAR·XDR·UEBA","LLM·RAG 위협 분석","HITL","MTTD·MTTR·오탐률·자동화율"],
       topics:[{n:357,label:"#357 AI-SOC"}] },
 
-    { id:"br1", layout:"branch", branch:true, side:"right", label:"+", x:810, y:340, r:24, color:"#94A3B8",
+    { id:"br1", layout:"branch", branch:true, side:"right", label:"EU AI Act", x:810, y:340, r:42, color:"#94A3B8",
       title:"+ EU AI Act", cat:"EU AI 규제",
       sub:["직장·교육 감정금지"],
       desc:"EU AI Act는 AI 기본법에 대응하는 유럽의 AI 규제법이에요. 직장·교육 현장에서의 감정 인식 금지처럼 고위험·금지 AI를 폭넓게 다뤄요.",
@@ -632,7 +632,7 @@ const INITIAL = {
       chips:["6G AI-Native","AI-RAN","LEO (저궤도 위성)","3GPP NTN","GSaaS","TT&C"],
       topics:[{n:159,label:"#159 6G"},{n:129,label:"#129 LEO·NTN"},{n:431,label:"#431 GSaaS"}] },
 
-    { id:"infra367", layout:"right", label:"SW", x:810, y:2145, r:40, color:"#0F766E",
+    { id:"infra367", layout:"right", label:"AI 인프라", x:810, y:2145, r:40, color:"#0F766E",
       title:"#367 AI Native Infra (연·플·망·DB)", cat:"AIDC 운영 SW 스택 (연·플·망·DB)",
       sub:["K8s·Slurm · MLOps·LLMOps · 벡터DB"],
       desc:"AIDC(물리 그릇) 위에 올리는 운영 SW 스택이에요. Computing(가속기 가상화) · Dev Platform(MLOps/LLMOps) · Network(고속망) · DBMS(벡터DB) 4대 축으로 AI 공장을 돌릴 준비를 마쳐요.",
@@ -683,32 +683,32 @@ const INITIAL = {
       topics:[{n:289,label:"#289 모델 평가 지표"},{n:304,label:"#304 메타모픽 테스트"},{n:305,label:"#305 추론 지표"}] },
 
     /* ===== NLP → LLM 계보 (통계적 임베딩 → 트랜스포머 → TurboQuant·KV 캐시) ===== */
-    { id:"nlp-emb", layout:"top", tsize:18, label:"Emb", x:1480, y:1480, r:36, color:"#0EA5E9",
+    { id:"nlp-emb", layout:"top", tsize:18, label:"임베딩", x:1480, y:1480, r:36, color:"#0EA5E9",
       title:"TF-IDF → 임베딩 (#60)", cat:"NLP·LLM 계보 ① · 통계적 임베딩 → 밀집 벡터",
       sub:["TF·DF(흔함)·IDF(희귀)·TF-IDF","→ 밀집 벡터 임베딩(Embedding)","#60 Vector DB·ANN · #300 하이브리드 검색"],
       desc:"텍스트를 숫자로 바꾸는 NLP의 첫 단계예요. 단어 빈도(TF)·문서 빈도(DF — 흔한 단어일수록 큼)·역문서 빈도(IDF — 희귀할수록 큼)로 가중치를 매긴 TF-IDF(희소 벡터)에서, 단어·문장의 의미를 밀집 벡터 임베딩(Embedding)으로 표현하는 방식으로 발전했어요. 임베딩 벡터는 #60 Vector DB·ANN(근사 최근접 이웃) 검색과 #300 하이브리드 검색(BM25 어휘 + 벡터 의미 검색 융합)의 입력이 돼요.",
       chips:["TF · DF(흔함) · IDF(희귀)","TF-IDF","밀집 벡터 임베딩(Embedding)","#60 Vector DB·ANN","#300 하이브리드 검색"],
       topics:[{n:60,label:"#60 Vector DB·ANN"},{n:300,label:"#300 하이브리드 검색"}] },
-    { id:"tf291", layout:"top", tsize:18, label:"Tr", x:1860, y:1480, r:36, color:"#7C3AED",
+    { id:"tf291", layout:"top", tsize:18, label:"트랜스포머", x:1860, y:1480, r:46, color:"#7C3AED",
       title:"트랜스포머 (#291)", cat:"NLP·LLM 계보 ② · 셀프 어텐션 아키텍처",
       sub:["셀프 어텐션: 한 번에 전체 문맥 파악 · O(n²)","포지셔널 인코딩(Positional Encoding)"],
       desc:"RNN처럼 토큰을 하나씩 처리하지 않고, 셀프 어텐션(Self-Attention)으로 문장의 모든 토큰이 서로를 한 번에 참조해 전체 문맥을 병렬로 파악하는 아키텍처예요. 문맥이 길수록 어텐션 연산·메모리가 O(n²)로 커지고, 토큰의 순서 정보는 포지셔널 인코딩(Positional Encoding)으로 더해요. 이 블록이 LLM의 기반이며, FFN을 여러 전문가로 나눠 일부만 활성화하는 MoE(#31)로 확장돼요.",
       chips:["셀프 어텐션(Self-Attention)","한 번에 전체 문맥 파악 · O(n²)","포지셔널 인코딩(Positional Encoding)","LLM 기반 아키텍처","→ MoE(#31) 확장"],
       topics:[{n:291,label:"#291 트랜스포머·셀프 어텐션"},{n:31,label:"#31 MoE"}] },
-    { id:"kv305", layout:"top", tsize:18, label:"KV", x:2240, y:1480, r:36, color:"#0D9488",
+    { id:"kv305", layout:"top", tsize:18, label:"KV 캐시", x:2240, y:1480, r:38, color:"#0D9488",
       title:"TurboQuant · KV 캐시 (#305)", cat:"NLP·LLM 계보 ③ · 추론 가속 · KV 캐시 양자화·페이징",
       sub:["TurboQuant: KV 캐시 양자화·압축","KV 캐시: 이전 토큰 계산값 재사용","PagedAttention(#148 vLLM): 페이지(블록) 관리"],
       desc:"이전 토큰의 Key·Value 계산값을 재사용하는 KV 캐시는 긴 문맥·큰 배치에서 VRAM을 많이 먹는 추론 병목이에요. 터보퀀트(TurboQuant)는 KV 캐시를 양자화해 메모리를 압축하는 추론 가속 기술(#305)이고, PagedAttention(#148 vLLM)은 OS 가상메모리처럼 KV 캐시를 페이지(블록) 단위로 나눠 관리해 VRAM 낭비를 4% 미만으로 줄여요. KV 캐시 덕분에 어텐션 연산은 O(N²)→O(N)으로 줄어요.",
       chips:["TurboQuant (KV 캐시 양자화·메모리 압축)","KV 캐시 (이전 토큰 계산값 재사용)","PagedAttention (#148 vLLM)","페이지(블록) 단위 관리","TTFT·TPOT"],
       topics:[{n:305,label:"#305 LLM 추론 지표·벤치마크"},{n:149,label:"#149 KV Cache"},{n:148,label:"#148 vLLM·PagedAttention"}] },
 
-    { id:"mllm1", layout:"top", tsize:18, label:"M", x:1120, y:2700, r:40, color:"#EC4899",
+    { id:"mllm1", layout:"top", tsize:18, label:"MLLM·VLM", x:1120, y:2700, r:50, color:"#EC4899",
       title:"MLLM · VLM (#66)", cat:"멀티모달 AI (인·정·융)",
       sub:["#66 인·정·융 · #290 CNN·DiT·GAN","#303 멀티모달 품질검증(TTA)"],
       desc:"텍스트만 다루던 LLM에서 이미지·영상·음성·텍스트를 한 공간에서 이해·생성하는 MLLM으로 확장돼요. 인코더(CNN/ViT) → 정렬(CLIP·Cross-Attn) → 융합(인·정·융)과 품질검증(TTA: 표현성·일치성·정렬성·FID·CLIP)이 핵심이에요.",
       chips:["인·정·융","CLIP 대조학습","Cross-Attention","CNN·ViT·DiT·GAN","TTA 품질검증 (FID·IS·CLIP)"],
       topics:[{n:66,label:"#66 멀티모달 AI·VLM"},{n:290,label:"#290 CNN·RNN·디퓨전"},{n:379,label:"#379 GAN"},{n:303,label:"#303 멀티모달 품질"}] },
-    { id:"mllm2", layout:"top", tsize:18, label:"W", x:1510, y:2700, r:40, color:"#8B5CF6",
+    { id:"mllm2", layout:"top", tsize:18, label:"월드 모델", x:1510, y:2700, r:40, color:"#8B5CF6",
       title:"3D 공간지능 · 월드 모델", cat:"물리 · 시공간 · 인과 예측",
       sub:["#438 3D 공간지능 (NeRF·3DGS)","#393 월드 모델 (JEPA·시뮬)"],
       desc:"단순 2D 픽셀 인식을 넘어 3차원 공간(Point Cloud·NeRF·3DGS·6-DoF)과 물리 법칙·인과 관계를 학습해 미래 상태를 시뮬레이션하는 단계예요.",
@@ -720,7 +720,7 @@ const INITIAL = {
       desc:"보고(#66 MLLM) 예측한(#393 월드 모델) 결과를 실제 물리적 행동(Action Token)으로 연결하는 체화 AI예요. 원격조작·시범 데이터(#445)와 로봇 파운데이션 모델(#447: RT-2·GR00T·OpenVLA)이 핵심이에요.",
       chips:["뷔·월드모델·이·심","Embodied AI","V+L+A","Action Tokenization","GR00T·OpenVLA·RT-2"],
       topics:[{n:114,label:"#114 Physical AI·VLA"},{n:447,label:"#447 로봇 기반 모델"},{n:445,label:"#445 시범 데이터"}] },
-    { id:"sim2real", layout:"right", label:"S2R", x:1900, y:3010, r:40, color:"#F59E0B",
+    { id:"sim2real", layout:"right", label:"Sim-to-Real", x:1900, y:3010, r:46, color:"#F59E0B",
       title:"#449 Sim-to-Real · Domain Randomization", cat:"가상→현실 전이 · Reality Gap 축소",
       sub:["가상 학습 → 현실 적용","Reality Gap ↔ Domain Randomization"],
       desc:"시뮬레이션(Isaac Sim 등)에서 수백만 번 학습한 정책을 실제 로봇·차량에 전이하는 기법이에요. 가상과 현실의 격차(Reality Gap: 조명·마찰·질감·무게·센서 잡음)를 무작위화로 줄이는 Domain Randomization이 핵심이에요.",
@@ -734,25 +734,25 @@ const INITIAL = {
       topics:[{n:340,label:"#340 SDR"},{n:95,label:"#95 다크 팩토리"},{n:339,label:"#339 로보택시"},{n:338,label:"#338 AI 스마트안경"},{n:458,label:"#458★ 정서 인공지능"},{n:173,label:"#173 OPC UA (IEC 62541)"}] },
 
     /* ===== #340 SDR → 4대 응용 분기 (다크 팩토리 → #173 OPC UA) ===== */
-    { id:"app-dark", layout:"right", label:"DF", x:2720, y:2700, r:34, color:"#F97316",
+    { id:"app-dark", layout:"right", label:"다크 팩토리", x:2720, y:2700, r:46, color:"#F97316",
       title:"#95 다크 팩토리", cat:"SDR 응용 · 완전 무인 제조",
       sub:["완전 무인화 스마트 제조"],
       desc:"라이트아웃(Lights-out) 제조 — 조명 없이 24시간 설계·생산·검사·물류를 무인 수행하는 디지털 트윈·CPS 기반 완전 무인 제조예요. 기술 스택은 트·비·로·자(디지털 트윈 · AI 비전 검사 · 로봇·AMR/AGV · 자율복구)이고, 과제는 대규모 투자 · OPC UA·TSN 표준화 · OT 보안(IEC 62443)이에요. 오른쪽 OT 설비 통신은 #173 OPC UA로 이어져요.",
       chips:["라이트아웃(Lights-out)","트·비·로·자","디지털 트윈·CPS","AI 비전 검사·AMR/AGV","OPC UA·TSN·IEC 62443"],
       topics:[{n:95,label:"#95 다크 팩토리"}] },
-    { id:"app-taxi", layout:"right", label:"RT", x:2720, y:2820, r:34, color:"#3B82F6",
+    { id:"app-taxi", layout:"right", label:"로보택시", x:2720, y:2820, r:38, color:"#3B82F6",
       title:"#339 로보택시", cat:"SDR 응용 · 레벨4 무인 운송",
       sub:["레벨4 무인 운송 · SDV","통신: DDS·ROS 2·CAN·C-V2X·5G/6G"],
       desc:"ODD(운행 설계 영역) 안에서 레벨4 자율주행 차량으로 승객을 무인 운송하는 서비스예요. 인·판·제·관(인지 카메라·라이다·레이다, 판단 자율주행 AI·BEV·엔드투엔드, 제어 차량 플랫폼, 원격 관제·MRM)이 핵심이고, SDV처럼 OTA로 모델을 갱신해요. 주력 통신 표준은 DDS · ROS 2 · CAN · C-V2X · 5G/6G이고, OPC UA는 충전·관제 백엔드에만 간접적으로 연결돼요.",
       chips:["레벨4·ODD","인·판·제·관","카메라·라이다·레이다 퓨전","원격 관제·MRM","SDV·OTA","주력 통신: DDS · ROS 2 · CAN · C-V2X · 5G/6G","OPC UA는 충전·관제 백엔드 간접"],
       topics:[{n:339,label:"#339 로보택시"}] },
-    { id:"app-glass", layout:"right", label:"SG", x:2720, y:2940, r:34, color:"#A855F7",
+    { id:"app-glass", layout:"right", label:"스마트안경", x:2720, y:2940, r:44, color:"#A855F7",
       title:"#338 AI 스마트안경", cat:"SDR 응용 · 멀티모달 웨어러블",
       sub:["멀티모달·경량 웨어러블","통신: BLE·Wi-Fi 7(#166)·5G/6G"],
       desc:"안경 형태에 카메라·마이크·IMU·디스플레이·NPU를 넣어 시각·음성 멀티모달 AI를 손을 쓰지 않고 제공하는 착용형 단말이에요. 광·연·컴·센·배·보(도파관·마이크로LED, Wi-Fi·BT·5G, 저전력 SoC·NPU, 센서, 배터리·경량화, 촬영 프라이버시)가 기술요소이고, 온디바이스 소형 모델과 클라우드 LLM이 협업해요. 주력 통신 표준은 BLE · Wi-Fi 7(#166) · 5G/6G이고, OPC UA는 공장 작업자용으로만 간접 연결돼요.",
       chips:["도파관·마이크로LED","저전력 SoC·NPU","온디바이스·클라우드 AI","광·연·컴·센·배·보","촬영 프라이버시","주력 통신: BLE · Wi-Fi 7(#166) · 5G/6G","OPC UA는 공장 작업자용 간접"],
       topics:[{n:338,label:"#338 AI 스마트안경"}] },
-    { id:"app-aff", layout:"right", label:"AF", x:2720, y:3060, r:34, color:"#EC4899",
+    { id:"app-aff", layout:"right", label:"정서 AI", x:2720, y:3060, r:34, color:"#EC4899",
       title:"#458★ 정서 인공지능", cat:"SDR 응용 · 정서 인식·공감형 AI",
       sub:["FER·SER·생체 · 공감형 AI"],
       desc:"표정(FER)·음성(SER)·텍스트·생체신호(HRV·EDA)를 멀티모달로 융합해 감정을 읽고 공감형 응답을 생성하는 정서 인공지능(Affective AI)이에요. 감정 모델은 Ekman 6대 감정(범주형)과 Valence-Arousal(차원형)이고, EU AI Act는 직장·교육 감정 인식을 금지해요. 주력 통신 표준은 HTTP/3 · gRPC · WebSocket · BLE이며, OPC UA(산업·공장 OT)와는 무관해요.",
@@ -760,14 +760,14 @@ const INITIAL = {
       topics:[{n:458,label:"#458★ 정서 인공지능"}] },
 
     /* ===== #95 다크 팩토리 → OT 설비 통신 #173 OPC UA (IEC 62541) ===== */
-    { id:"opcua", layout:"right", label:"OPC", x:3120, y:2920, r:34, color:"#0F766E",
+    { id:"opcua", layout:"right", label:"OPC UA", x:3120, y:2920, r:38, color:"#0F766E",
       title:"#173 OPC UA (IEC 62541)", cat:"산업용(OT) 표준 통신 규격",
       sub:["정보 모델 · X.509 상호 인증","Client-Server · Pub/Sub (TCP 4840)"],
       desc:"스마트팩토리·로봇·전력 등 이기종 설비 간 상호운용성을 보장하는 산업용(OT) 표준 통신 규격(IEC 62541)이에요. OPC Classic(COM/DCOM)의 한계를 넘어 ① 정보 모델·Companion Spec(상호운용성) ② Client-Server + Pub/Sub(MQTT·UDP) ③ X.509 상호 인증·SecurityPolicy(보안) 3대 축을 내장해요.",
       chips:["IEC 62541","정보 모델·Companion Spec","X.509 상호 인증","Pub/Sub (MQTT·UDP)","TCP 4840"],
       topics:[{n:173,label:"#173 OPC UA (IEC 62541)"}] },
     /* ===== #56 온디바이스 · 엣지 AI (SDR 응용 4종 → 온디바이스·엣지) ===== */
-    { id:"ondevice", layout:"right", label:"Edge", x:2975, y:3150, r:34, color:"#06B6D4",
+    { id:"ondevice", layout:"right", label:"온디바이스", x:2975, y:3150, r:44, color:"#06B6D4",
       title:"#56 온디바이스 · 엣지 AI", cat:"SDR 응용 · 기기 안·근접에서 돌리는 경량 AI",
       sub:["저·프·비·오 (저지연·프라이버시·비용↓·오프라인)","sLLM · 양자화 · NPU","온디바이스(단말·NPU) vs 엣지(MEC·현장)"],
       desc:"온디바이스 AI는 스마트안경·폰 등 기기 본체 안에서 저전력·프라이버시를 지키며 추론하고, 엣지 AI는 근접 게이트웨이·기지국(MEC)·공장 서버에서 저지연·다중 센서를 묶어 추론하는 방식이에요. 4대 응용 역할은 스마트안경=온디바이스, 로보택시=차량 엣지, 다크팩토리=엣지+AIDC 하이브리드, 정서AI=엣지+클라우드 혼합이에요. 저전력 = sLLM(#39) × 양자화·지식증류·프루닝(#02) × NPU(행렬 연산 MAC·TOPS/W) 조합으로 만들어요.",
@@ -787,13 +787,13 @@ const INITIAL = {
       desc:"전통 SW 자동화 파이프라인 · 플랫폼 엔지니어링(IDP) · 카오스 엔지니어링을 묶은 단계예요. DevOps(#239)는 CALMS(문화·자동화·린·측정·공유)로 개발·운영을 하나로 잇고, IDP(#260, Internal Developer Platform)는 골든 패스로 셀프서비스 플랫폼을 제공하며, 카오스 엔지니어링(#195)은 폭발 반경을 줄이려 일부러 장애를 주입해 복원력을 검증해요.",
       chips:["전통 SW 자동화 파이프라인","CALMS (문화·자동화·린·측정·공유)","IDP · 골든 패스 (플랫폼 엔지니어링)","카오스 엔지니어링 · 폭발 반경","#239 DevOps · #260 IDP · #195 카오스"],
       topics:[{n:239,label:"#239 DevOps"},{n:260,label:"#260 플랫폼 엔지니어링 (IDP)"},{n:195,label:"#195 카오스 엔지니어링"}] },
-    { id:"sw-arch", layout:"top", tsize:15, label:"Arch", x:-690, y:740, r:44, color:"#6D28D9",
+    { id:"sw-arch", layout:"top", tsize:15, label:"아키텍처", x:-690, y:740, r:44, color:"#6D28D9",
       title:"아키텍처 · #36 ATAM · MSA · #403", cat:"SW공학·아키텍처 대륙 ③ · ATAM · 마이크로서비스 · 피처 플래그",
       sub:["트레이드오프 평가 · 다크 론치"],
       desc:"ATAM(시나리오·민감점·트레이드오프)으로 아키텍처 품질 속성의 트레이드오프를 평가하고, 마이크로서비스(MSA)로 독립 배포 단위를 나누고, #403 피처 플래그·다크 론치로 배포≠릴리스를 분리해 새 기능을 위험 없이 켜고 꺼요.",
       chips:["ATAM (시나리오·민감점·트레이드오프)","마이크로서비스 (MSA)","피처 플래그 · 다크 론치 (#403)","배포 ≠ 릴리스"],
       topics:[{n:36,label:"#36 ATAM & SAAM"},{n:403,label:"#403 배포와 릴리스 · 피처 플래그 · 다크 런치"}] },
-    { id:"sw-qa", layout:"top", tsize:15, label:"QA", x:-1020, y:740, r:44, color:"#BE123C",
+    { id:"sw-qa", layout:"top", tsize:15, label:"품질·부채", x:-1020, y:740, r:44, color:"#BE123C",
       title:"품질·부채 · #304 · ISO 25010 · #404", cat:"SW공학·아키텍처 대륙 ④ · 메타모픽 테스트 · 품질 특성 · SW 3대 부채",
       sub:["오라클·MR · 품질 특성 · 기술/설계/AI 부채"],
       desc:"메타모픽 테스트(#304, 불변·동등·단조·MR)로 오라클 없는 시스템도 검증하고, ISO/IEC 25010 품질 특성으로 품질을 정의하며, #404 SW 3대 부채(기술·설계·AI 부채)로 부채를 관리하는 대륙의 마지막 단계예요.",
@@ -869,7 +869,7 @@ const INITIAL = {
       desc:"특정 빅테크 API·인프라에 묶이는 벤더 락인(Lock-in)을 끊는 단계예요. 오픈소스 라이선스(MIT·GPL·SSPL)와 Open-weight 모델, CNCF(#49)·쿠버네티스(#98) 표준화, #272 오픈소스 DBMS 전환·마이그레이션이 핵심이에요.",
       chips:["Open-weight · 벤더 락인(Lock-in) 탈피","MIT · GPL · SSPL","#94 오픈소스 라이선스","#49 CNCF · #98 K8s 표준화","#272 오픈소스 DBMS 전환"],
       topics:[{n:94,label:"#94 오픈소스 라이선스"},{n:49,label:"#49 클라우드 네이티브 & CNCF"},{n:98,label:"#98 쿠버네티스"}] },
-    { id:"sov-multi", layout:"top", tsize:17, label:"멀티", x:-1005, y:460, r:44, color:"#A16207",
+    { id:"sov-multi", layout:"top", tsize:17, label:"멀티클라우드", x:-1005, y:460, r:50, color:"#A16207",
       title:"멀티·하이브리드 · #100 · #421 Intercloud", cat:"🏛️ 데이터 주권·소버린 대륙 ④ · 클라우드 전략",
       sub:["Fed·Mul·Int · 이식성·스필오버",
            "Multi vs Hybrid Cloud · CSP 연합 · #432 Web 3.0"],
@@ -878,7 +878,7 @@ const INITIAL = {
       topics:[{n:100,label:"#100 멀티클라우드"},{n:421,label:"#421 하이브리드·인터클라우드"}] },
 
     /* ===== ♾️ DevSecOps · *Ops · 클라우드 대륙 — sw-devops(#239) 왼쪽 아래 가로 4단 + N2SF(#35) 보안 다리 ===== */
-    { id:"devsecops", layout:"top", tsize:15, label:"SecOps", x:-1120, y:990, r:44, color:"#0369A1",
+    { id:"devsecops", layout:"top", tsize:15, label:"DevSecOps", x:-1120, y:990, r:44, color:"#0369A1",
       title:"DevSecOps · #7 · #14 SBOM · #86 SLSA", cat:"♾️ DevSecOps·*Ops·클라우드 대륙 ① · Shift-Left · 공급망 보안 자동화",
       sub:["Shift-Left · 공급망 보안 자동화",
            "SAST·DAST · SBOM · SLSA (소·빌·아·배)"],
@@ -891,7 +891,7 @@ const INITIAL = {
       desc:"DevOps에서 갈라진 *Ops 패밀리예요. MLOps(#292)는 학습·배포·모니터링을, LLMOps(#37)는 프롬프트·평가·토큰 비용까지 LLM 운영을 자동화하고, AIOps(#185)는 MELT(메트릭·이벤트·로그·트레이스) 수집 → 이상 탐지·상관분석·RCA(Root Cause Analysis) → Self-Healing의 관·분·대로 운영을 자동화해요. FinOps(#12)는 가시성·할당·예측·최적화로 클라우드 비용을 최적화하는 재무·운영 체계예요.",
       chips:["MLOps(#292)","LLMOps(#37)","AIOps(#185 MELT·RCA·Self-Healing)","FinOps(#12 클라우드 비용 최적화)","관·분·대 (관찰·분석·대응)","#185 AIOps · #12 FinOps"],
       topics:[{n:185,label:"#185 AIOps"},{n:12,label:"#12 FinOps"}] },
-    { id:"cloudnative", layout:"top", tsize:15, label:"Cloud", x:-1810, y:990, r:44, color:"#2563EB",
+    { id:"cloudnative", layout:"top", tsize:15, label:"클라우드", x:-1810, y:990, r:44, color:"#2563EB",
       title:"클라우드 네이티브 · #49 CNCF · #98 K8s · #90 FaaS", cat:"♾️ DevSecOps·*Ops·클라우드 대륙 ③ · CNCF · 쿠버네티스 · 서버리스",
       sub:["마·컨·데·시 · HPA/VPA/CA · #184 VM vs 컨테이너"],
       desc:"CNCF의 클라우드 네이티브 4대 기둥(마·컨·데·시: MSA·컨테이너/K8s·DevOps/IaC·CI/CD/GitOps) 위에서 쿠버네티스(#98)가 HPA·VPA·CA로 오토스케일링하고 서버리스/FaaS(#90)가 서버를 추상화해요. VM vs 컨테이너(#184)는 HW 가상화 vs OS 수준 가상화 차이고, 서비스 모델은 #99 I/P/SaaS로 나뉘어요.",
@@ -969,13 +969,13 @@ const INITIAL = {
       desc:"#18 RAG(Retrieval-Augmented Generation)의 기본형이에요. 질문을 그대로 검색하지 않고 쿼리 재작성(Query Rewriting)으로 다듬고, BM25(키워드)와 벡터 검색(의미)을 합치는 하이브리드 검색(RRF·가중 결합)으로 후보를 찾아요. 1차 검색은 빠른 Bi-Encoder로 넓게, 2차는 질의·문서를 함께 보는 Cross-Encoder 리랭커(#118)로 정밀 재정렬해요. 검색 결과를 프롬프트에 넣어 LLM이 근거 기반 답을 생성하고 RAGAS로 평가해요. 다음 단계는 관계를 구조로 담는 #27 GraphRAG → #131 자기교정 RAG → #327 에이전틱 RAG로 이어져요.",
       chips:["하이브리드 검색(BM25 + 벡터·ANN)","쿼리 재작성(Query Rewriting)","Bi-Encoder(1차) → Cross-Encoder(#118 리랭커, 2차)","RRF 결합 · Recall@K · MRR · nDCG","근거 기반 생성 · 환각 억제 · RAGAS"],
       topics:[{n:18,label:"#18 RAG"},{n:118,label:"#118 리랭커"},{n:300,label:"#300 하이브리드 검색"},{n:60,label:"#60 Vector DB·ANN"}] },
-    { id:"grag27", layout:"top", tsize:18, label:"GRAG", x:2760, y:700, r:42, color:"#8B5CF6",
+    { id:"grag27", layout:"top", tsize:18, label:"GraphRAG", x:2760, y:700, r:44, color:"#8B5CF6",
       title:"#27 GraphRAG", cat:"① RAG 진화 2단 — 그래프 RAG",
       sub:["Microsoft(2024) · #126 KG · #397 온톨로지", "Leiden 커뮤니티 탐지 · 로컬/글로벌 검색"],
       desc:"Microsoft Research(2024)가 제안한 GraphRAG는 문서에서 LLM으로 엔티티·관계·주장을 뽑아 #126 지식그래프(KG)를 만들고, #397 온톨로지로 타입·관계를 정의해요. Leiden 알고리즘으로 커뮤니티를 계층적으로 탐지하고 각 커뮤니티 요약을 미리 만들어 둬요. 로컬 검색은 특정 엔티티 주변을 커뮤니티·관계로 따라가고, 글로벌 검색은 커뮤니티 요약을 Map-Reduce로 합쳐 '전체 문서가 말하는 큰 주제'에 답해요. 벡터 유사도만으로 못 잡는 멀티홉 관계·전역 질문에 강해요.",
       chips:["Microsoft(2024)","#126 지식그래프(KG) · #397 온톨로지","Leiden 커뮤니티 탐지(계층)","로컬 검색(엔티티 중심) · 글로벌 검색(커뮤니티 요약 Map-Reduce)","엔티티·관계 추출 → 그래프 인덱스"],
       topics:[{n:27,label:"#27 GraphRAG"},{n:126,label:"#126 지식 그래프"},{n:397,label:"#397 온톨로지"}] },
-    { id:"crag131", layout:"top", tsize:17, label:"교정", x:3090, y:700, r:42, color:"#8B5CF6",
+    { id:"crag131", layout:"top", tsize:17, label:"자기교정 RAG", x:3090, y:700, r:54, color:"#8B5CF6",
       title:"#131 자기교정 RAG", cat:"① RAG 진화 3단 — 자기교정 RAG",
       sub:["Adaptive(검색 전) · CRAG(검색 후·웹 폴백)", "Self-RAG(성찰 토큰 Retrieve·ISREL·ISSUP·ISUSE)"],
       desc:"검색이 틀렸을 때 스스로 고치는 RAG 3종이에요. ① Adaptive-RAG는 질문 복잡도를 먼저 분류(검색 전)해 검색을 건너뛰거나 1회·멀티홉 검색을 골라요. ② CRAG(Corrective RAG)는 검색 결과를 평가자(Retriever Evaluator)가 Correct·Incorrect·Ambiguous로 채점(검색 후)해 나쁘면 웹 검색으로 폴백하고 좋으면 지식 정제(Knowledge Refinement)를 해요. ③ Self-RAG는 LLM이 성찰 토큰(Reflection Token)으로 Retrieve(검색할까)·ISREL(관련?)·ISSUP(근거 있나)·ISUSE(유용한가)를 스스로 판단해 필요할 때만 검색하고 답을 검증해요.",
@@ -995,7 +995,7 @@ const INITIAL = {
       desc:"하나의 LLM이 아니라 여러 에이전트가 역할을 나눠 협업하는 구조예요. 오케스트레이터-워커(지휘자 1 + 작업자 N) · 계층형(상위·하위 감독) · 피어형(동등한 에이전트가 직접 통신) · 토론(Debate)형(서로 반박·합의로 정확도↑) · 블랙보드/공유 메모리(공용 작업 공간에 중간 결과 공유) 패턴이 있어요. 에이전트 간 호출의 표준이 #09 MCP(도구 연결)와 #22 A2A(에이전트 간 협업)예요.",
       chips:["오케스트레이터-워커(Orchestrator-Worker)","계층형(Hierarchical) · 피어형(Peer-to-Peer)","토론(Debate)형 · 블랙보드/공유 메모리","역할 분담 · 위임 · 합의","#09 MCP · #22 A2A로 표준화"],
       topics:[{n:96,label:"#96 MAS (멀티에이전트)"},{n:22,label:"#22 A2A"},{n:9,label:"#09 MCP"}] },
-    { id:"mcp09", layout:"top", tsize:17, label:"MCP", x:3420, y:1040, r:44, color:"#F43F5E",
+    { id:"mcp09", layout:"top", tsize:17, label:"MCP·A2A", x:3420, y:1040, r:44, color:"#F43F5E",
       title:"#09 MCP · #22 A2A", cat:"② 에이전트 프로토콜 2단 — 상호운용",
       sub:["MCP(호스트-클라이언트-서버 · JSON-RPC 2.0)", "A2A(에이전트 카드 · 태스크/아티팩트)", "Agentic AI Foundation 2025.12 · v1.0 2026.3"],
       desc:"에이전트가 도구·모델·다른 에이전트와 말을 맞추는 표준 프로토콜이에요. ① #09 MCP(Model Context Protocol)는 호스트-클라이언트-서버 구조로 LLM이 데이터·도구(Tool)·프롬프트에 접근하는 방법을 JSON-RPC 2.0으로 통일해요. 2025.12 Agentic AI Foundation으로 거버넌스가 넘어가고 표준이 됐어요. ② #22 A2A(Agent2Agent)는 에이전트 카드(Agent Card)로 능력을 광고하고 태스크/아티팩트로 작업을 위임·주고받는 에이전트 간 통신 규약이에요. 2026.3 v1.0으로 정식 발표됐어요. MCP=에이전트↔도구, A2A=에이전트↔에이전트로 짝을 이뤄요.",
@@ -1003,7 +1003,7 @@ const INITIAL = {
       topics:[{n:9,label:"#09 MCP"},{n:22,label:"#22 A2A"},{n:96,label:"#96 MAS"},{n:327,label:"#327 에이전틱 RAG"}] },
 
     /* ===== 🧠 LLM 4덩어리 ③ 도메인 특화 LLM 구축 전략(#460★) — ai5(추론) 위 ===== */
-    { id:"llm460", layout:"top", tsize:17, label:"특화", x:2290, y:2000, r:42, color:"#D97706",
+    { id:"llm460", layout:"top", tsize:17, label:"특화 LLM", x:2290, y:2000, r:42, color:"#D97706",
       title:"#460★ 도메인 특화 LLM 구축 전략", cat:"③ 도메인 특화 LLM — CPT·SFT·정렬·증류·RAG",
       sub:["말뭉치·토크나이저 → CPT → SFT(LoRA·QLoRA)", "DPO/RLHF → 증류·RAG → 벤치마크·가드레일"],
       desc:"범용 모델을 도메인(산업·법률·의료)에 맞게 다시 만드는 6단계 전략이에요. ① 말뭉치·토크나이저(도메인 말뭉치 정제·도메인 토크나이저 추가) → ② CPT(Continual Pre-Training, 도메인 말뭉치로 계속 사전학습) → ③ SFT(지시·정답 쌍, LoRA·QLoRA 파라미터 효율 파인튜닝) → ④ DPO/RLHF(선호 데이터 정렬) → ⑤ 증류·RAG(작은 모델로 증류, 최신 지식은 RAG로 보완) → ⑥ 벤치마크·가드레일(도메인 평가·안전 가드레일) 순서예요. 선택 기준 — 지식·말투가 아예 다르면 CPT, 작업 형식을 가르치면 SFT, 선호·안전 정렬이면 DPO/RLHF, 지식이 자주 바뀌면 RAG가 비용·효과가 좋아요.",
@@ -1011,7 +1011,7 @@ const INITIAL = {
       topics:[{n:460,label:"#460★ 도메인 특화 LLM 구축 전략"},{n:18,label:"#18 RAG"},{n:292,label:"#292 MLOps"}] },
 
     /* ===== 🧠 LLM 4덩어리 ④ 봇시팅 · AI 워크슬롭(#459★) — ai6(평가) 오른쪽 ===== */
-    { id:"botsit459", layout:"top", tsize:17, label:"워크", x:2900, y:2345, r:42, color:"#F97316",
+    { id:"botsit459", layout:"top", tsize:17, label:"워크슬롭", x:2900, y:2345, r:42, color:"#F97316",
       title:"#459★ 봇시팅 · AI 워크슬롭", cat:"④ AI 품질 — 사람의 업무 부담",
       sub:["봇시팅: 주 3h+ 31.6% · 관리자 40.7%", "AI 워크슬롭: 수신 40% · 1건 2h · 월 $186", "자동화의 아이러니(1983) → 품질 게이트 · HITL · 결과물 책임제"],
       desc:"AI가 만든 결과물을 사람이 다시 검수·수정하는 새 노동이에요. ① 봇시팅(Bot Sitting)은 에이전트가 멈추거나 이상하게 답하지 않나 지켜보며 주 3시간 이상을 쓴 직원이 31.6%, 관리자는 40.7%예요. ② AI 워크슬롭(AI Workslop)은 AI가 그럴듯하지만 실제론 쓸 수 없는 결과물로, 받은 것의 40%가 워크슬롭이라는 조사도 있고 1건 검증에 2시간, 월 $186 손실로 이어져요. ③ 자동화의 아이러니(1983, 반다바시·체사브라우)는 자동화가 예외를 줄이지 않고 더 복잡한 예외를 만든다는 법칙이에요. 대응 3축은 품질 게이트(자동 검증 통과한 것만) · HITL(사람 검토 지점) · 결과물 책임제예요.",
@@ -1027,7 +1027,7 @@ const INITIAL = {
       topics:[{n:461,label:"#461★ 뉴로모픽 칩과 뉴로모픽 컴퓨팅"},{n:117,label:"#117 AI 반도체 · AIDC"},{n:56,label:"#56 온디바이스 · 엣지 AI"}] },
 
     /* ===== #462★ Data-Centric vs Model-Centric AI — ai1(데이터 준비)·ai2(학습) 위 빈 띠(배너 위) ===== */
-    { id:"dc462", layout:"top", tsize:15, label:"DC-AI", x:1300, y:2110, r:30, color:"#10B981",
+    { id:"dc462", layout:"top", tsize:15, label:"데이터 중심", x:1300, y:2110, r:46, color:"#10B981",
       title:"#462★ Data-Centric AI", cat:"Data-Centric AI — Model-Centric vs Data-Centric",
       sub:["Model-Centric: 하이퍼파라미터 튜닝", "Data-Centric: 품질·라벨·증강·DVC"],
       desc:"AI 성능을 모델이 아니라 데이터에서 올리는 관점이에요. Model-Centric AI는 데이터를 고정한 채 하이퍼파라미터·아키텍처를 튜닝해요. Data-Centric AI(Andrew Ng)는 모델은 고정하고 데이터 품질·라벨 일관성(Label Consistency)·데이터 증강(Data Augmentation)으로 성능을 올려요. 라벨 노이즈는 Confident Learning으로 찾고, 데이터 버전 관리(DVC)로 데이터셋을 코드처럼 추적하며, 오류 분석·피드백 루프를 돌려요. 품질·라벨·DVC → #139 Q-R-A · #79 모델 붕괴 · #270 관측가능성으로 이어져요.",
@@ -1061,7 +1061,7 @@ const INITIAL = {
       desc:"라벨 없이 데이터 구조를 찾는 비지도학습 대표 알고리즘이에요. ① K-means(#286)는 K개 중심(centroid)을 반복 갱신하며 거리 최소로 묶는 군집 — K(군집 수)를 키우면 과적합, 줄이면 과소적합이에요. ② DBSCAN(#286)은 밀도 기반 군집으로 반경 ε(eps)과 최소 점 수 MinPts로 군집을 만들고 노이즈·비구형 군집을 잡아요 — ε을 작게 하면 과적합이에요. ③ PCA(#281)는 분산이 가장 큰 주성분(고유벡터) 축으로 차원을 줄여 과적합·노이즈를 줄여요(분산 보존 최대화 · 표준화 후 적용).",
       chips:["K-means — K개 중심(centroid) 반복 갱신 · K 과다→과적합","DBSCAN — 밀도 기반 · ε(eps)·MinPts · 노이즈·비구형","PCA(#281) — 주성분(고유벡터)·분산 최대 축 · 차원 축소","K/ε 조정 · 차원 축소로 분산↓","t-SNE · Apriori · FP-Growth"],
       topics:[{n:286,label:"#286 K-means · DBSCAN"},{n:281,label:"#281 PCA"},{n:375,label:"#375 과적합·과소적합"}] },
-    { id:"ml-rl-alg", layout:"top", tsize:15, label:"Q·PPO", x:250, y:3100, r:38, color:"#7C3AED",
+    { id:"ml-rl-alg", layout:"top", tsize:15, label:"Q-L·PPO", x:250, y:3100, r:38, color:"#7C3AED",
       title:"#374 Q-Learning·DQN·PPO·RLHF", cat:"ML 강화학습 ① · 가치기반 · 정책경사 · 정렬",
       sub:["Q-Learning · DQN · PPO · RLHF","탐험/활용 · 정규화"],
       desc:"에이전트가 보상을 최대화하는 행동 정책을 시행착오로 학습하는 강화학습 대표 알고리즘이에요. ① Q-Learning은 상태-행동 가치 Q(s,a)를 벨만 방정식으로 갱신하고, DQN은 Q-Learning에 심층 신경망(경험 리플레이·타깃 네트워크)을 붙여요. ② PPO는 정책경사(Policy Gradient) 계열로, 정책이 한 번에 너무 안 바뀌게 클립(Clip)해 안정적으로 학습하고 RLHF·DPO 정렬에도 쓰여요. 훈련이 불안정하므로 탐험/활용(ε-greedy) 비율과 정규화·보상 설계로 과적합을 막아요.",
@@ -1081,7 +1081,7 @@ const INITIAL = {
       desc:"CI/CD 빌드 파이프라인이 산출물을 만드는 단계예요. SolarWinds형 빌드 공격을 막기 위해 #86 SLSA 3단계(출·호·격)로 빌드 공정의 무결성을 등급화해 증명해요. L1 빌드 문서화·출처(Provenance) 생성 → L2 호스팅 빌드 서비스·서명된 출처(Signed Provenance) → L3 격리된 일회성 빌드 환경.",
       chips:["CI/CD 빌드 파이프라인","SLSA (출·호·격)","L1 출처(Provenance) 생성","L2 호스팅 빌드·서명된 출처","L3 격리된 일회성 빌드","SolarWinds형 빌드 공격 차단"],
       topics:[{n:86,label:"#86 소프트웨어 공급망 보안 & SLSA"},{n:193,label:"#193 CI/CD"},{n:7,label:"#7 DevSecOps & Shift-Left 보안"}] },
-    { id:"sc-arti", layout:"top", tsize:15, label:"아티", x:-815, y:1215, r:34, color:"#0369A1",
+    { id:"sc-arti", layout:"top", tsize:15, label:"아티팩트", x:-815, y:1215, r:38, color:"#0369A1",
       title:"③ 아티팩트 (Artifact · 아 · #14/#86)", cat:"SW 공급망 보안 ③ · 아티팩트 (Artifact) · SBOM + SLSA + VEX",
       sub:["SBOM(재료 목록) + SLSA(공정 증명)","· VEX"],
       desc:"빌드가 끝난 산출물(이미지·패키지)의 구성을 증명하는 단계예요. #14 SBOM(Software Bill of Materials, 자재명세서)으로 구성요소·의존성을 목록화(재료)하고, #86 SLSA Provenance(공정 증명)로 누가 어떤 빌드로 만들었는지 증명해요. VEX(Vulnerability Exploitability eXchange)로 해당 취약점이 실제 악용 가능한지(not affected 등) 미리 알려 스캐너 노이즈를 줄여요. cosign·in-toto 서명·검증도 여기에 붙어요.",
@@ -1184,7 +1184,7 @@ const INITIAL = {
     { id:"e-ai2-sup", from:"ai2", to:"ml-sup", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"학습→지도", bend:-130, lx:0, ly:-30 },
     { id:"e-ai2-unsup", from:"ai2", to:"ml-unsup", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"학습→비지도", bend:-65, lx:0, ly:-70 },
     { id:"e-ai2-rl", from:"ai2", to:"ml-rl", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"학습→강화", bend:-110, lx:-40, ly:-20 },
-    { id:"e-ai2-over", from:"ai2", to:"ml-over", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"학습→과적합", bend:-25, lx:-20, ly:70 },
+    { id:"e-ai2-over", from:"ai2", to:"ml-over", color:"#059669", width:3.5, dash:[8,6], arrows:"end", label:"학습→과적합", bend:-25, lx:-34, ly:70 },
 
     /* ===== 🛡️ 보안 7계층 대륙 연결: SOC(#357) → 인프라 · ZT(#21) → 서비스 ===== */
     { id:"e-4-sec7", from:"4", to:"sec7-infra", color:"#B91C1C", width:4, dash:[9,7], arrows:"end", label:"관제→인프라", bend:0, lx:0, ly:-20 },
@@ -1671,7 +1671,8 @@ function nodeSVG(n) {
     s += '<line x1="' + f1(n.x - n.r * 0.6) + '" y1="' + (n.y - 4) + '" x2="' + f1(n.x + n.r * 0.6) + '" y2="' + (n.y - 4) + '" stroke="#64748B" stroke-width="2.2"/>';
   } else if (lay === 'branch') {
     s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="#111827" stroke="#64748B" stroke-width="2.4" stroke-dasharray="5 4"/>';
-    s += '<text x="' + n.x + '" y="' + f1(n.y + n.r * 0.34) + '" font-size="' + Math.round(n.r * 0.95) + '" font-weight="800" fill="#CBD5E1" text-anchor="middle">' + esc(n.label || '+') + '</text>';
+    const bfs = labelFontSize(n);
+    s += '<text x="' + n.x + '" y="' + f1(n.y + bfs * 0.36) + '" font-size="' + f1(bfs) + '" font-weight="800" fill="#CBD5E1" text-anchor="middle">' + esc(n.label || '+') + '</text>';
   } else {
     s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="#111827" stroke="' + st + '" stroke-width="2.8"/>';
     if (n.label !== '') {
