@@ -1317,6 +1317,49 @@ const INITIAL = {
       desc:"저우선순위 태스크(L)가 공유 자원(뮤텍스)을 점유한 사이 중간 우선순위 태스크(M)가 선점해 고우선순위 태스크(H)가 오히려 오래 기다리는 실시간 스케줄링 역전 현상이에요. 해결책은 PIP(우선순위 상속 — H가 기다리면 L에게 H의 우선순위를 잠깐 빌려줌) vs PCP(우선순위 천장·올림) + PCE·우선순위 부스트예요. 1997년 Mars Pathfinder(VxWorks)에서 버스 뮤텍스에 우선순위 상속을 적용해 워치독 리셋을 해결한 것이 대표 사례예요.",
       chips:["3태스크: 고우선 H · 중우선 M · 저우선 L + 공유 뮤텍스","무한 역전(Unbounded): M이 계속 L을 선점","해결: PIP(우선순위 상속) vs PCP(우선순위 천장·올림)","사례: Mars Pathfinder (1997, VxWorks)","#481★ 우선순위 역전 · 상속"],
       topics:[{n:481,label:"#481★ 우선순위 역전 · 상속"},{n:363,label:"#363 CPU 스케줄링"}] },
+    /* ===== 12·22편(네트워크 ①·②) 신규 7토픽 #484★~#486★·#505★~#508★ — 슬라이딩 윈도우·ARQ·TCP 혼잡제어·IoT 프로토콜·소켓 통신·VPN·CDN·OSI 7계층 ===== */
+    { id:"net-osi7", layout:"top", tsize:14, label:"OSI 7계층", x:2220, y:1760, r:44, color:"#2563EB",
+      title:"#508★ OSI 7계층 (ISO 7498)", cat:"🌐 네트워크 대륙 확장 · 22편 ② OSI 7계층 (ISO 7498)",
+      sub:["PDU(비트·프레임·패킷·세그먼트) · 캡슐화"],
+      desc:"통신 기능을 7개 계층으로 나눠 계층 간 표준 인터페이스로 연결하는 ISO 7498 통신 참조 모델이에요. 아래 계층이 위 계층에 서비스를 제공하고, 송신 측은 각 계층에서 헤더·트레일러를 붙이는 캡슐화로 PDU(비트 → 프레임 → 패킷 → 세그먼트 → 메시지)를 만들며 수신 측은 역캡슐화로 제거해요. 7계층은 물·데·네·전·세·표·응이고, 대표 장비·프로토콜은 허브·리피터(물리), 스위치·이더넷(데이터링크), 라우터·IP(네트워크), TCP·UDP(전송), 세션·TLS(세션·표현), HTTP·DNS(응용)예요. 실무에서는 TCP/IP 4계층 모델로 단순화해 대응시켜요.",
+      chips:["7계층: 물·데·네·전·세·표·응","PDU(비트→프레임→패킷→세그먼트→메시지)","캡슐화(송신 헤더 추가) ↔ 역캡슐화(수신 제거)","하위 계층이 상위 계층에 서비스 제공 (계층 독립성)","OSI 7계층(ISO 7498) vs TCP/IP 4계층","#508★ OSI 7계층 (ISO 7498)"],
+      topics:[{n:508,label:"#508★ OSI 7계층 (ISO 7498)"},{n:68,label:"#68 SDN/NFV"},{n:165,label:"#165 QoS"}] },
+    { id:"net-arq", layout:"top", tsize:14, label:"슬라이딩 윈도우·ARQ", x:2950, y:1540, r:54, color:"#4F46E5",
+      title:"#484★ 슬라이딩 윈도우 · 오류제어(ARQ)", cat:"🌐 네트워크 대륙 확장 · 12편 ① 슬라이딩 윈도우 · 오류제어(ARQ)",
+      sub:["Stop-and-Wait · GBN · SR · 흐름/오류 제어"],
+      desc:"송·수신 윈도우를 밀어 가며 ACK 없이도 여러 프레임을 연속 전송하고, CRC·체크섬·ACK·타임아웃 재전송으로 손실·오류 프레임을 복구하는 데이터링크 흐름제어·오류제어 기법이에요. Stop-and-Wait(1개씩 보내고 매번 ACK·활용률 낮음) → Go-Back-N(누적 ACK, 오류 시 이후 프레임 전부 재전송, SWS 2^n−1) → Selective Repeat(개별 ACK·NAK, 오류 프레임만 재전송, 2^(n−1)) 순으로 발전했어요. 링크 활용률은 N/(1+2a)이고, 전송계층 TCP의 흐름제어(rwnd)와 Wi-Fi MAC·위성 HARQ가 같은 윈도우 원리를 써요.",
+      chips:["Stop-and-Wait → Go-Back-N(GBN) → Selective Repeat(SR)","윈도우 크기: GBN 2^n−1 vs SR 2^(n−1)","누적 ACK(GBN) vs 개별 ACK·NAK(SR)","흐름제어(수신 과부하 방지) vs 오류제어(손실 복구·ARQ)","CRC·체크섬 · 타임아웃 · Piggybacking","#484★ 슬라이딩 윈도우와 오류제어 (ARQ)"],
+      topics:[{n:484,label:"#484★ 슬라이딩 윈도우와 오류제어 (ARQ)"},{n:166,label:"#166 Wi-Fi 7"},{n:129,label:"#129 LEO·NTN"}] },
+    { id:"net-cong", layout:"top", tsize:14, label:"TCP 혼잡제어", x:3350, y:1540, r:46, color:"#7C3AED",
+      title:"#486★ TCP 혼잡제어", cat:"🌐 네트워크 대륙 확장 · 12편 ① TCP 혼잡제어",
+      sub:["rwnd vs cwnd · Slow Start · Reno/Cubic/BBR"],
+      desc:"수신자 흐름제어(rwnd)와 별개로 네트워크 혼잡을 판단해 혼잡 윈도우(cwnd)를 AIMD로 조절하며 Slow Start·Congestion Avoidance·Fast Retransmit·Fast Recovery로 전송률을 조절하는 TCP 혼잡제어 기법이에요. 전송 창 = min(rwnd, cwnd)이고, Slow Start에서 RTT마다 cwnd를 2배(지수)로 늘려 ssthresh에 도달하면 Congestion Avoidance에서 RTT마다 1 MSS(선형)씩 늘려요. 3-Dup ACK면 Fast Retransmit·Fast Recovery(TCP Reno), 타임아웃이면 cwnd 1로 리셋해요. 리눅스 기본 CUBIC, 모델 기반 BBR(병목 대역폭·RTT 추정)과 HTTP/3 QUIC의 혼잡제어로 이어져요.",
+      chips:["rwnd(수신자 흐름제어) vs cwnd(네트워크 혼잡제어)","전송 창 = min(rwnd, cwnd)","Slow Start(지수 ↑) → Congestion Avoidance(AIMD 선형 ↑)","3-Dup ACK → Fast Retransmit · Fast Recovery","Reno · CUBIC(리눅스 기본) · BBR(모델 기반)","#486★ TCP 혼잡제어"],
+      topics:[{n:486,label:"#486★ TCP 혼잡제어"},{n:165,label:"#165 QoS"},{n:178,label:"#178 큐잉"}] },
+    { id:"net-socket", layout:"top", tsize:14, label:"소켓 통신", x:3350, y:1840, r:42, color:"#0EA5E9",
+      title:"#505★ 소켓 통신 (Socket)", cat:"🌐 네트워크 대륙 확장 · 22편 ② 소켓 통신 (Socket)",
+      sub:["5-tuple · TCP/UDP · select/epoll · WebSocket"],
+      desc:"응용 프로그램이 운영체제의 전송 계층과 통신할 수 있도록 제공하는 API 인터페이스로, IP 주소·포트·프로토콜로 식별되는 종단점(5-tuple: 프로토콜·src IP·src Port·dst IP·dst Port)이에요. 흐름은 socket() → bind() → listen() → accept()(서버) / connect()(클라이언트) → send()·recv() → close()이고, TCP는 스트림(SOCK_STREAM), UDP는 데이터그램(SOCK_DGRAM)이에요. 다중 입출력은 select·poll·epoll(I/O 멀티플렉싱, epoll이 대규모 FD에 유리)이고, 비동기·실시간 통신은 io_uring·WebSocket·HTTP/2로 확장해요.",
+      chips:["식별: 5-tuple (프로토콜·src IP·src Port·dst IP·dst Port)","TCP socket()→bind()→listen()→accept() / UDP sendto()","SOCK_STREAM(TCP) vs SOCK_DGRAM(UDP)","I/O 멀티플렉싱: select → poll → epoll (대규모 FD)","확장: io_uring · WebSocket · HTTP/2","#505★ 소켓 통신 (Socket)"],
+      topics:[{n:505,label:"#505★ 소켓 통신 (Socket)"},{n:68,label:"#68 SDN/NFV"},{n:165,label:"#165 QoS"}] },
+    { id:"net-iotproto", layout:"top", tsize:14, label:"MQTT·CoAP", x:2950, y:1840, r:44, color:"#0D9488",
+      title:"#485★ IoT 프로토콜 (MQTT·CoAP)", cat:"🌐 네트워크 대륙 확장 · 12편 ① IoT 프로토콜 (MQTT·CoAP)",
+      sub:["TCP Pub/Sub(QoS 0/1/2) vs UDP REST(Con/Non)"],
+      desc:"저전력·저대역폭 IoT 장치의 메시지 전송과 장치 관리를 위해 경량으로 만든 응용 계층 프로토콜이에요. MQTT는 TCP(1883/8883) 위에서 브로커(Broker)를 거쳐 발행·구독(Pub/Sub)하는 토픽 기반 구조로 QoS 0(최대 1번)·1(최소 1번)·2(정확히 1번), LWT·Retain·세션 유지를 제공해요. CoAP은 UDP(5683/5684) 위에서 GET·POST·PUT·DELETE REST 요청·응답을 하며 4바이트 헤더, CON(확인)·NON(비확인)·Observe(자원 구독)·Block-wise 전송에 DTLS·OSCORE 보안을 써요. LwM2M은 CoAP 위의 장치 관리 표준이고 AMQP는 신뢰성 메시징에 써요.",
+      chips:["MQTT = TCP·Pub/Sub·브로커·Topic·QoS 0/1/2","CoAP = UDP·REST(GET/POST/PUT/DELETE)·4바이트 헤더","CoAP CON(확인)·NON(비확인)·Observe·Block-wise","보안: TLS(8883) vs DTLS·OSCORE(5684)","LwM2M(부트스트랩·등록·관리) · AMQP","#485★ IoT 프로토콜 (MQTT·CoAP)"],
+      topics:[{n:485,label:"#485★ IoT 프로토콜 (MQTT·CoAP)"},{n:173,label:"#173 OPC UA (IEC 62541)"},{n:56,label:"#56 온디바이스 · 엣지 AI"}] },
+    { id:"net-vpn", layout:"top", tsize:14, label:"VPN 가상사설망", x:2950, y:2100, r:48, color:"#0369A1",
+      title:"#506★ VPN (가상사설망)", cat:"🌐 네트워크 대륙 확장 · 22편 ② VPN (가상사설망)",
+      sub:["IPsec(AH·ESP·IKE) · SSL · WireGuard · ZTNA"],
+      desc:"공용 인터넷 위에 암호화된 터널을 만들어 사설망처럼 안전하게 통신하는 기술이에요. 3대 방식은 사이트-투-사이트 VPN(IPsec), 원격 접속 VPN(SSL/TLS), 그리고 클라우드·제로 트러스트로 진화한 ZTNA예요. IPsec은 인증 헤더(AH, 무결성)와 ESP(암호화+무결성), 키 교환·협상은 IKE/IPsec-SA로 하고, 전송 모드(호스트 간) vs 터널 모드(게이트웨이 간)로 나뉘어요. 최신은 커널 내장·간단한 키 교환의 WireGuard, TLS 기반의 SSL VPN, 접근을 사용자·장치 단위로 검증하는 SDP 기반 ZTNA로 이동해요.",
+      chips:["공용 인터넷에 암호화 터널 → 사설망처럼","IPsec: AH(인증) · ESP(암호화) · IKE(키 교환)","전송 모드(호스트) vs 터널 모드(사이트 간 게이트웨이)","SSL/TLS VPN vs WireGuard (간단·고속·커널 내장)","진화: VPN → ZTNA (제로 트러스트·SDP·지속 검증)","#506★ VPN (가상사설망)"],
+      topics:[{n:506,label:"#506★ VPN (가상사설망)"},{n:21,label:"#21 제로 트러스트"},{n:35,label:"#35 N2SF (국가 망 보안체계)"}] },
+    { id:"net-cdn", layout:"top", tsize:14, label:"CDN 성능 최적화", x:3350, y:2100, r:48, color:"#0891B2",
+      title:"#507★ CDN과 네트워크 성능", cat:"🌐 네트워크 대륙 확장 · 22편 ② CDN과 네트워크 성능",
+      sub:["PoP 엣지 · GSLB · Anycast · TTL/Purge · WAF"],
+      desc:"사용자와 가까운 PoP(Point of Presence) 엣지 서버에 콘텐츠를 캐싱해 지연·대역폭을 줄이는 콘텐츠 전송 네트워크(CDN)와 성능·보안 최적화 기법이에요. 캐시 히트율·TTL·Purge/Invalidation으로 콘텐츠를 갱신하고, GSLB(DNS 기반 지리·지연 라우팅)과 Anycast(동일 IP를 여러 PoP에 공지, BGP 최단 경로로 접속)로 사용자를 가까운 엣지로 보내요. 오리진 쉴드·동적 압축·HTTP/3(QUIC)·TLS 종단 오프로드·이미지 최적화로 성능을 높이고, WAF·DDoS 방어·봇 차단을 엣지에 얹어 보안·가용성까지 개선해요.",
+      chips:["엣지 PoP 캐시 → 지연↓·오리진 부하↓·가용성↑","캐시 갱신: TTL · Purge/Invalidate · 오리진 쉴드","트래픽 라우팅: GSLB(지리·지연) · Anycast(BGP 최단)","성능: HTTP/3(QUIC)·TLS 오프로드·압축·이미지 최적화","보안: WAF·DDoS 방어·봇 차단을 엣지에서","#507★ CDN과 네트워크 성능"],
+      topics:[{n:507,label:"#507★ CDN과 네트워크 성능"},{n:165,label:"#165 QoS"},{n:68,label:"#68 SDN/NFV"}] },
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"전과목 출발", bend:0, lx:-50, ly:0 },
@@ -1510,6 +1553,14 @@ const INITIAL = {
     { id:"e-syscall-ctxswitch", from:"caos-syscall", to:"caos-ctxswitch", color:"#5B21B6", width:4, dash:[9, 7], arrows:"end", label:"스케줄링·전환 비용", bend:0, lx:0, ly:-60 },
     { id:"e-cpusched-banker", from:"cpu-sched", to:"caos-banker", color:"#D97706", width:4, dash:[9, 7], arrows:"end", label:"교착상태 회피", bend:-104, lx:0, ly:10 },
     { id:"e-banker-prioinv", from:"caos-banker", to:"caos-prioinv", color:"#BE123C", width:4, dash:[9, 7], arrows:"end", label:"실시간 동기화 문제", bend:0, lx:0, ly:0 },
+    /* ===== 12·22편(네트워크 ①·②) 신규 연결선 7개 (전부 알약형 연결 이유 라벨) ===== */
+    { id:"e-net2-osi7", from:"net2", to:"net-osi7", color:"#2563EB", width:4, dash:[9, 7], arrows:"end", label:"통신 참조 모델", bend:-56, lx:0, ly:0 },
+    { id:"e-osi7-arq", from:"net-osi7", to:"net-arq", color:"#4F46E5", width:4, dash:[9, 7], arrows:"end", label:"L2·L4 신뢰 전송", bend:-32, lx:10, ly:-10 },
+    { id:"e-arq-cong", from:"net-arq", to:"net-cong", color:"#7C3AED", width:4, dash:[9, 7], arrows:"end", label:"네트워크 혼잡 회피", bend:0, lx:0, ly:0 },
+    { id:"e-cong-socket", from:"net-cong", to:"net-socket", color:"#0EA5E9", width:4, dash:[9, 7], arrows:"end", label:"응용-전송 인터페이스", bend:0, lx:0, ly:0 },
+    { id:"e-socket-iot", from:"net-socket", to:"net-iotproto", color:"#0D9488", width:4, dash:[9, 7], arrows:"end", label:"경량 IoT 메시징", bend:0, lx:0, ly:0 },
+    { id:"e-osi7-vpn", from:"net-osi7", to:"net-vpn", color:"#0369A1", width:4, dash:[9, 7], arrows:"end", label:"암호화 터널링", bend:-20, lx:0, ly:20 },
+    { id:"e-vpn-cdn", from:"net-vpn", to:"net-cdn", color:"#0891B2", width:4, dash:[9, 7], arrows:"end", label:"엣지 캐싱·가속", bend:0, lx:0, ly:0 },
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -1540,7 +1591,7 @@ const GROUPS = {
   /* ── 상단 대륙 칩 (대륙 단위 묶음) ── */
   ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua','rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459','dc462','ml-tree','ml-ens','ml-svm','ml-unsup-alg','ml-rl-alg'],
   caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366','neuro461','mem-tlb','mem-cache','mem-mesi','mem-fault','mem-thrash','cpu-sched','caos-dpu','caos-tia942','caos-ciscrisc','caos-dma','caos-syscall','caos-ctxswitch','caos-banker','caos-prioinv'],
-  net: ['net1','net2','net3','net4'],
+  net: ['net1','net2','net3','net4','net-osi7','net-arq','net-cong','net-socket','net-iotproto','net-vpn','net-cdn'],
   sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam','sc-src','sc-build','sc-arti','sc-deploy','sw-test','sw-deploy','sw-flag','sw-release','sw-msa','sw-contract','sw-qaqc','sw-safety','sw-drgd'],
   sec: ['4','5','6','aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','sec7-infra','sec7-svc','n2sf','pet','robot453','zt-svid','zt-obo'],
   cloud: ['sov-data','sov-ai','sov-oss','sov-multi','cloudnative','cloudsec','sc-src','sc-build','sc-arti','sc-deploy'],
@@ -1592,7 +1643,9 @@ const FEATURES = [
   { name:'DB 8편 ② #470★ 데이터 메시 · #474★ 데이터 거버넌스(DAMA-DMBOK2)', ids:['db-mesh','db-dmbok'] },
   { name:'CA/OS 10편 ① #476★ DPU(네·스·보·가 오프로드) · #477★ TIA-942(Rated 1~4)', ids:['caos-dpu','caos-tia942'] },
   { name:'CA/OS 11편 ② #479★ CISC vs RISC · #478★ DMA · #482★ 시스템 콜 · #483★ 문맥교환', ids:['caos-ciscrisc','caos-dma','caos-syscall','caos-ctxswitch'] },
-  { name:'CA/OS 11편 ② #480★ 은행가 알고리즘 · #481★ 우선순위 역전 · 상속', ids:['caos-banker','caos-prioinv'] }
+  { name:'CA/OS 11편 ② #480★ 은행가 알고리즘 · #481★ 우선순위 역전 · 상속', ids:['caos-banker','caos-prioinv'] },
+  { name:'네트워크 12편 ① #484★ 슬라이딩 윈도우·오류제어(ARQ) · #486★ TCP 혼잡제어 · #485★ IoT 프로토콜(MQTT·CoAP)', ids:['net-arq','net-cong','net-iotproto'] },
+  { name:'네트워크 22편 ② #508★ OSI 7계층 · #505★ 소켓 통신 · #506★ VPN · #507★ CDN', ids:['net-osi7','net-socket','net-vpn','net-cdn'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10','br7'];
@@ -1857,7 +1910,8 @@ const EMPHASIS_EDGES = new Set([
   'e-swqa-test', 'e-pmdeploy-deploy', 'e-deploy-flag', 'e-flag-release',
   'e-swarch-msa', 'e-swtest-contract', 'e-swqa-qaqc', 'e-swqa-safety', 'e-swdevops-drgd',
   'e-dbdesign-model4', 'e-model4-crud', 'e-dbtx-imdb', 'e-dbdist-dwolap', 'e-dwolap-mesh', 'e-mesh-dmbok',
-  'e-9-dpu', 'e-aidc-tia942', 'e-dpu-ciscrisc', 'e-8-dma', 'e-dma-syscall', 'e-syscall-ctxswitch', 'e-cpusched-banker', 'e-banker-prioinv'
+  'e-9-dpu', 'e-aidc-tia942', 'e-dpu-ciscrisc', 'e-8-dma', 'e-dma-syscall', 'e-syscall-ctxswitch', 'e-cpusched-banker', 'e-banker-prioinv',
+  'e-net2-osi7', 'e-osi7-arq', 'e-arq-cong', 'e-cong-socket', 'e-socket-iot', 'e-osi7-vpn', 'e-vpn-cdn'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
