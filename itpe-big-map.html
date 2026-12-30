@@ -961,6 +961,78 @@ const INITIAL = {
       desc:"여러 서버와 AI 데이터까지 넓히는 단계예요. 분산 DB 6대 투명성(#268), 파티셔닝·샤딩(#273), 오픈소스 DBMS 전환(#272), 데이터 레이크·스웜프·Lakehouse(#269), DQM·관측 5대 축(#270), Vector DB·ANN(#60 HNSW·IVF·PQ) · 하이브리드 검색(#300) · RAG(#18) · GraphRAG(#27)가 핵심이에요.",
       chips:["분산 DB 6대 투명성(#268)","파티셔닝·샤딩(#273)","오픈소스 DBMS 전환(#272)","데이터 레이크·스웜프·Lakehouse(#269)","DQM·관측 5대 축(#270)","Vector DB·ANN(#60 HNSW·IVF·PQ)","하이브리드 검색(#300)","RAG(#18)","GraphRAG(#27)"],
       topics:[{n:268,label:"#268 분산 데이터베이스 · 투명성"},{n:273,label:"#273 DB 분할 · 파티셔닝 · 샤딩"},{n:272,label:"#272 오픈소스 DBMS 전환"},{n:269,label:"#269 데이터 레이크 · 스웜프"},{n:270,label:"#270 데이터 품질관리 · 관측가능성"},{n:60,label:"#60 Vector DB · ANN"},{n:300,label:"#300 하이브리드 검색"},{n:18,label:"#18 RAG"},{n:27,label:"#27 GraphRAG"}] },
+
+    /* ===== 🧠 LLM 4덩어리 ① RAG 진화 4단 — ai6(평가)에서 진입: RAG → GRAG → 교정 → 에이R ===== */
+    { id:"rag18", layout:"top", tsize:17, label:"RAG", x:2430, y:700, r:42, color:"#8B5CF6",
+      title:"#18 RAG · #118 리랭커", cat:"① RAG 진화 1단 — 기본 RAG + 리랭킹",
+      sub:["하이브리드 검색(BM25+벡터) · 쿼리 재작성", "Bi-Encoder → Cross-Encoder 리랭킹(#118)"],
+      desc:"#18 RAG(Retrieval-Augmented Generation)의 기본형이에요. 질문을 그대로 검색하지 않고 쿼리 재작성(Query Rewriting)으로 다듬고, BM25(키워드)와 벡터 검색(의미)을 합치는 하이브리드 검색(RRF·가중 결합)으로 후보를 찾아요. 1차 검색은 빠른 Bi-Encoder로 넓게, 2차는 질의·문서를 함께 보는 Cross-Encoder 리랭커(#118)로 정밀 재정렬해요. 검색 결과를 프롬프트에 넣어 LLM이 근거 기반 답을 생성하고 RAGAS로 평가해요. 다음 단계는 관계를 구조로 담는 #27 GraphRAG → #131 자기교정 RAG → #327 에이전틱 RAG로 이어져요.",
+      chips:["하이브리드 검색(BM25 + 벡터·ANN)","쿼리 재작성(Query Rewriting)","Bi-Encoder(1차) → Cross-Encoder(#118 리랭커, 2차)","RRF 결합 · Recall@K · MRR · nDCG","근거 기반 생성 · 환각 억제 · RAGAS"],
+      topics:[{n:18,label:"#18 RAG"},{n:118,label:"#118 리랭커"},{n:300,label:"#300 하이브리드 검색"},{n:60,label:"#60 Vector DB·ANN"}] },
+    { id:"grag27", layout:"top", tsize:18, label:"GRAG", x:2760, y:700, r:42, color:"#8B5CF6",
+      title:"#27 GraphRAG", cat:"① RAG 진화 2단 — 그래프 RAG",
+      sub:["Microsoft(2024) · #126 KG · #397 온톨로지", "Leiden 커뮤니티 탐지 · 로컬/글로벌 검색"],
+      desc:"Microsoft Research(2024)가 제안한 GraphRAG는 문서에서 LLM으로 엔티티·관계·주장을 뽑아 #126 지식그래프(KG)를 만들고, #397 온톨로지로 타입·관계를 정의해요. Leiden 알고리즘으로 커뮤니티를 계층적으로 탐지하고 각 커뮤니티 요약을 미리 만들어 둬요. 로컬 검색은 특정 엔티티 주변을 커뮤니티·관계로 따라가고, 글로벌 검색은 커뮤니티 요약을 Map-Reduce로 합쳐 '전체 문서가 말하는 큰 주제'에 답해요. 벡터 유사도만으로 못 잡는 멀티홉 관계·전역 질문에 강해요.",
+      chips:["Microsoft(2024)","#126 지식그래프(KG) · #397 온톨로지","Leiden 커뮤니티 탐지(계층)","로컬 검색(엔티티 중심) · 글로벌 검색(커뮤니티 요약 Map-Reduce)","엔티티·관계 추출 → 그래프 인덱스"],
+      topics:[{n:27,label:"#27 GraphRAG"},{n:126,label:"#126 지식 그래프"},{n:397,label:"#397 온톨로지"}] },
+    { id:"crag131", layout:"top", tsize:17, label:"교정", x:3090, y:700, r:42, color:"#8B5CF6",
+      title:"#131 자기교정 RAG", cat:"① RAG 진화 3단 — 자기교정 RAG",
+      sub:["Adaptive(검색 전) · CRAG(검색 후·웹 폴백)", "Self-RAG(성찰 토큰 Retrieve·ISREL·ISSUP·ISUSE)"],
+      desc:"검색이 틀렸을 때 스스로 고치는 RAG 3종이에요. ① Adaptive-RAG는 질문 복잡도를 먼저 분류(검색 전)해 검색을 건너뛰거나 1회·멀티홉 검색을 골라요. ② CRAG(Corrective RAG)는 검색 결과를 평가자(Retriever Evaluator)가 Correct·Incorrect·Ambiguous로 채점(검색 후)해 나쁘면 웹 검색으로 폴백하고 좋으면 지식 정제(Knowledge Refinement)를 해요. ③ Self-RAG는 LLM이 성찰 토큰(Reflection Token)으로 Retrieve(검색할까)·ISREL(관련?)·ISSUP(근거 있나)·ISUSE(유용한가)를 스스로 판단해 필요할 때만 검색하고 답을 검증해요.",
+      chips:["Adaptive-RAG: 질문 복잡도 분류(검색 전) · 검색 횟수 선택","CRAG: Retriever Evaluator 평가(검색 후) · Incorrect→웹 검색 폴백 · Knowledge Refinement","Self-RAG: 성찰 토큰(Reflection Token) — Retrieve · ISREL · ISSUP · ISUSE","근거 없는 문장 억제 · 환각 감소"],
+      topics:[{n:131,label:"#131 자기교정 RAG"},{n:18,label:"#18 RAG"}] },
+    { id:"arag327", layout:"top", tsize:17, label:"에이R", x:3420, y:700, r:42, color:"#8B5CF6",
+      title:"#327 에이전틱 RAG", cat:"① RAG 진화 4단 — 에이전틱 RAG",
+      sub:["Retrieval Router · 질의 분해 · Tool Calling", "재검색 루프 · 멀티홉 추론"],
+      desc:"RAG를 고정 파이프라인이 아니라 에이전트의 도구 호출 루프로 바꾼 형태예요. Retrieval Router가 질문에 맞는 검색원(벡터·키워드·SQL·웹·API)을 고르고, 질의 분해(Query Decomposition)로 복합 질문을 하위 질문으로 나눠요. Tool Calling으로 외부 도구를 쓰고, 답이 부족하면 스스로 판단해 재검색 루프를 돌며 멀티홉 추론을 이어가요. 이 에이전트 루프가 다음 단계인 #96 MAS(멀티에이전트) → #09 MCP · #22 A2A 프로토콜로 이어져요.",
+      chips:["Retrieval Router(검색원 라우팅)","질의 분해(Query Decomposition)","Tool Calling · Function Calling","재검색 루프(ReAct · Reflexion)","멀티홉 추론 · Self-Critique"],
+      topics:[{n:327,label:"#327 에이전틱 RAG"},{n:18,label:"#18 RAG"},{n:96,label:"#96 MAS"}] },
+
+    /* ===== 🧠 LLM 4덩어리 ② 에이전트·프로토콜 2단 — 에이R → MAS → MCP·A2A (+ 5번 Agent → MAS) ===== */
+    { id:"mas96", layout:"top", tsize:18, label:"MAS", x:3090, y:1040, r:44, color:"#F43F5E",
+      title:"#96 MAS (멀티에이전트 시스템)", cat:"② 에이전트 프로토콜 1단 — 멀티에이전트",
+      sub:["오케스트레이터-워커 · 계층형 · 피어형", "토론(Debate)형 · 블랙보드/공유 메모리"],
+      desc:"하나의 LLM이 아니라 여러 에이전트가 역할을 나눠 협업하는 구조예요. 오케스트레이터-워커(지휘자 1 + 작업자 N) · 계층형(상위·하위 감독) · 피어형(동등한 에이전트가 직접 통신) · 토론(Debate)형(서로 반박·합의로 정확도↑) · 블랙보드/공유 메모리(공용 작업 공간에 중간 결과 공유) 패턴이 있어요. 에이전트 간 호출의 표준이 #09 MCP(도구 연결)와 #22 A2A(에이전트 간 협업)예요.",
+      chips:["오케스트레이터-워커(Orchestrator-Worker)","계층형(Hierarchical) · 피어형(Peer-to-Peer)","토론(Debate)형 · 블랙보드/공유 메모리","역할 분담 · 위임 · 합의","#09 MCP · #22 A2A로 표준화"],
+      topics:[{n:96,label:"#96 MAS (멀티에이전트)"},{n:22,label:"#22 A2A"},{n:9,label:"#09 MCP"}] },
+    { id:"mcp09", layout:"top", tsize:17, label:"MCP", x:3420, y:1040, r:44, color:"#F43F5E",
+      title:"#09 MCP · #22 A2A", cat:"② 에이전트 프로토콜 2단 — 상호운용",
+      sub:["MCP(호스트-클라이언트-서버 · JSON-RPC 2.0)", "A2A(에이전트 카드 · 태스크/아티팩트)", "Agentic AI Foundation 2025.12 · v1.0 2026.3"],
+      desc:"에이전트가 도구·모델·다른 에이전트와 말을 맞추는 표준 프로토콜이에요. ① #09 MCP(Model Context Protocol)는 호스트-클라이언트-서버 구조로 LLM이 데이터·도구(Tool)·프롬프트에 접근하는 방법을 JSON-RPC 2.0으로 통일해요. 2025.12 Agentic AI Foundation으로 거버넌스가 넘어가고 표준이 됐어요. ② #22 A2A(Agent2Agent)는 에이전트 카드(Agent Card)로 능력을 광고하고 태스크/아티팩트로 작업을 위임·주고받는 에이전트 간 통신 규약이에요. 2026.3 v1.0으로 정식 발표됐어요. MCP=에이전트↔도구, A2A=에이전트↔에이전트로 짝을 이뤄요.",
+      chips:["MCP: 호스트-클라이언트-서버 · JSON-RPC 2.0","Agentic AI Foundation 2025.12 (MCP 표준화)","A2A: 에이전트 카드(Agent Card) · 태스크/아티팩트","A2A v1.0 (2026.3)","MCP=도구 연결 · A2A=에이전트 간 협업"],
+      topics:[{n:9,label:"#09 MCP"},{n:22,label:"#22 A2A"},{n:96,label:"#96 MAS"},{n:327,label:"#327 에이전틱 RAG"}] },
+
+    /* ===== 🧠 LLM 4덩어리 ③ 도메인 특화 LLM 구축 전략(#460★) — ai5(추론) 위 ===== */
+    { id:"llm460", layout:"top", tsize:17, label:"특화", x:2290, y:2000, r:42, color:"#D97706",
+      title:"#460★ 도메인 특화 LLM 구축 전략", cat:"③ 도메인 특화 LLM — CPT·SFT·정렬·증류·RAG",
+      sub:["말뭉치·토크나이저 → CPT → SFT(LoRA·QLoRA)", "DPO/RLHF → 증류·RAG → 벤치마크·가드레일"],
+      desc:"범용 모델을 도메인(산업·법률·의료)에 맞게 다시 만드는 6단계 전략이에요. ① 말뭉치·토크나이저(도메인 말뭉치 정제·도메인 토크나이저 추가) → ② CPT(Continual Pre-Training, 도메인 말뭉치로 계속 사전학습) → ③ SFT(지시·정답 쌍, LoRA·QLoRA 파라미터 효율 파인튜닝) → ④ DPO/RLHF(선호 데이터 정렬) → ⑤ 증류·RAG(작은 모델로 증류, 최신 지식은 RAG로 보완) → ⑥ 벤치마크·가드레일(도메인 평가·안전 가드레일) 순서예요. 선택 기준 — 지식·말투가 아예 다르면 CPT, 작업 형식을 가르치면 SFT, 선호·안전 정렬이면 DPO/RLHF, 지식이 자주 바뀌면 RAG가 비용·효과가 좋아요.",
+      chips:["6단계: 말뭉치·토크나이저 → CPT → SFT(LoRA·QLoRA) → DPO/RLHF → 증류·RAG → 벤치마크·가드레일","CPT(Continual Pre-Training) 도메인 계속 사전학습","SFT · LoRA · QLoRA 파라미터 효율 튜닝","DPO/RLHF 선호 정렬","RAG vs FT vs CPT 선택 기준(지식 변경 빈도·비용·데이터량)","도메인 벤치마크 · 가드레일"],
+      topics:[{n:460,label:"#460★ 도메인 특화 LLM 구축 전략"},{n:18,label:"#18 RAG"},{n:292,label:"#292 MLOps"}] },
+
+    /* ===== 🧠 LLM 4덩어리 ④ 봇시팅 · AI 워크슬롭(#459★) — ai6(평가) 오른쪽 ===== */
+    { id:"botsit459", layout:"top", tsize:17, label:"워크", x:2900, y:2345, r:42, color:"#F97316",
+      title:"#459★ 봇시팅 · AI 워크슬롭", cat:"④ AI 품질 — 사람의 업무 부담",
+      sub:["봇시팅: 주 3h+ 31.6% · 관리자 40.7%", "AI 워크슬롭: 수신 40% · 1건 2h · 월 $186", "자동화의 아이러니(1983) → 품질 게이트 · HITL · 결과물 책임제"],
+      desc:"AI가 만든 결과물을 사람이 다시 검수·수정하는 새 노동이에요. ① 봇시팅(Bot Sitting)은 에이전트가 멈추거나 이상하게 답하지 않나 지켜보며 주 3시간 이상을 쓴 직원이 31.6%, 관리자는 40.7%예요. ② AI 워크슬롭(AI Workslop)은 AI가 그럴듯하지만 실제론 쓸 수 없는 결과물로, 받은 것의 40%가 워크슬롭이라는 조사도 있고 1건 검증에 2시간, 월 $186 손실로 이어져요. ③ 자동화의 아이러니(1983, 반다바시·체사브라우)는 자동화가 예외를 줄이지 않고 더 복잡한 예외를 만든다는 법칙이에요. 대응 3축은 품질 게이트(자동 검증 통과한 것만) · HITL(사람 검토 지점) · 결과물 책임제예요.",
+      chips:["봇시팅(Bot Sitting): 주 3h+ 31.6% · 관리자 40.7%","AI 워크슬롭(AI Workslop): 수신 40% · 1건 2h · 월 $186","자동화의 아이러니(1983, 반다바시·체사브라우)","대응 3축: 품질 게이트 · HITL · 결과물 책임제","#289 혼동행렬 · LLM-as-a-Judge · RAGAS"],
+      topics:[{n:459,label:"#459★ 봇시팅 · AI 워크슬롭"},{n:187,label:"#187 AI 가드레일"},{n:289,label:"#289 혼동행렬"}] },
+
+    /* ===== #461★ 뉴로모픽 칩 (SNN · 비(非)-폰 노이만) — 9(HBM·PIM·CXL) 왼쪽 ===== */
+    { id:"neuro461", layout:"top", tsize:16, label:"뉴로모픽", x:40, y:2120, r:44, color:"#0891B2",
+      title:"#461★ 뉴로모픽 칩 (SNN · 비(非)-폰 노이만)", cat:"비(非)-폰 노이만 — 인메모리 연산 · SNN",
+      sub:["비(非)-폰 노이만 · 인메모리 연산", "SNN(스파이킹 신경망) · LIF 뉴런 · 발화 임계값", "STDP 학습 · 이벤트 기반 초저전력"],
+      desc:"폰 노이만 병목(Von Neumann Bottleneck — CPU↔메모리 사이 데이터 이동이 병목)을 피하려고 메모리 안에서 바로 계산하는 인메모리 연산(In-Memory Computing)과 뇌의 스파이크 신호를 흉내 내는 SNN(Spiking Neural Network, 스파이킹 신경망)으로 가는 비(非)-폰 노이만(Non-Von Neumann) 칩이에요. 뉴런은 LIF(Leaky Integrate-and-Fire) 모델처럼 막전위(Membrane Potential)를 모으다가 발화 임계값(Threshold)을 넘으면 스파이크를 한 번 내고 다시 줄여요. 시냅스 강도는 스파이크 시점 차이로 바뀌는 STDP(Spike-Timing-Dependent Plasticity)로 학습해요. 신호가 있을 때만 이벤트 기반(Event-driven)으로 동작해 초저전력이라 엣지·로보틱스(#56·#114)에 알맞아요. 폰 노이만 구조를 개선해 온 HBM·PIM·CXL(#117)의 다음 전환이 비(非)-폰 노이만이에요.",
+      chips:["비(非)-폰 노이만(Non-Von Neumann) · 폰 노이만 병목(Von Neumann Bottleneck) 극복","인메모리 연산(In-Memory Computing)","SNN(Spiking Neural Network, 스파이킹 신경망)","LIF 뉴런(Leaky Integrate-and-Fire) · 막전위(Membrane Potential) · 발화 임계값(Threshold)","STDP(Spike-Timing-Dependent Plasticity)","이벤트 기반(Event-driven) 초저전력 엣지·로보틱스"],
+      topics:[{n:461,label:"#461★ 뉴로모픽 칩과 뉴로모픽 컴퓨팅"},{n:117,label:"#117 AI 반도체 · AIDC"},{n:56,label:"#56 온디바이스 · 엣지 AI"}] },
+
+    /* ===== #462★ Data-Centric vs Model-Centric AI — ai1(데이터 준비)·ai2(학습) 위 빈 띠(배너 위) ===== */
+    { id:"dc462", layout:"top", tsize:15, label:"DC-AI", x:1300, y:2110, r:30, color:"#10B981",
+      title:"#462★ Data-Centric AI", cat:"Data-Centric AI — Model-Centric vs Data-Centric",
+      sub:["Model-Centric: 하이퍼파라미터 튜닝", "Data-Centric: 품질·라벨·증강·DVC"],
+      desc:"AI 성능을 모델이 아니라 데이터에서 올리는 관점이에요. Model-Centric AI는 데이터를 고정한 채 하이퍼파라미터·아키텍처를 튜닝해요. Data-Centric AI(Andrew Ng)는 모델은 고정하고 데이터 품질·라벨 일관성(Label Consistency)·데이터 증강(Data Augmentation)으로 성능을 올려요. 라벨 노이즈는 Confident Learning으로 찾고, 데이터 버전 관리(DVC)로 데이터셋을 코드처럼 추적하며, 오류 분석·피드백 루프를 돌려요. 품질·라벨·DVC → #139 Q-R-A · #79 모델 붕괴 · #270 관측가능성으로 이어져요.",
+      chips:["Data-Centric AI(Andrew Ng) vs Model-Centric AI","Model-Centric: 하이퍼파라미터·아키텍처 튜닝","Data-Centric: 데이터 품질 · 라벨 일관성(Label Consistency) · 데이터 증강(Data Augmentation)","Confident Learning(라벨 노이즈 탐지) · 데이터 버전 관리(DVC)","오류 분석·피드백 루프","품질·라벨·DVC → #139 Q-R-A · #79 모델 붕괴 · #270 관측가능성"],
+      topics:[{n:462,label:"#462★ Data-Centric vs Model-Centric AI"},{n:139,label:"#139 추론 AI 데이터 품질(Q-R-A)"},{n:79,label:"#79 모델 붕괴"},{n:270,label:"#270 DQM·관측가능성"},{n:292,label:"#292 MLOps"}] }
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -1079,6 +1151,21 @@ const INITIAL = {
     { id:"e-db34", from:"db-idx", to:"db-dist", color:"#059669", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-db-entry", from:"5", to:"db-design", color:"#059669", width:4, dash:[9,7], arrows:"end", label:"Vector DB·RAG·DQM", bend:-212, lx:0, ly:0 },
 
+    /* ===== 🧠 LLM 4덩어리 연결: ai6(평가) → RAG → GRAG → 교정 → 에이R → MAS → MCP·A2A ← 5(Agent) ===== */
+    { id:"e-rag-entry", from:"ai6", to:"rag18", color:"#8B5CF6", width:3.5, dash:[7,6], arrows:"end", label:"RAG 증강", bend:0, lx:0, ly:0 },
+    { id:"e-rag-grag", from:"rag18", to:"grag27", color:"#8B5CF6", width:4, dash:[9,7], arrows:"end", label:"관계·커뮤니티", bend:0, lx:0, ly:0 },
+    { id:"e-grag-crag", from:"grag27", to:"crag131", color:"#8B5CF6", width:4, dash:[9,7], arrows:"end", label:"자기비판·폴백", bend:0, lx:0, ly:0 },
+    { id:"e-crag-arag", from:"crag131", to:"arag327", color:"#8B5CF6", width:4, dash:[9,7], arrows:"end", label:"라우팅·재검색", bend:0, lx:0, ly:0 },
+    { id:"e-arag-mas", from:"arag327", to:"mas96", color:"#F43F5E", width:4, dash:[9,7], arrows:"end", label:"에이전트 루프", bend:0, lx:0, ly:0 },
+    { id:"e-mas-mcp", from:"mas96", to:"mcp09", color:"#F43F5E", width:4, dash:[9,7], arrows:"end", label:"에이전트 간 통신", bend:0, lx:0, ly:0 },
+    { id:"e-5-mas", from:"5", to:"mas96", color:"#F43F5E", width:4, dash:[9,7], arrows:"end", label:"Agent → 멀티에이전트", bend:240, lx:0, ly:-12 },
+
+    /* ===== #460★ 도메인 특화 LLM · #459★ 봇시팅·AI 워크슬롭 · #461★ 뉴로모픽 · #462★ Data-Centric AI 연결 ===== */
+    { id:"e-ai5-llm460", from:"ai5", to:"llm460", color:"#D97706", width:4, dash:[9,7], arrows:"end", label:"⑤ 추론 → 특화", bend:60, lx:0, ly:0 },
+    { id:"e-ai6-botsit", from:"ai6", to:"botsit459", color:"#F97316", width:4, dash:[9,7], arrows:"end", label:"HITL·책임제", bend:0, lx:0, ly:0 },
+    { id:"e-9-neuro", from:"9", to:"neuro461", color:"#0891B2", width:4, dash:[9,7], arrows:"end", label:"비(非)-폰 노이만", bend:-90, lx:0, ly:0 },
+    { id:"e-ai1-dc462", from:"ai1", to:"dc462", color:"#10B981", width:4, dash:[9,7], arrows:"end", label:"품질·라벨·DVC", bend:70, lx:0, ly:0 },
+
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -1087,11 +1174,11 @@ const INITIAL = {
     { id:"b-nlp", x:1410, y:1352, w:900, h:34, color:"#0EA5E9", text:"🧠 NLP → LLM·RAFT 계보: TF-IDF·임베딩 → 트랜스포머 → MoE·sLLM → TurboQuant·KV캐시 → RLHF·RAFT" },
     { id:"b-mllm", x:1060, y:2566, w:1380, h:34, color:"#EC4899", text:"🎬 LLM → MLLM(#66 인·정·융) → 3D·월드 모델(#438·#393) → Physical AI·VLA(#114) → Sim-to-Real(#449) → SDR(#340) → 응용 4종" },
     { id:"b-sw", x:-905, y:604, w:760, h:34, color:"#0F766E", text:"🧩 SW공학·아키텍처 대륙: ModelOps(#04) → MLOps → DevOps·IDP → 아키텍처·배포 → 품질·부채" },
-    { id:"b-sec7", x:-850, y:832, w:660, h:34, color:"#B91C1C", text:"🛡️ 보안 7계층 대륙 (사·시·물 / 데·네·응·통): 인프라 위협↔대응 · 서비스 위협↔대응" },
     { id:"b-sov", x:-890, y:330, w:800, h:34, color:"#A16207", text:"🏛️ 데이터 주권 · 벤더 종속 탈피 대륙: 데이터 주권 → 소버린(인·데·모) → 오픈소스 → 멀티·하이브리드" },
     { id:"b-cloudops", x:-2067, y:868, w:690, h:34, color:"#0369A1", text:"♾️ DevOps → DevSecOps(Shift-Left) → *Ops → 클라우드 네이티브 → 보안·운영" },
     { id:"b-pm", x:-2229, y:618, w:840, h:34, color:"#7C3AED", text:"📊 경영·PM·정보전략 대륙: 배포·테스트 → 애자일·린 → PMBOK·WBS·위험 → EVM·IT-ROI·EA·감리" },
-    { id:"b-db", x:-1840, y:1778, w:660, h:34, color:"#059669", text:"🗄️ DB 대륙: 설계·무결성 → 트랜잭션·복구 → 인덱스·튜닝 → 분산·Lakehouse·Vector DB" }
+    { id:"b-db", x:-1840, y:1778, w:660, h:34, color:"#059669", text:"🗄️ DB 대륙: 설계·무결성 → 트랜잭션·복구 → 인덱스·튜닝 → 분산·Lakehouse·Vector DB" },
+    { id:"b-llm", x:2260, y:560, w:1250, h:34, color:"#8B5CF6", text:"🧠 LLM 4덩어리: ① RAG 진화 4단 → ② 에이전트 프로토콜(MAS·MCP·A2A) → ③ 도메인 특화 LLM(#460★) → ④ 봇시팅·AI 워크슬롭(#459★)" }
   ],
   texts: [
     { id:"t-next", x:540, y:2460, size:19, anchor:"middle", color:"dim", text:"+ 다음 척추 토픽 계속 연결 중…" }
@@ -1107,8 +1194,8 @@ const FONT_CSS = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothi
 const PRESET = ['#5BC0AF','#B5179E','#F5B800','#E11D48','#4F46E5','#06B6D4','#059669','#EA580C','#2563EB','#7C3AED','#0EA5E9','#0D9488','#D97706','#EC4899','#10B981','#64748B','#F2672E','#0284C7'];
 const GROUPS = {
   /* ── 상단 대륙 칩 (대륙 단위 묶음) ── */
-  ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua'],
-  caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366'],
+  ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua','rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459','dc462'],
+  caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366','neuro461'],
   net: ['net1','net2','net3','net4'],
   sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam'],
   sec: ['4','5','6','aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','sec7-infra','sec7-svc','n2sf','pet'],
@@ -1139,7 +1226,9 @@ const FEATURES = [
   { name:'N2SF(#35) 망 보안체계', ids:['n2sf'] },
   { name:'경영·PM·정보전략 대륙', ids:['pm-deploy','pm-agile','pm-pmbok','pm-value'] },
   { name:'PET·CC(#186·#25)', ids:['pet'] },
-  { name:'DB 대륙', ids:['db-design','db-tx','db-idx','db-dist'] }
+  { name:'DB 대륙', ids:['db-design','db-tx','db-idx','db-dist'] },
+  { name:'LLM 4덩어리(RAG·MAS·MCP·#459·#460)', ids:['rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459'] },
+  { name:'#461 뉴로모픽·#462 Data-Centric AI', ids:['neuro461','dc462'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10','br7'];
@@ -1391,7 +1480,9 @@ const EMPHASIS_EDGES = new Set([
   'e-4-sec7', 'e-6-sec7', 'e-1-sov', 'e-sov12', 'e-sov23', 'e-sov34',
   'e-sw-devsecops', 'e-devsecops-ops', 'e-ops-cloud', 'e-cloud-cloudsec', 'e-6-n2sf', 'e-n2sf-cloudsec',
   'e-7pet', 'e-swqa-pm', 'e-pm12', 'e-pm23', 'e-pm34',
-  'e-db12', 'e-db23', 'e-db34', 'e-db-entry'
+  'e-db12', 'e-db23', 'e-db34', 'e-db-entry',
+  'e-rag-entry', 'e-rag-grag', 'e-grag-crag', 'e-crag-arag', 'e-arag-mas', 'e-mas-mcp', 'e-5-mas',
+  'e-ai5-llm460', 'e-ai6-botsit', 'e-9-neuro', 'e-ai1-dc462'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
