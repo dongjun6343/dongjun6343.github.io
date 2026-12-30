@@ -962,7 +962,7 @@ const INITIAL = {
       chips:["분산 DB 6대 투명성(#268)","파티셔닝·샤딩(#273)","오픈소스 DBMS 전환(#272)","데이터 레이크·스웜프·Lakehouse(#269)","DQM·관측 5대 축(#270)","Vector DB·ANN(#60 HNSW·IVF·PQ)","하이브리드 검색(#300)","RAG(#18)","GraphRAG(#27)"],
       topics:[{n:268,label:"#268 분산 데이터베이스 · 투명성"},{n:273,label:"#273 DB 분할 · 파티셔닝 · 샤딩"},{n:272,label:"#272 오픈소스 DBMS 전환"},{n:269,label:"#269 데이터 레이크 · 스웜프"},{n:270,label:"#270 데이터 품질관리 · 관측가능성"},{n:60,label:"#60 Vector DB · ANN"},{n:300,label:"#300 하이브리드 검색"},{n:18,label:"#18 RAG"},{n:27,label:"#27 GraphRAG"}] },
 
-    /* ===== 🧠 LLM 4덩어리 ① RAG 진화 4단 — ai6(평가)에서 진입: RAG → GRAG → 교정 → 에이R ===== */
+    /* ===== 🧠 LLM 4덩어리 ① RAG 진화 4단 — ai6(평가)에서 진입: RAG → GRAG → 교정 → 에이전틱 RAG ===== */
     { id:"rag18", layout:"top", tsize:17, label:"RAG", x:2430, y:700, r:42, color:"#8B5CF6",
       title:"#18 RAG · #118 리랭커", cat:"① RAG 진화 1단 — 기본 RAG + 리랭킹",
       sub:["하이브리드 검색(BM25+벡터) · 쿼리 재작성", "Bi-Encoder → Cross-Encoder 리랭킹(#118)"],
@@ -981,14 +981,14 @@ const INITIAL = {
       desc:"검색이 틀렸을 때 스스로 고치는 RAG 3종이에요. ① Adaptive-RAG는 질문 복잡도를 먼저 분류(검색 전)해 검색을 건너뛰거나 1회·멀티홉 검색을 골라요. ② CRAG(Corrective RAG)는 검색 결과를 평가자(Retriever Evaluator)가 Correct·Incorrect·Ambiguous로 채점(검색 후)해 나쁘면 웹 검색으로 폴백하고 좋으면 지식 정제(Knowledge Refinement)를 해요. ③ Self-RAG는 LLM이 성찰 토큰(Reflection Token)으로 Retrieve(검색할까)·ISREL(관련?)·ISSUP(근거 있나)·ISUSE(유용한가)를 스스로 판단해 필요할 때만 검색하고 답을 검증해요.",
       chips:["Adaptive-RAG: 질문 복잡도 분류(검색 전) · 검색 횟수 선택","CRAG: Retriever Evaluator 평가(검색 후) · Incorrect→웹 검색 폴백 · Knowledge Refinement","Self-RAG: 성찰 토큰(Reflection Token) — Retrieve · ISREL · ISSUP · ISUSE","근거 없는 문장 억제 · 환각 감소"],
       topics:[{n:131,label:"#131 자기교정 RAG"},{n:18,label:"#18 RAG"}] },
-    { id:"arag327", layout:"top", tsize:17, label:"에이R", x:3420, y:700, r:42, color:"#8B5CF6",
+    { id:"arag327", layout:"top", tsize:17, label:"에이전틱 RAG", x:3420, y:700, r:60, color:"#8B5CF6",
       title:"#327 에이전틱 RAG", cat:"① RAG 진화 4단 — 에이전틱 RAG",
       sub:["Retrieval Router · 질의 분해 · Tool Calling", "재검색 루프 · 멀티홉 추론"],
       desc:"RAG를 고정 파이프라인이 아니라 에이전트의 도구 호출 루프로 바꾼 형태예요. Retrieval Router가 질문에 맞는 검색원(벡터·키워드·SQL·웹·API)을 고르고, 질의 분해(Query Decomposition)로 복합 질문을 하위 질문으로 나눠요. Tool Calling으로 외부 도구를 쓰고, 답이 부족하면 스스로 판단해 재검색 루프를 돌며 멀티홉 추론을 이어가요. 이 에이전트 루프가 다음 단계인 #96 MAS(멀티에이전트) → #09 MCP · #22 A2A 프로토콜로 이어져요.",
       chips:["Retrieval Router(검색원 라우팅)","질의 분해(Query Decomposition)","Tool Calling · Function Calling","재검색 루프(ReAct · Reflexion)","멀티홉 추론 · Self-Critique"],
       topics:[{n:327,label:"#327 에이전틱 RAG"},{n:18,label:"#18 RAG"},{n:96,label:"#96 MAS"}] },
 
-    /* ===== 🧠 LLM 4덩어리 ② 에이전트·프로토콜 2단 — 에이R → MAS → MCP·A2A (+ 5번 Agent → MAS) ===== */
+    /* ===== 🧠 LLM 4덩어리 ② 에이전트·프로토콜 2단 — 에이전틱 RAG → MAS → MCP·A2A (+ 5번 Agent → MAS) ===== */
     { id:"mas96", layout:"top", tsize:18, label:"MAS", x:3090, y:1040, r:44, color:"#F43F5E",
       title:"#96 MAS (멀티에이전트 시스템)", cat:"② 에이전트 프로토콜 1단 — 멀티에이전트",
       sub:["오케스트레이터-워커 · 계층형 · 피어형", "토론(Debate)형 · 블랙보드/공유 메모리"],
@@ -1032,7 +1032,73 @@ const INITIAL = {
       sub:["Model-Centric: 하이퍼파라미터 튜닝", "Data-Centric: 품질·라벨·증강·DVC"],
       desc:"AI 성능을 모델이 아니라 데이터에서 올리는 관점이에요. Model-Centric AI는 데이터를 고정한 채 하이퍼파라미터·아키텍처를 튜닝해요. Data-Centric AI(Andrew Ng)는 모델은 고정하고 데이터 품질·라벨 일관성(Label Consistency)·데이터 증강(Data Augmentation)으로 성능을 올려요. 라벨 노이즈는 Confident Learning으로 찾고, 데이터 버전 관리(DVC)로 데이터셋을 코드처럼 추적하며, 오류 분석·피드백 루프를 돌려요. 품질·라벨·DVC → #139 Q-R-A · #79 모델 붕괴 · #270 관측가능성으로 이어져요.",
       chips:["Data-Centric AI(Andrew Ng) vs Model-Centric AI","Model-Centric: 하이퍼파라미터·아키텍처 튜닝","Data-Centric: 데이터 품질 · 라벨 일관성(Label Consistency) · 데이터 증강(Data Augmentation)","Confident Learning(라벨 노이즈 탐지) · 데이터 버전 관리(DVC)","오류 분석·피드백 루프","품질·라벨·DVC → #139 Q-R-A · #79 모델 붕괴 · #270 관측가능성"],
-      topics:[{n:462,label:"#462★ Data-Centric vs Model-Centric AI"},{n:139,label:"#139 추론 AI 데이터 품질(Q-R-A)"},{n:79,label:"#79 모델 붕괴"},{n:270,label:"#270 DQM·관측가능성"},{n:292,label:"#292 MLOps"}] }
+      topics:[{n:462,label:"#462★ Data-Centric vs Model-Centric AI"},{n:139,label:"#139 추론 AI 데이터 품질(Q-R-A)"},{n:79,label:"#79 모델 붕괴"},{n:270,label:"#270 DQM·관측가능성"},{n:292,label:"#292 MLOps"}] },
+
+    /* ===== 2차 배치 ①: 지도학습 3형제 — 의사결정나무·앙상블·SVM (지도학습 왼쪽) ===== */
+    { id:"ml-tree", layout:"top", tsize:15, label:"트리", x:-120, y:2520, r:36, color:"#059669",
+      title:"#464★ 의사결정나무", cat:"ML 지도학습 ① · 분류·회귀 트리 모델",
+      sub:["지니 지수 · 엔트로피 · 정보 이득","ID3/C4.5/CART/CHAID · 가지치기(Pruning)"],
+      desc:"루트에서 잎까지 질문(분할)을 따라가며 라벨을 예측하는 지도학습 트리 모델이에요. 분할 기준은 불순도 감소(정보 이득)로, 지니 지수(Gini Index — CART)와 엔트로피(Entropy — ID3·C4.5)를 쓰고, 정보 이득(Information Gain)이 가장 큰 속성으로 분기해요. ID3(범주형·정보 이득) → C4.5(연속형·이득률 Gain Ratio) → CART(이진 분할·지니) → CHAID(카이제곱)로 발전했고, 과적합을 막기 위해 사전/사후 가지치기(Pruning)와 트리 깊이·최소 샘플 제한을 적용해요. 랜덤포레스트·XGBoost 같은 앙상블(#463)의 기반 모델이에요.",
+      chips:["지니 지수(Gini)","엔트로피(Entropy)","정보 이득(Information Gain)","ID3 · C4.5 · CART · CHAID","가지치기(Pruning)","→ 앙상블(#463) 기반 모델"],
+      topics:[{n:464,label:"#464★ 의사결정나무"},{n:463,label:"#463★ 앙상블"},{n:375,label:"#375 과적합·과소적합"}] },
+    { id:"ml-ens", layout:"top", tsize:15, label:"앙상블", x:-150, y:2720, r:38, color:"#0D9488",
+      title:"#463★ 앙상블 (배깅·부스팅·스태킹)", cat:"ML 지도학습 ② · 여러 모델을 결합",
+      sub:["배깅·RF(분산↓) / 부스팅·XGB·LGBM·CatBoost(편향↓)","스태킹 · OOB"],
+      desc:"여러 약한 모델(보통 결정트리)을 결합해 하나보다 강한 모델을 만드는 기법이에요. 배깅(Bagging)은 부트스트랩 샘플을 병렬로 학습해 평균·투표로 분산을 줄이고(OOB 오류율로 검증), 랜덤포레스트(RF)는 배깅에 특성 무작위 선택을 더해요. 부스팅(Boosting)은 이전 모델의 오차를 다음 모델이 순차 보정해 편향을 줄이며 AdaBoost·GBM·XGBoost·LightGBM·CatBoost가 대표적이에요. 스태킹(Stacking)은 여러 모델의 예측을 메타 모델로 다시 학습해 결합해요.",
+      chips:["배깅(Bagging) · 랜덤포레스트(분산↓)","부스팅(Boosting) · XGBoost · LightGBM · CatBoost(편향↓)","스태킹(Stacking) — 메타 모델","OOB(Out-of-Bag) 오류율","AdaBoost · GBM"],
+      topics:[{n:463,label:"#463★ 앙상블 (배깅·부스팅·스태킹)"},{n:464,label:"#464★ 의사결정나무"},{n:375,label:"#375 과적합·과소적합"}] },
+    { id:"ml-svm", layout:"top", tsize:15, label:"SVM", x:-40, y:2990, r:36, color:"#0284C7",
+      title:"#465★ SVM (서포트벡터머신)", cat:"ML 지도학습 ③ · 최대 마진 초평면 분류",
+      sub:["초평면 · 마진 최대화","소프트 마진(슬랙 ξ · 비용 C) · 커널트릭(RBF · γ)"],
+      desc:"두 클래스를 가장 넓게 분리하는 최적 초평면(Optimal Hyperplane)을 찾는 지도학습 분류 모델이에요. 마진(Margin)을 최대화하는 서포트벡터(Support Vector)만으로 경계를 결정하고, 완전 분리가 안 되면 슬랙 변수 ξ와 비용 C로 오류를 허용하는 소프트 마진(Soft Margin)을 써요. 저차원에서 선형 분리가 안 되면 커널트릭(Kernel Trick)으로 고차원에 매핑해 분리하고, RBF 커널의 γ(감마)는 결정 경계의 복잡도를 조절해요.",
+      chips:["최적 초평면(Optimal Hyperplane)","마진 최대화 · 서포트벡터(Support Vector)","소프트 마진(슬랙 ξ · 비용 C)","커널트릭(Kernel Trick) · RBF · γ","커널: 선형 · 다항 · RBF · 시그모이드"],
+      topics:[{n:465,label:"#465★ SVM (서포트벡터머신)"},{n:375,label:"#375 과적합·과소적합"},{n:374,label:"#374 지도·비지도·강화학습"}] },
+
+    /* ===== 2차 배치 ①-2: 비지도·강화 알고리즘 — 군집·PCA → 과적합, Q·PPO → 과적합 ===== */
+    { id:"ml-unsup-alg", layout:"top", tsize:15, label:"군집·PCA", x:900, y:2950, r:44, color:"#2563EB",
+      title:"#286 K-means·DBSCAN · #281 PCA", cat:"ML 비지도학습 ① · 군집(K-means·DBSCAN) · 차원축소(PCA)",
+      sub:["K-means(K) · DBSCAN(ε·MinPts) · PCA(주성분)","K/ε 조정 · 차원 축소로 분산↓"],
+      desc:"라벨 없이 데이터 구조를 찾는 비지도학습 대표 알고리즘이에요. ① K-means(#286)는 K개 중심(centroid)을 반복 갱신하며 거리 최소로 묶는 군집 — K(군집 수)를 키우면 과적합, 줄이면 과소적합이에요. ② DBSCAN(#286)은 밀도 기반 군집으로 반경 ε(eps)과 최소 점 수 MinPts로 군집을 만들고 노이즈·비구형 군집을 잡아요 — ε을 작게 하면 과적합이에요. ③ PCA(#281)는 분산이 가장 큰 주성분(고유벡터) 축으로 차원을 줄여 과적합·노이즈를 줄여요(분산 보존 최대화 · 표준화 후 적용).",
+      chips:["K-means — K개 중심(centroid) 반복 갱신 · K 과다→과적합","DBSCAN — 밀도 기반 · ε(eps)·MinPts · 노이즈·비구형","PCA(#281) — 주성분(고유벡터)·분산 최대 축 · 차원 축소","K/ε 조정 · 차원 축소로 분산↓","t-SNE · Apriori · FP-Growth"],
+      topics:[{n:286,label:"#286 K-means · DBSCAN"},{n:281,label:"#281 PCA"},{n:375,label:"#375 과적합·과소적합"}] },
+    { id:"ml-rl-alg", layout:"top", tsize:15, label:"Q·PPO", x:250, y:3100, r:38, color:"#7C3AED",
+      title:"#374 Q-Learning·DQN·PPO·RLHF", cat:"ML 강화학습 ① · 가치기반 · 정책경사 · 정렬",
+      sub:["Q-Learning · DQN · PPO · RLHF","탐험/활용 · 정규화"],
+      desc:"에이전트가 보상을 최대화하는 행동 정책을 시행착오로 학습하는 강화학습 대표 알고리즘이에요. ① Q-Learning은 상태-행동 가치 Q(s,a)를 벨만 방정식으로 갱신하고, DQN은 Q-Learning에 심층 신경망(경험 리플레이·타깃 네트워크)을 붙여요. ② PPO는 정책경사(Policy Gradient) 계열로, 정책이 한 번에 너무 안 바뀌게 클립(Clip)해 안정적으로 학습하고 RLHF·DPO 정렬에도 쓰여요. 훈련이 불안정하므로 탐험/활용(ε-greedy) 비율과 정규화·보상 설계로 과적합을 막아요.",
+      chips:["Q-Learning — Q(s,a) 벨만 갱신 · ε-greedy 탐험/활용","DQN — Q망 + 경험 리플레이 + 타깃 네트워크","PPO — 클리핑된 정책경사(Clip) · RLHF/DPO","탐험/활용(Exploration/Exploitation) · 정규화","보상 설계 · 환경(MDP)"],
+      topics:[{n:374,label:"#374 지도·비지도·강화학습"},{n:38,label:"#38 LLM 파인튜닝 (RLHF·DPO)"},{n:375,label:"#375 과적합·과소적합"}] },
+
+    /* ===== 2차 배치 ②: SW 공급망 보안 4단(소·빌·아·배) — SecOps 아래 → #127 AI 공급망(#453 로봇 보안 확장) ===== */
+    { id:"sc-src", layout:"top", tsize:15, label:"소스", x:-1235, y:1190, r:34, color:"#0EA5E9",
+      title:"① 소스 (Source · 소)", cat:"SW 공급망 보안 ① · 소스 (Source) · 개발자·저장소 무결성",
+      sub:["2FA · 커밋 서명(GPG/Sigstore)","필수 리뷰 · 의존성 스캔"],
+      desc:"SW 공급망 보안 4단계(소·빌·아·배 / SLSA)의 첫 단계예요. 소스 저장소에 들어오는 코드·의존성부터 신뢰를 걸어요. 2FA(다중 인증)로 계정 탈취를 막고, 커밋 서명(GPG·Sigstore)으로 작성자·변조 여부를 증명하고, 필수 리뷰(Required Review)로 승인 없는 변경을 차단하고, 의존성 스캔(SCA)으로 오픈소스 취약점·악성 패키지를 조기에 찾아요.",
+      chips:["2FA(다중 인증)","커밋 서명(GPG · Sigstore)","필수 리뷰(Required Review)","의존성 스캔(SCA)","→ 빌드(CI/CD · #86 SLSA)"],
+      topics:[{n:7,label:"#7 DevSecOps & Shift-Left 보안"},{n:86,label:"#86 소프트웨어 공급망 보안 & SLSA"},{n:14,label:"#14 SBOM"}] },
+    { id:"sc-build", layout:"top", tsize:15, label:"빌드", x:-1020, y:1245, r:34, color:"#0284C7",
+      title:"② 빌드 (CI/CD · 빌 · #86)", cat:"SW 공급망 보안 ② · 빌드 (CI/CD) · SLSA (출·호·격)",
+      sub:["SLSA 출·호·격: L1 출처 → L2 호스팅 빌드·서명","→ L3 격리 일회성 빌드"],
+      desc:"CI/CD 빌드 파이프라인이 산출물을 만드는 단계예요. SolarWinds형 빌드 공격을 막기 위해 #86 SLSA 3단계(출·호·격)로 빌드 공정의 무결성을 등급화해 증명해요. L1 빌드 문서화·출처(Provenance) 생성 → L2 호스팅 빌드 서비스·서명된 출처(Signed Provenance) → L3 격리된 일회성 빌드 환경.",
+      chips:["CI/CD 빌드 파이프라인","SLSA (출·호·격)","L1 출처(Provenance) 생성","L2 호스팅 빌드·서명된 출처","L3 격리된 일회성 빌드","SolarWinds형 빌드 공격 차단"],
+      topics:[{n:86,label:"#86 소프트웨어 공급망 보안 & SLSA"},{n:193,label:"#193 CI/CD"},{n:7,label:"#7 DevSecOps & Shift-Left 보안"}] },
+    { id:"sc-arti", layout:"top", tsize:15, label:"아티", x:-815, y:1215, r:34, color:"#0369A1",
+      title:"③ 아티팩트 (Artifact · 아 · #14/#86)", cat:"SW 공급망 보안 ③ · 아티팩트 (Artifact) · SBOM + SLSA + VEX",
+      sub:["SBOM(재료 목록) + SLSA(공정 증명)","· VEX"],
+      desc:"빌드가 끝난 산출물(이미지·패키지)의 구성을 증명하는 단계예요. #14 SBOM(Software Bill of Materials, 자재명세서)으로 구성요소·의존성을 목록화(재료)하고, #86 SLSA Provenance(공정 증명)로 누가 어떤 빌드로 만들었는지 증명해요. VEX(Vulnerability Exploitability eXchange)로 해당 취약점이 실제 악용 가능한지(not affected 등) 미리 알려 스캐너 노이즈를 줄여요. cosign·in-toto 서명·검증도 여기에 붙어요.",
+      chips:["SBOM(재료 목록)","SLSA(공정 증명) · Provenance","VEX(취약점 악용 여부 교환)","cosign · in-toto 서명","#14 SBOM · #86 SLSA"],
+      topics:[{n:14,label:"#14 SBOM"},{n:86,label:"#86 소프트웨어 공급망 보안 & SLSA"},{n:7,label:"#7 DevSecOps & Shift-Left 보안"}] },
+    { id:"sc-deploy", layout:"top", tsize:15, label:"배포", x:-605, y:1245, r:34, color:"#4F46E5",
+      title:"④ 배포·운영 (Deploy · 배)", cat:"SW 공급망 보안 ④ · 배포·운영 (Deploy) · 제로 트러스트 게이트 · 런타임 감시",
+      sub:["제로 트러스트 게이트","(Admission Control) · 런타임 감시"],
+      desc:"아티팩트를 운영 환경에 들여보내기 전에 서명·SBOM·정책을 검증하는 단계예요. 쿠버네티스 Admission Controller(제로 트러스트 게이트)가 서명되지 않았거나 취약점·정책 위반인 아티팩트의 배포를 차단하고(정책 as code), 배포 후에는 런타임 감시(eBPF·Falco)로 드리프트·이상 행위·취약점 악용을 탐지해요. #21 제로 트러스트의 Never Trust를 공급망 배포 지점에 적용한 거예요.",
+      chips:["제로 트러스트 게이트(Admission Control)","Pod Security · OPA Gatekeeper · Kyverno","런타임 감시(eBPF · Falco)","드리프트·이상 행위 탐지","#21 제로 트러스트 공급망 적용"],
+      topics:[{n:21,label:"#21 제로 트러스트"},{n:86,label:"#86 소프트웨어 공급망 보안 & SLSA"},{n:53,label:"#53 CNAPP · CSPM"}] },
+    { id:"robot453", layout:"top", tsize:15, label:"로봇보안", x:2240, y:920, r:38, color:"#F59E0B",
+      title:"#453 로봇 보안", cat:"공급망 보안 3단 확장 ③ · 로봇(ROS 2) 보안 · #453",
+      sub:["Secure Boot · TPM · Attestation","Code Signing · SROS2(DDS Security)"],
+      desc:"로봇(ROS 2) 시스템의 하드웨어·소프트웨어·통신을 보호하는 보안이에요. Secure Boot로 부팅 단계 변조를 막고, TPM·Attestation(원격 증명)으로 하드웨어 신뢰 상태를 검증하고, Code Signing·SBOM으로 펌웨어·패키지 무결성을 확인해요. 통신은 SROS2(DDS Security — 인증·암호화·접근제어)로 보호해요. 로봇 펌웨어·ROS 패키지·AI 모델의 공급망 공격(#127)을 막는 최종 방어선이에요.",
+      chips:["Secure Boot","TPM · Attestation(원격 증명)","Code Signing · SBOM","SROS2 · DDS Security","Adversarial Attack 대응 · Model Integrity","AI RMF · 기능안전(#452)"],
+      topics:[{n:453,label:"#453 로봇 보안"},{n:127,label:"#127 AI 공급망 공격"},{n:86,label:"#86 소프트웨어 공급망 보안 & SLSA"}] }
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"", bend:0, lx:0, ly:0 },
@@ -1151,7 +1217,7 @@ const INITIAL = {
     { id:"e-db34", from:"db-idx", to:"db-dist", color:"#059669", width:4, dash:[9,7], arrows:"end", label:"", bend:0, lx:0, ly:0 },
     { id:"e-db-entry", from:"5", to:"db-design", color:"#059669", width:4, dash:[9,7], arrows:"end", label:"Vector DB·RAG·DQM", bend:-212, lx:0, ly:0 },
 
-    /* ===== 🧠 LLM 4덩어리 연결: ai6(평가) → RAG → GRAG → 교정 → 에이R → MAS → MCP·A2A ← 5(Agent) ===== */
+    /* ===== 🧠 LLM 4덩어리 연결: ai6(평가) → RAG → GRAG → 교정 → 에이전틱 RAG → MAS → MCP·A2A ← 5(Agent) ===== */
     { id:"e-rag-entry", from:"ai6", to:"rag18", color:"#8B5CF6", width:3.5, dash:[7,6], arrows:"end", label:"RAG 증강", bend:0, lx:0, ly:0 },
     { id:"e-rag-grag", from:"rag18", to:"grag27", color:"#8B5CF6", width:4, dash:[9,7], arrows:"end", label:"관계·커뮤니티", bend:0, lx:0, ly:0 },
     { id:"e-grag-crag", from:"grag27", to:"crag131", color:"#8B5CF6", width:4, dash:[9,7], arrows:"end", label:"자기비판·폴백", bend:0, lx:0, ly:0 },
@@ -1166,6 +1232,26 @@ const INITIAL = {
     { id:"e-9-neuro", from:"9", to:"neuro461", color:"#0891B2", width:4, dash:[9,7], arrows:"end", label:"비(非)-폰 노이만", bend:-90, lx:0, ly:0 },
     { id:"e-ai1-dc462", from:"ai1", to:"dc462", color:"#10B981", width:4, dash:[9,7], arrows:"end", label:"품질·라벨·DVC", bend:70, lx:0, ly:0 },
 
+    /* ===== 2차 배치 ①: 지도학습 3형제 — 지도학습 → 트리 → 앙상블 → 과적합(#375), 지도학습 → SVM → 과적합(#375) ===== */
+    { id:"e-sup-tree", from:"ml-sup", to:"ml-tree", color:"#059669", width:3.5, dash:[8, 6], arrows:"end", label:"지도학습 → 트리", bend:0, lx:0, ly:0 },
+    { id:"e-tree-ens", from:"ml-tree", to:"ml-ens", color:"#059669", width:3.5, dash:[8, 6], arrows:"end", label:"트리 → 앙상블", bend:0, lx:0, ly:15 },
+    { id:"e-ens-over", from:"ml-ens", to:"ml-over", color:"#059669", width:3.5, dash:[8, 6], arrows:"end", label:"분산↓ · 가지치기", bend:100, lx:-60, ly:0 },
+    { id:"e-sup-svm", from:"ml-sup", to:"ml-svm", color:"#0284C7", width:3.5, dash:[8, 6], arrows:"end", label:"지도학습 → SVM", bend:0, lx:0, ly:0 },
+    { id:"e-svm-over", from:"ml-svm", to:"ml-over", color:"#0284C7", width:3.5, dash:[8, 6], arrows:"end", label:"마진 · 커널 규제", bend:50, lx:0, ly:0 },
+
+    /* ===== 2차 배치 ①-2: 비지도(군집·PCA) → 과적합, 강화(Q·PPO) → 과적합 ===== */
+    { id:"e-unsup-alg", from:"ml-unsup", to:"ml-unsup-alg", color:"#2563EB", width:3.5, dash:[8, 6], arrows:"end", label:"비지도 → 군집·PCA", bend:0, lx:-45, ly:0 },
+    { id:"e-unsupalg-over", from:"ml-unsup-alg", to:"ml-over", color:"#2563EB", width:3.5, dash:[8, 6], arrows:"end", label:"K/ε 조정 · 차원 축소", bend:0, lx:0, ly:45 },
+    { id:"e-rl-alg", from:"ml-rl", to:"ml-rl-alg", color:"#7C3AED", width:3.5, dash:[8, 6], arrows:"end", label:"강화 → Q·PPO", bend:0, lx:0, ly:0 },
+    { id:"e-rlalg-over", from:"ml-rl-alg", to:"ml-over", color:"#7C3AED", width:3.5, dash:[8, 6], arrows:"end", label:"탐험/활용 · 정규화", bend:0, lx:0, ly:15 },
+
+    /* ===== 2차 배치 ②: SW 공급망 보안 4단(소·빌·아·배) → #127 AI 공급망 → #453 로봇 보안 ===== */
+    { id:"e-secops-src", from:"devsecops", to:"sc-src", color:"#0369A1", width:3.5, dash:[8, 6], arrows:"end", label:"Shift-Left · 소스", bend:0, lx:0, ly:15 },
+    { id:"e-src-build", from:"sc-src", to:"sc-build", color:"#0369A1", width:3.5, dash:[8, 6], arrows:"end", label:"소스 → 빌드", bend:0, lx:0, ly:0 },
+    { id:"e-build-arti", from:"sc-build", to:"sc-arti", color:"#0369A1", width:3.5, dash:[8, 6], arrows:"end", label:"SLSA 출처·서명", bend:0, lx:0, ly:0 },
+    { id:"e-arti-deploy", from:"sc-arti", to:"sc-deploy", color:"#0369A1", width:3.5, dash:[8, 6], arrows:"end", label:"SBOM·서명 검증", bend:0, lx:0, ly:0 },
+    { id:"e-deploy-ais127", from:"sc-deploy", to:"ais-127", color:"#EA580C", width:3.5, dash:[8, 6], arrows:"end", label:"AI 공급망 확장", bend:45, lx:0, ly:-30 },
+    { id:"e-ais127-robot", from:"ais-127", to:"robot453", color:"#EA580C", width:3.5, dash:[8, 6], arrows:"end", label:"AI·로봇 공급망", bend:20, lx:0, ly:-15 }
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -1194,22 +1280,22 @@ const FONT_CSS = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothi
 const PRESET = ['#5BC0AF','#B5179E','#F5B800','#E11D48','#4F46E5','#06B6D4','#059669','#EA580C','#2563EB','#7C3AED','#0EA5E9','#0D9488','#D97706','#EC4899','#10B981','#64748B','#F2672E','#0284C7'];
 const GROUPS = {
   /* ── 상단 대륙 칩 (대륙 단위 묶음) ── */
-  ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua','rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459','dc462'],
+  ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua','rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459','dc462','ml-tree','ml-ens','ml-svm','ml-unsup-alg','ml-rl-alg'],
   caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366','neuro461'],
   net: ['net1','net2','net3','net4'],
-  sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam'],
-  sec: ['4','5','6','aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','sec7-infra','sec7-svc','n2sf','pet'],
-  cloud: ['sov-data','sov-ai','sov-oss','sov-multi','cloudnative','cloudsec'],
+  sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam','sc-src','sc-build','sc-arti','sc-deploy'],
+  sec: ['4','5','6','aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','sec7-infra','sec7-svc','n2sf','pet','robot453'],
+  cloud: ['sov-data','sov-ai','sov-oss','sov-multi','cloudnative','cloudsec','sc-src','sc-build','sc-arti','sc-deploy'],
   pm: ['sw-qa','pm-deploy','pm-agile','pm-pmbok','pm-value'],
   db: ['db-design','db-tx','db-idx','db-dist'],
   /* ── 옛 세부 점프 그룹 (호환용 유지) ── */
   spine: ['1','2','3','4','5','6','7','8','9','br1','pet'],
   chipcloud: ['9','gpgpu','allreduce','aidc','net1'],
   mllm: ['mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','opcua','ondevice'],
-  aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357'],
+  aisec: ['aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','robot453'],
   sec7: ['sec7-infra','sec7-svc'],
   sovereign: ['sov-data','sov-ai','sov-oss','sov-multi'],
-  cloudops: ['devsecops','opsfam','cloudnative','cloudsec','n2sf']
+  cloudops: ['devsecops','opsfam','cloudnative','cloudsec','n2sf','sc-src','sc-build','sc-arti','sc-deploy']
 };
 /* 초기값에 들어간 새 구역 — 저장본에 없으면 "⋯ → 초기값 복원" 안내에 동적으로 표시 */
 const FEATURES = [
@@ -1228,7 +1314,11 @@ const FEATURES = [
   { name:'PET·CC(#186·#25)', ids:['pet'] },
   { name:'DB 대륙', ids:['db-design','db-tx','db-idx','db-dist'] },
   { name:'LLM 4덩어리(RAG·MAS·MCP·#459·#460)', ids:['rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459'] },
-  { name:'#461 뉴로모픽·#462 Data-Centric AI', ids:['neuro461','dc462'] }
+  { name:'#461 뉴로모픽·#462 Data-Centric AI', ids:['neuro461','dc462'] },
+  { name:'지도학습 3형제(의사결정나무·앙상블·SVM)', ids:['ml-tree','ml-ens','ml-svm'] },
+  { name:'비지도·강화 알고리즘(#286 K-means·DBSCAN·#281 PCA / #374 Q·PPO)', ids:['ml-unsup-alg','ml-rl-alg'] },
+  { name:'SW 공급망 보안 4단(소·빌·아·배)', ids:['sc-src','sc-build','sc-arti','sc-deploy'] },
+  { name:'AI·로봇 공급망 확장(#453 로봇 보안)', ids:['robot453'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10','br7'];
@@ -1482,7 +1572,10 @@ const EMPHASIS_EDGES = new Set([
   'e-7pet', 'e-swqa-pm', 'e-pm12', 'e-pm23', 'e-pm34',
   'e-db12', 'e-db23', 'e-db34', 'e-db-entry',
   'e-rag-entry', 'e-rag-grag', 'e-grag-crag', 'e-crag-arag', 'e-arag-mas', 'e-mas-mcp', 'e-5-mas',
-  'e-ai5-llm460', 'e-ai6-botsit', 'e-9-neuro', 'e-ai1-dc462'
+  'e-ai5-llm460', 'e-ai6-botsit', 'e-9-neuro', 'e-ai1-dc462',
+  'e-sup-tree', 'e-tree-ens', 'e-ens-over', 'e-sup-svm', 'e-svm-over',
+  'e-unsup-alg', 'e-unsupalg-over', 'e-rl-alg', 'e-rlalg-over',
+  'e-secops-src', 'e-src-build', 'e-build-arti', 'e-arti-deploy', 'e-deploy-ais127', 'e-ais127-robot'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
