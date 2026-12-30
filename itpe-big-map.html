@@ -1200,6 +1200,37 @@ const INITIAL = {
       desc:"Quality Gate를 통과한 기능을 대상 사용자 범위를 단계적으로 확대하며 '비즈니스 출시'하는 단계예요. 장애 시 피처 플래그를 즉시 Off하거나 롤백해요. 연계: Blue-Green·Canary·Rolling(#16) + Observability/SLO 자동 롤백 + DB 무중단 이관.",
       chips:["③ 릴리스 (Release) — 점진적 사용자 공개","점진 공개 · 안정성 확보","Quality Gate · 즉시 Off·롤백","연계: #16 무중단 배포 + SLO 자동 롤백"],
       topics:[{n:403,label:"#403 배포와 릴리스 · 피처 플래그 · 다크 런치"},{n:16,label:"#16 무중단 배포 (Blue-Green·Canary·Rolling)"}] },
+    /* ===== 6편(SW공학·PM ①) 4덩어리 — ① MSA 전환 · ② #468★ 계약 테스트 · ③ #469★ QA/QC·CoQ · #383 안전성 분석 · #345 코드 스멜 · ④ #349 DR·Game Day · #29 SLA · #125 SOP ===== */
+    { id:"sw-msa", layout:"top", tsize:15, label:"MSA 전환", x:-1600, y:510, r:44, color:"#6D28D9",
+      title:"① MSA 전환 — 스트랭글러 피그", cat:"SW공학·아키텍처 ① 아키텍처 전환 · 모놀리식 → MSA → IDP",
+      sub:["스트랭글러 피그 · Saga/Outbox · DB per Service","→ MSA(#144) · Saga(#17) · IDP(#260)"],
+      desc:"모놀리식을 한 번에 재작성하지 않고 스트랭글러 피그(Strangler Fig) 패턴으로 기능을 하나씩 새 서비스로 옮겨 가며 MSA로 전환하는 아키텍처 전환이에요. 파사드·라우팅으로 구 트래픽을 신 서비스로 점진 분리하고, Database per Service · 분산 트랜잭션 Saga(#144) · Transactional Outbox(#17)로 정합성을 맞추며, #260 IDP(내부 개발자 플랫폼)의 골든 패스·셀프서비스로 배포·운영 부담을 줄여요. DDD 바운디드 컨텍스트와 콘웨이 법칙으로 서비스 경계를 나눠요.",
+      chips:["스트랭글러 피그(Strangler Fig) — 기능 단위 점진 분리","MSA(#144) · Database per Service","Saga · Transactional Outbox(#17)","→ #260 IDP · 골든 패스 · 셀프서비스","바운디드 컨텍스트(DDD) · 콘웨이 법칙"],
+      topics:[{n:144,label:"#144 모듈러 모놀리스 vs MSA vs EDA"},{n:17,label:"#17 MSA 분산 트랜잭션 (Saga·Outbox)"},{n:260,label:"#260 플랫폼 엔지니어링 (IDP)"}] },
+    { id:"sw-contract", layout:"top", tsize:15, label:"계약 테스트", x:-2580, y:1340, r:44, color:"#0F766E",
+      title:"#468★ 계약 테스트 (Contract Testing)", cat:"SW공학·아키텍처 ② · 서비스 간 인터페이스 계약 검증",
+      sub:["CDC · Pact · Spring Cloud Contract","Contract Broker · can-i-deploy · E2E 병목 해소"],
+      desc:"Consumer-Driven Contract(CDC)로 서비스 간 요청·응답 계약을 소비자와 제공자가 각각 검증해 배포 전 호환성을 보장하는 테스트 기법이에요. 소비자는 Pact DSL·Mock Server로 계약(pact JSON)을 만들고 Contract Broker(Pact Broker)에 게시하고, 제공자는 실제 구현에 계약 요청을 재생해 검증(Provider 검증)한 뒤 can-i-deploy로 배포 가능 여부를 판정해요. Spring Cloud Contract는 Groovy DSL·YAML에서 Stub JAR과 자동 검증 테스트를 생성하고, E2E 테스트 병목을 줄이는 테스트 피라미드 중단 계층이에요.",
+      chips:["Consumer-Driven Contract(CDC)","Pact · Spring Cloud Contract","Contract Broker(Pact Broker) · can-i-deploy","E2E 테스트 병목 해소","#468★ 계약 테스트"],
+      topics:[{n:468,label:"#468★ 계약 테스트 (Contract Testing)"},{n:144,label:"#144 모듈러 모놀리스 vs MSA vs EDA"},{n:201,label:"#201 소프트웨어 테스트"}] },
+    { id:"sw-qaqc", layout:"top", tsize:15, label:"QA·QC", x:-1720, y:270, r:44, color:"#BE123C",
+      title:"#469★ QA/QC · CoQ (품질보증·품질비용)", cat:"SW공학·아키텍처 ③ 품질보증 · 프로세스 vs 제품",
+      sub:["QA(프로세스·예방) vs QC(제품·검출)","CoQ: 예방·평가·내부/외부 실패 · 1:10:100"],
+      desc:"QA(Quality Assurance, 품질보증)는 프로세스 중심의 예방 활동으로 결함을 사전에 막고, QC(Quality Control, 품질통제)는 제품 중심의 검출 활동으로 결함을 찾아내요. 품질비용(CoQ, Cost of Quality)은 적합 비용(예방·평가)과 부적합 비용(내부 실패·외부 실패)으로 나뉘고, 결함을 늦게 발견할수록 비용이 커지는 1:10:100 법칙이 핵심이에요. QC 수단으로 인스펙션·워크스루·기술 검토·감사가 있어요.",
+      chips:["QA(프로세스·예방) vs QC(제품·검출)","CoQ: 예방·평가·내부/외부 실패","1:10:100 법칙","인스펙션·워크스루·기술 검토·감사","#469★ QA/QC·CoQ"],
+      topics:[{n:469,label:"#469★ 소프트웨어 품질보증 (QA/QC·CoQ)"},{n:263,label:"#263 SQA·인스펙션"},{n:190,label:"#190 ISO/IEC 25010"}] },
+    { id:"sw-safety", layout:"top", tsize:15, label:"안전성 분석", x:-1420, y:300, r:44, color:"#BE123C",
+      title:"#383 안전성 분석 · #345 코드 스멜", cat:"SW공학·아키텍처 ③ · 위험원 분석 + 변경 취약 코드 냄새",
+      sub:["FTA(연역) · FMEA(귀납) · HAZOP · STPA","코드 스멜: 산탄총 1:N · 확산적 N:1"],
+      desc:"SW 안전성 분석은 위험원(Hazard)과 안전 요구사항을 도출·검증하는 기법 계보예요 — 연역적·하향식 FTA(논리 게이트·최소 컷셋), 귀납적·상향식 FMEA(RPN=S×O×D·FMEDA), 가이드워드 HAZOP, 제어이론 STPA(불안전 제어 행위 UCA). #345 코드 스멜은 변경에 취약한 코드 냄새로, 하나의 변경이 여러 클래스를 고치게 하는 산탄총 수술(Shotgun Surgery, 1:N)과 한 클래스가 여러 이유로 바뀌는 확산적 변경(Divergent Change, N:1)이에요 — 각각 모으기(Move)·쪼개기(Extract) 리팩터링으로 해결해요.",
+      chips:["FTA(연역·최소 컷셋) · FMEA(귀납·RPN·FMEDA)","HAZOP(가이드워드) · STPA(UCA)","코드 스멜: 산탄총 수술(1:N) · 확산적 변경(N:1)","#383 SW 안전성 분석 · #345 코드냄새"],
+      topics:[{n:383,label:"#383 SW 안전성 분석 (FTA·FMEA·HAZOP·STPA)"},{n:345,label:"#345 코드냄새 (Shotgun·Divergent)"},{n:261,label:"#261 ISO 26262·ASIL"}] },
+    { id:"sw-drgd", layout:"top", tsize:15, label:"DR·Game Day", x:-500, y:1700, r:44, color:"#0369A1",
+      title:"#349 DR Drill vs Game Day · #29 SLA · #125 SOP", cat:"SW공학·아키텍처 ④ · 복원력 실증 · 서비스 수준",
+      sub:["DR Drill(RTO/RPO·페일오버) vs Game Day(결함 주입·MTTD)","#29 SLI·SLO·SLA · #125 SOP"],
+      desc:"DR Drill은 BCP·DRP 계획과 절차를 정기적으로 검증하는 재해복구 훈련(RTO·RPO 측정·페일오버/페일백)이고, Game Day는 장애를 실제로 주입해 정상상태 가설과 탐지·대응·복구 역량을 시험하는 카오스 엔지니어링 행사예요(MTTD·폭발 반경 제한·자동 중단). #29 SLI·SLO·SLA와 에러 버짓으로 서비스 수준을 정하고, #125 공공 정보시스템 SOP(표준운영절차 13대 절차·등급 A1~A4)로 운영을 표준화해요.",
+      chips:["DR Drill(RTO/RPO·페일오버) vs Game Day(결함 주입·MTTD)","#29 SLI·SLO·SLA · 에러 버짓(Error Budget)","#125 공공 정보시스템 SOP (13대 절차 · A1~A4)","#349 DR Drill vs Game Day"],
+      topics:[{n:349,label:"#349 DR Drill vs Game Day"},{n:29,label:"#29 SLI·SLO·SLA와 에러 버짓"},{n:125,label:"#125 공공 정보시스템 SOP"}] },
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"전과목 출발", bend:0, lx:-50, ly:0 },
@@ -1371,6 +1402,12 @@ const INITIAL = {
     { id:"e-pmdeploy-deploy", from:"pm-deploy", to:"sw-deploy", color:"#0F766E", width:4, dash:[9, 7], arrows:"end", label:"배포·테스트 → 배포 vs 릴리스", bend:0, lx:0, ly:30 },
     { id:"e-deploy-flag", from:"sw-deploy", to:"sw-flag", color:"#0F766E", width:4, dash:[9, 7], arrows:"end", label:"①→② 분리 제어 선택", bend:0, lx:0, ly:-50 },
     { id:"e-flag-release", from:"sw-flag", to:"sw-release", color:"#0F766E", width:4, dash:[9, 7], arrows:"end", label:"②→③ 점진 공개·롤백", bend:0, lx:0, ly:-20 },
+    /* ===== 6편(SW공학·PM ①) 신규 연결선 5개 (전부 알약형 연결 이유 라벨) ===== */
+    { id:"e-swarch-msa", from:"sw-arch", to:"sw-msa", color:"#6D28D9", width:4, dash:[9, 7], arrows:"end", label:"점진 분리·Saga", bend:30, lx:60, ly:0 },
+    { id:"e-swtest-contract", from:"sw-test", to:"sw-contract", color:"#0F766E", width:4, dash:[9, 7], arrows:"end", label:"E2E 병목 해소", bend:0, lx:0, ly:-45 },
+    { id:"e-swqa-qaqc", from:"sw-qa", to:"sw-qaqc", color:"#BE123C", width:4, dash:[9, 7], arrows:"end", label:"예방·검출·CoQ", bend:-5, lx:10, ly:0 },
+    { id:"e-swqa-safety", from:"sw-qa", to:"sw-safety", color:"#BE123C", width:4, dash:[9, 7], arrows:"end", label:"위험원·결함 분석", bend:0, lx:0, ly:0 },
+    { id:"e-swdevops-drgd", from:"sw-devops", to:"sw-drgd", color:"#0369A1", width:4, dash:[9, 7], arrows:"end", label:"복원력·SLA 검증", bend:-385, lx:0, ly:-30 },
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -1402,7 +1439,7 @@ const GROUPS = {
   ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua','rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459','dc462','ml-tree','ml-ens','ml-svm','ml-unsup-alg','ml-rl-alg'],
   caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366','neuro461','mem-tlb','mem-cache','mem-mesi','mem-fault','mem-thrash','cpu-sched'],
   net: ['net1','net2','net3','net4'],
-  sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam','sc-src','sc-build','sc-arti','sc-deploy','sw-test','sw-deploy','sw-flag','sw-release'],
+  sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam','sc-src','sc-build','sc-arti','sc-deploy','sw-test','sw-deploy','sw-flag','sw-release','sw-msa','sw-contract','sw-qaqc','sw-safety','sw-drgd'],
   sec: ['4','5','6','aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','sec7-infra','sec7-svc','n2sf','pet','robot453','zt-svid','zt-obo'],
   cloud: ['sov-data','sov-ai','sov-oss','sov-multi','cloudnative','cloudsec','sc-src','sc-build','sc-arti','sc-deploy'],
   pm: ['sw-qa','pm-deploy','pm-agile','pm-pmbok','pm-value','sw-test','sw-deploy','sw-flag','sw-release'],
@@ -1442,7 +1479,11 @@ const FEATURES = [
   { name:'CPU 스케줄링↔페이지 교체 맞물림(#363·#65)', ids:['cpu-sched'] },
   { name:'제로 트러스트→SSO(SPIFFE·SVID·OAuth OBO)', ids:['zt-svid','zt-obo'] },
   { name:'LSM-Tree·Bloom Filter & ARIES 복구·격리 수준 4단계', ids:['db-lsm','db-bloom','db-aries','db-iso'] },
-  { name:'SW 테스트 기법(명·구·경)·배포 vs 릴리스(#403)', ids:['sw-test','sw-deploy','sw-flag','sw-release'] }
+  { name:'SW 테스트 기법(명·구·경)·배포 vs 릴리스(#403)', ids:['sw-test','sw-deploy','sw-flag','sw-release'] },
+  { name:'SW 6편 ① 아키텍처 전환 — MSA 전환(스트랭글러 피그·Saga/Outbox·DB per Service·IDP #260)', ids:['sw-msa'] },
+  { name:'SW 6편 ② #468★ 계약 테스트(CDC·Pact·Spring Cloud Contract·Contract Broker·can-i-deploy)', ids:['sw-contract'] },
+  { name:'SW 6편 ③ #469★ QA/QC·CoQ · #383 안전성 분석(FTA·FMEA·HAZOP·STPA) · #345 코드 스멜', ids:['sw-qaqc','sw-safety'] },
+  { name:'SW 6편 ④ #349 DR Drill vs Game Day · #29 SLA · #125 SOP', ids:['sw-drgd'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10','br7'];
@@ -1704,7 +1745,8 @@ const EMPHASIS_EDGES = new Set([
   'e-cpusched-tlb', 'e-fault-cpusched',
   'e-6-ztsvid', 'e-ztsvid-obo',
   'e-dbidx-lsm', 'e-lsm-bloom', 'e-dbtx-aries', 'e-dbtx-iso',
-  'e-swqa-test', 'e-pmdeploy-deploy', 'e-deploy-flag', 'e-flag-release'
+  'e-swqa-test', 'e-pmdeploy-deploy', 'e-deploy-flag', 'e-flag-release',
+  'e-swarch-msa', 'e-swtest-contract', 'e-swqa-qaqc', 'e-swqa-safety', 'e-swdevops-drgd'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
