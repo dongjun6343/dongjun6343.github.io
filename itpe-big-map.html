@@ -1360,6 +1360,49 @@ const INITIAL = {
       desc:"사용자와 가까운 PoP(Point of Presence) 엣지 서버에 콘텐츠를 캐싱해 지연·대역폭을 줄이는 콘텐츠 전송 네트워크(CDN)와 성능·보안 최적화 기법이에요. 캐시 히트율·TTL·Purge/Invalidation으로 콘텐츠를 갱신하고, GSLB(DNS 기반 지리·지연 라우팅)과 Anycast(동일 IP를 여러 PoP에 공지, BGP 최단 경로로 접속)로 사용자를 가까운 엣지로 보내요. 오리진 쉴드·동적 압축·HTTP/3(QUIC)·TLS 종단 오프로드·이미지 최적화로 성능을 높이고, WAF·DDoS 방어·봇 차단을 엣지에 얹어 보안·가용성까지 개선해요.",
       chips:["엣지 PoP 캐시 → 지연↓·오리진 부하↓·가용성↑","캐시 갱신: TTL · Purge/Invalidate · 오리진 쉴드","트래픽 라우팅: GSLB(지리·지연) · Anycast(BGP 최단)","성능: HTTP/3(QUIC)·TLS 오프로드·압축·이미지 최적화","보안: WAF·DDoS 방어·봇 차단을 엣지에서","#507★ CDN과 네트워크 성능"],
       topics:[{n:507,label:"#507★ CDN과 네트워크 성능"},{n:165,label:"#165 QoS"},{n:68,label:"#68 SDN/NFV"}] },
+    /* ===== 14·17편(알고리즘·자료구조 ①~⑥ + #497★) 신규 7토픽 — 이진탐색·해시 테이블·정렬 알고리즘·그래프 탐색·최단경로·동적 프로그래밍(DP)·딥러닝 파라미터/하이퍼파라미터 ===== */
+    { id:"algo-bsearch", layout:"top", tsize:14, label:"이진탐색", x:0, y:3350, r:46, color:"#4F46E5",
+      title:"#487★ 이진탐색 (Binary Search)", cat:"🤖 AI 대륙 확장 · 14편 ① 이진탐색 (Binary Search)",
+      sub:["O(log n) · Lower/Upper Bound · 분할 정복"],
+      desc:"키 기준으로 정렬된 배열에서 가운데 원소(mid)와 찾는 키를 비교해, 키가 작으면 왼쪽·크면 오른쪽 절반만 남기며 O(log n)에 위치를 찾는 탐색 알고리즘이에요. mid = lo + (hi − lo) // 2로 중간을 잡고 lo > hi가 되면 탐색 실패예요(100만 개도 약 20번 비교). 하한(Lower Bound)·상한(Upper Bound)은 키 이상·키 초과의 첫 위치를 찾아 중복 키 개수(UB − LB)를 구해요. 분할 정복의 대표 사례이고, 같은 원리로 BST·B-Tree 인덱스 탐색이 이어져요.",
+      chips:["정렬 전제 · O(1) 임의 접근 · O(log n)","mid = lo + (hi − lo) // 2 (오버플로 방지)","Lower Bound(bisect_left) · Upper Bound(bisect_right)","중복 키 개수 = UB − LB · 삽입 위치 탐색","분할 정복 — 이진탐색 · 병합정렬 · 퀵정렬","#487★ 이진탐색 (Binary Search)"],
+      topics:[{n:487,label:"#487★ 이진탐색 (Binary Search)"},{n:312,label:"#312 이진 탐색 트리 · 라우팅 탐색"},{n:315,label:"#315 알고리즘 복잡도 · O-Notation"}] },
+    { id:"algo-hash", layout:"top", tsize:14, label:"해시 테이블", x:290, y:3350, r:46, color:"#0891B2",
+      title:"#488★ 해시 테이블 · 충돌 해결", cat:"🤖 AI 대륙 확장 · 14편 ② 해시 테이블과 충돌 해결",
+      sub:["체이닝 vs 개방 주소법 · 적재율 · 리해싱"],
+      desc:"키를 해시 함수로 버킷 인덱스(주소)로 바꿔 키-값 쌍을 저장하고, 충돌을 해결하며 평균 O(1)에 검색·삽입·삭제를 하는 자료구조예요. 적재율 α = n/m이 임계값(0.7~0.75)을 넘으면 리해싱으로 버킷을 늘려요. 충돌 해결은 버킷에 연결 리스트를 다는 분리 체이닝(α > 1 허용, Java 8은 버킷 8개 이상이면 레드블랙 트리)과 빈 슬롯을 탐사하는 개방 주소법(선형·이차·이중 해싱, α < 1, 삭제 시 tombstone)으로 나뉘어요. 정렬·범위 검색은 O(n)으로 불리해요.",
+      chips:["키 → 해시 함수 → 버킷(슬롯) 배열 · 평균 O(1)","적재율 α = n/m · 임계값 0.75 → 리해싱","분리 체이닝 — 연결 리스트 (Java 8 버킷 8개↑ 레드블랙 트리)","개방 주소법 — 선형(1차 군집)·이차·이중 해싱 · tombstone","해시 함수 요건: 결정성 · 균일성 · 단순성","#488★ 해시 테이블과 충돌 해결"],
+      topics:[{n:488,label:"#488★ 해시 테이블과 충돌 해결"},{n:313,label:"#313 확장성 해싱 (Extendible Hashing)"},{n:315,label:"#315 알고리즘 복잡도 · O-Notation"}] },
+    { id:"algo-sort", layout:"top", tsize:14, label:"정렬 알고리즘", x:580, y:3350, r:48, color:"#D97706",
+      title:"#489★ 정렬 알고리즘 비교", cat:"🤖 AI 대륙 확장 · 14편 ③ 정렬 알고리즘 비교",
+      sub:["O(n²) vs O(n log n) · 안정성 · 제자리"],
+      desc:"정렬 알고리즘을 최선·평균·최악 시간복잡도, 같은 키의 순서를 지키는 안정성(Stable), 추가 메모리가 없는 제자리(In-place) 여부로 비교하는 기준이에요. 버블·선택·삽입은 O(n²)(삽입·버블은 최선 O(n)), 퀵(평균 O(n log n)·최악 O(n²)·불안정·제자리)·병합(항상 O(n log n)·안정·O(n) 버퍼)·힙(항상 O(n log n)·제자리·불안정)이 3대 O(n log n) 정렬이에요. 비교 기반 정렬은 Ω(n log n) 하한이 있고, 계수 O(n+k)·기수 O(d(n+k)) 정렬은 값을 세어 이를 넘어요. C++ std::sort는 Introsort, Python·Java 객체 정렬은 TimSort(병합+삽입·안정)예요.",
+      chips:["비교 기준: 시간복잡도 · 안정성(Stable) · 제자리(In-place)","O(n²): 버블·선택·삽입 / O(n log n): 퀵·병합·힙","퀵 — 평균 O(n log n)·최악 O(n²)·불안정·제자리","병합 — 항상 O(n log n)·안정·O(n) 버퍼 · 힙 — 제자리·불안정","비비교: 계수 O(n+k)·기수 O(d(n+k)) · TimSort·Introsort","#489★ 정렬 알고리즘 비교"],
+      topics:[{n:489,label:"#489★ 정렬 알고리즘 비교"},{n:318,label:"#318 정렬 알고리즘 (버블·삽입·퀵·트리)"},{n:315,label:"#315 알고리즘 복잡도 · O-Notation"}] },
+    { id:"algo-dfsbfs", layout:"top", tsize:14, label:"그래프 탐색", x:870, y:3350, r:48, color:"#059669",
+      title:"#490★ 그래프 탐색 (DFS·BFS)", cat:"🤖 AI 대륙 확장 · 14편 ④ 그래프 탐색 (DFS·BFS)",
+      sub:["스택/재귀 vs 큐 · O(V+E)"],
+      desc:"그래프의 정점·간선을 인접 행렬(O(V²)·간선 확인 O(1))이나 인접 리스트(O(V+E)·희소 그래프)로 표현하고 모든 정점을 방문하는 탐색 알고리즘이에요. DFS는 스택·재귀(및 백트래킹)로 한 방향으로 끝까지 내려갔다 되돌아오며 연결 요소·사이클·SCC·위상정렬에 쓰고, BFS는 큐로 가까운 정점부터 레벨 순서로 퍼지며 무가중 최단거리·이분 그래프 판정에 써요. 둘 다 인접 리스트에서 O(V+E)이고, 가중치가 있으면 최단경로(다익스트라)로 이어져요.",
+      chips:["인접 행렬 O(V²) vs 인접 리스트 O(V+E)","DFS — 스택·재귀 · 백트래킹 · 사이클·SCC·위상정렬","BFS — 큐 · 레벨 탐색 · 무가중 최단거리 · 이분 그래프","시간복잡도 O(V+E) (인접 리스트 기준)","위상정렬 — DAG · 진입차수(Kahn) · DFS 후위 순서의 역순","#490★ 그래프 탐색 (DFS·BFS)"],
+      topics:[{n:490,label:"#490★ 그래프 탐색 (DFS·BFS)"},{n:320,label:"#320 DAG · 위상정렬 (Topological Sort)"},{n:335,label:"#335 백트래킹"}] },
+    { id:"algo-sp", layout:"top", tsize:14, label:"최단경로", x:1160, y:3350, r:46, color:"#DC2626",
+      title:"#491★ 최단경로 알고리즘", cat:"🤖 AI 대륙 확장 · 14편 ⑤ 최단경로 알고리즘",
+      sub:["다익스트라 · 벨만포드 · 플로이드-워셜"],
+      desc:"가중 그래프에서 두 정점 사이의 간선 가중치 합이 최소가 되는 경로를 구하는 문제로, 완화(Relaxation: dist[v] = min(dist[v], dist[u] + w))가 기본 연산이에요. 다익스트라는 음수가 아닌 가중치에서 우선순위 큐로 가장 가까운 정점을 확정해 가며 O((V+E) log V)에 구하고, 벨만-포드는 모든 간선을 V−1번 완화(O(VE))해 음수 간선·음수 사이클을 탐지해요. 플로이드-워셜은 경유 정점 k를 하나씩 허용하는 3중 반복 DP로 모든 쌍의 최단거리를 O(V³)에 구해요. RIP(거리 벡터)·OSPF(링크 상태) 라우팅이 같은 원리를 써요.",
+      chips:["완화(Relaxation): dist[v] = min(dist[v], dist[u] + w)","다익스트라 — 우선순위 큐 · O((V+E) log V) · 음수 불가","벨만-포드 — O(VE) · 음수 간선 허용 · 음수 사이클 탐지","플로이드-워셜 — 모든 쌍 · O(V³) · DP 3중 루프 k→i→j","라우팅 연계 — RIP(거리 벡터) · OSPF(링크 상태) · Johnson","#491★ 최단경로 알고리즘"],
+      topics:[{n:491,label:"#491★ 최단경로 알고리즘"},{n:336,label:"#336 크루스칼 · 프림 (MST)"},{n:182,label:"#182 동적 라우팅 (IGP · BGP)"}] },
+    { id:"algo-dp", layout:"top", tsize:14, label:"동적 프로그래밍", x:1450, y:3350, r:48, color:"#7C3AED",
+      title:"#492★ 동적 프로그래밍 (DP)", cat:"🤖 AI 대륙 확장 · 14편 ⑥ 동적 프로그래밍 (DP)",
+      sub:["최적 부분 구조 · 메모이제이션 vs 타뷸레이션"],
+      desc:"큰 문제를 작은 부분 문제로 나눠 그 해를 저장·재사용하며 전체 최적해를 구하는 설계 기법이에요. 최적 부분 구조와 중복 부분 문제 두 조건을 만족해야 하고, 상태·점화식·초기값으로 표현해요. 하향식 메모이제이션은 재귀 + 캐시로 필요한 부분 문제만 계산하고, 상향식 타뷸레이션은 반복문으로 표를 순서대로 채워요. 피보나치는 O(2^n) → O(n)으로, 0/1 배낭 O(nW)·LCS는 2차원 표로 풀며, 부분 문제가 겹치지 않는 분할 정복과 달라요.",
+      chips:["두 조건: 최적 부분 구조 + 중복 부분 문제","상태(변수) · 점화식(Transition) · 초기값(Base Case)","메모이제이션(하향식·재귀+캐시) vs 타뷸레이션(상향식·표)","피보나치 O(2^n) → O(n) · 배낭 O(nW) · LCS","분할 정복(겹침 없음) · 그리디와의 차이","#492★ 동적 프로그래밍 (DP)"],
+      topics:[{n:492,label:"#492★ 동적 프로그래밍 (DP)"},{n:335,label:"#335 백트래킹"},{n:315,label:"#315 알고리즘 복잡도 · O-Notation"}] },
+    { id:"ai-dlparam", layout:"top", tsize:14, label:"파라미터·하이퍼", x:2500, y:3055, r:48, color:"#0D9488",
+      title:"#497★ 딥러닝 파라미터 · 하이퍼파라미터", cat:"🤖 AI 대륙 확장 · 17편 딥러닝 파라미터와 하이퍼파라미터",
+      sub:["W/b(역전파) vs 학습률/배치/드롭아웃"],
+      desc:"학습 파라미터는 데이터로부터 역전파와 경사하강법으로 값이 갱신되는 모델 내부 변수(가중치 W·편향 b)이고, 하이퍼파라미터는 사람이 학습 전에 정해 학습 중 데이터로 갱신되지 않는 설정값이에요. 학습률 η(너무 크면 발산·진동, 작으면 느린 수렴), 배치 크기, 에포크, 은닉층·뉴런 수, 활성화 함수, 드롭아웃·정규화 계수 λ, 옵티마이저(Adam·SGD)가 대표적이에요. 가중치는 모델 파일(.pt·.ckpt)에, 하이퍼파라미터는 config·로그에 따로 기록해 재현성을 확보하고, Grid·Random·Bayesian Search·Hyperband로 튜닝해요.",
+      chips:["파라미터 W·b — 역전파·경사하강법으로 갱신 · 모델에 저장","하이퍼파라미터 — 사람이 설정 · 학습 중 불변","학습률 η — 발산·진동 vs 느린 수렴 · 스케줄러·워밍업","배치 크기·에포크 · 조기 종료(Early Stopping)","구조(층·뉴런·활성화) · 정규화(드롭아웃·L2 λ) · Adam(β1·β2)","튜닝: Grid · Random · Bayesian Search · Hyperband","#497★ 딥러닝 파라미터 · 하이퍼파라미터"],
+      topics:[{n:497,label:"#497★ 딥러닝 파라미터 · 하이퍼파라미터"},{n:376,label:"#376 순전파·가중치·역전파"},{n:456,label:"#456 경사하강법 (Gradient Descent)"},{n:375,label:"#375 오버피팅·언더피팅"}] },
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"전과목 출발", bend:0, lx:-50, ly:0 },
@@ -1561,6 +1604,14 @@ const INITIAL = {
     { id:"e-socket-iot", from:"net-socket", to:"net-iotproto", color:"#0D9488", width:4, dash:[9, 7], arrows:"end", label:"경량 IoT 메시징", bend:0, lx:0, ly:0 },
     { id:"e-osi7-vpn", from:"net-osi7", to:"net-vpn", color:"#0369A1", width:4, dash:[9, 7], arrows:"end", label:"암호화 터널링", bend:-20, lx:0, ly:20 },
     { id:"e-vpn-cdn", from:"net-vpn", to:"net-cdn", color:"#0891B2", width:4, dash:[9, 7], arrows:"end", label:"엣지 캐싱·가속", bend:0, lx:0, ly:0 },
+    /* ===== 14·17편(알고리즘·자료구조 + #497★) 신규 연결선 7개 (전부 알약형 연결 이유 라벨) ===== */
+    { id:"e-dbidx-bsearch", from:"db-idx", to:"algo-bsearch", color:"#4F46E5", width:4, dash:[9, 7], arrows:"end", label:"정렬 기반 탐색", bend:20, lx:0, ly:0 },
+    { id:"e-bsearch-hash", from:"algo-bsearch", to:"algo-hash", color:"#0891B2", width:4, dash:[9, 7], arrows:"end", label:"O(1) 주소 매핑", bend:0, lx:0, ly:0 },
+    { id:"e-hash-sort", from:"algo-hash", to:"algo-sort", color:"#D97706", width:4, dash:[9, 7], arrows:"end", label:"정렬·비교 전략", bend:0, lx:0, ly:0 },
+    { id:"e-sort-dfsbfs", from:"algo-sort", to:"algo-dfsbfs", color:"#059669", width:4, dash:[9, 7], arrows:"end", label:"그래프 순회", bend:0, lx:0, ly:0 },
+    { id:"e-dfsbfs-sp", from:"algo-dfsbfs", to:"algo-sp", color:"#DC2626", width:4, dash:[9, 7], arrows:"end", label:"가중 최단거리", bend:0, lx:0, ly:0 },
+    { id:"e-sp-dp", from:"algo-sp", to:"algo-dp", color:"#7C3AED", width:4, dash:[9, 7], arrows:"end", label:"중복 부분문제 최적화", bend:0, lx:0, ly:0 },
+    { id:"e-ai2-dlparam", from:"ai2", to:"ai-dlparam", color:"#0D9488", width:4, dash:[9, 7], arrows:"end", label:"학습 제어·튜닝", bend:620, lx:0, ly:0 },
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -1589,7 +1640,7 @@ const FONT_CSS = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothi
 const PRESET = ['#5BC0AF','#B5179E','#F5B800','#E11D48','#4F46E5','#06B6D4','#059669','#EA580C','#2563EB','#7C3AED','#0EA5E9','#0D9488','#D97706','#EC4899','#10B981','#64748B','#F2672E','#0284C7'];
 const GROUPS = {
   /* ── 상단 대륙 칩 (대륙 단위 묶음) ── */
-  ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua','rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459','dc462','ml-tree','ml-ens','ml-svm','ml-unsup-alg','ml-rl-alg'],
+  ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua','rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459','dc462','ml-tree','ml-ens','ml-svm','ml-unsup-alg','ml-rl-alg','algo-bsearch','algo-hash','algo-sort','algo-dfsbfs','algo-sp','algo-dp','ai-dlparam'],
   caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366','neuro461','mem-tlb','mem-cache','mem-mesi','mem-fault','mem-thrash','cpu-sched','caos-dpu','caos-tia942','caos-ciscrisc','caos-dma','caos-syscall','caos-ctxswitch','caos-banker','caos-prioinv'],
   net: ['net1','net2','net3','net4','net-osi7','net-arq','net-cong','net-socket','net-iotproto','net-vpn','net-cdn'],
   sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam','sc-src','sc-build','sc-arti','sc-deploy','sw-test','sw-deploy','sw-flag','sw-release','sw-msa','sw-contract','sw-qaqc','sw-safety','sw-drgd'],
@@ -1645,7 +1696,10 @@ const FEATURES = [
   { name:'CA/OS 11편 ② #479★ CISC vs RISC · #478★ DMA · #482★ 시스템 콜 · #483★ 문맥교환', ids:['caos-ciscrisc','caos-dma','caos-syscall','caos-ctxswitch'] },
   { name:'CA/OS 11편 ② #480★ 은행가 알고리즘 · #481★ 우선순위 역전 · 상속', ids:['caos-banker','caos-prioinv'] },
   { name:'네트워크 12편 ① #484★ 슬라이딩 윈도우·오류제어(ARQ) · #486★ TCP 혼잡제어 · #485★ IoT 프로토콜(MQTT·CoAP)', ids:['net-arq','net-cong','net-iotproto'] },
-  { name:'네트워크 22편 ② #508★ OSI 7계층 · #505★ 소켓 통신 · #506★ VPN · #507★ CDN', ids:['net-osi7','net-socket','net-vpn','net-cdn'] }
+  { name:'네트워크 22편 ② #508★ OSI 7계층 · #505★ 소켓 통신 · #506★ VPN · #507★ CDN', ids:['net-osi7','net-socket','net-vpn','net-cdn'] },
+  { name:'AI 14편 ① #487★ 이진탐색 · #488★ 해시 테이블·충돌 해결 · #489★ 정렬 알고리즘 비교', ids:['algo-bsearch','algo-hash','algo-sort'] },
+  { name:'AI 14편 ② #490★ 그래프 탐색(DFS·BFS) · #491★ 최단경로 · #492★ 동적 프로그래밍(DP)', ids:['algo-dfsbfs','algo-sp','algo-dp'] },
+  { name:'AI 17편 #497★ 딥러닝 파라미터 · 하이퍼파라미터', ids:['ai-dlparam'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10','br7'];
@@ -1911,7 +1965,8 @@ const EMPHASIS_EDGES = new Set([
   'e-swarch-msa', 'e-swtest-contract', 'e-swqa-qaqc', 'e-swqa-safety', 'e-swdevops-drgd',
   'e-dbdesign-model4', 'e-model4-crud', 'e-dbtx-imdb', 'e-dbdist-dwolap', 'e-dwolap-mesh', 'e-mesh-dmbok',
   'e-9-dpu', 'e-aidc-tia942', 'e-dpu-ciscrisc', 'e-8-dma', 'e-dma-syscall', 'e-syscall-ctxswitch', 'e-cpusched-banker', 'e-banker-prioinv',
-  'e-net2-osi7', 'e-osi7-arq', 'e-arq-cong', 'e-cong-socket', 'e-socket-iot', 'e-osi7-vpn', 'e-vpn-cdn'
+  'e-net2-osi7', 'e-osi7-arq', 'e-arq-cong', 'e-cong-socket', 'e-socket-iot', 'e-osi7-vpn', 'e-vpn-cdn',
+  'e-dbidx-bsearch', 'e-bsearch-hash', 'e-hash-sort', 'e-sort-dfsbfs', 'e-dfsbfs-sp', 'e-sp-dp', 'e-ai2-dlparam'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
