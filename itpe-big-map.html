@@ -1231,6 +1231,43 @@ const INITIAL = {
       desc:"DR Drill은 BCP·DRP 계획과 절차를 정기적으로 검증하는 재해복구 훈련(RTO·RPO 측정·페일오버/페일백)이고, Game Day는 장애를 실제로 주입해 정상상태 가설과 탐지·대응·복구 역량을 시험하는 카오스 엔지니어링 행사예요(MTTD·폭발 반경 제한·자동 중단). #29 SLI·SLO·SLA와 에러 버짓으로 서비스 수준을 정하고, #125 공공 정보시스템 SOP(표준운영절차 13대 절차·등급 A1~A4)로 운영을 표준화해요.",
       chips:["DR Drill(RTO/RPO·페일오버) vs Game Day(결함 주입·MTTD)","#29 SLI·SLO·SLA · 에러 버짓(Error Budget)","#125 공공 정보시스템 SOP (13대 절차 · A1~A4)","#349 DR Drill vs Game Day"],
       topics:[{n:349,label:"#349 DR Drill vs Game Day"},{n:29,label:"#29 SLI·SLO·SLA와 에러 버짓"},{n:125,label:"#125 공공 정보시스템 SOP"}] },
+    /* ===== 8·9편(DB ①·②) 신규 6토픽 #470★~#475★ — 데이터 모델링 4단계·CRUD 매트릭스·In-Memory DB·DW·OLAP·데이터 메시·데이터 거버넌스 ===== */
+    { id:"db-modeling4", layout:"top", tsize:14, label:"데이터 모델링 4단계", x:-900, y:2420, r:52, color:"#059669",
+      title:"#472★ 데이터 모델링 4단계 (요·개·논·물)", cat:"🗄️ DB 대륙 확장 · 데이터 모델링 4단계 (요구→개념→논리→물리)",
+      sub:["구·연·제 · 추·단·명"],
+      desc:"업무 요구를 데이터베이스 구현 구조로 옮기는 4단계 설계 절차예요. ① 요구사항 분석 — 인터뷰·설문으로 업무 규칙·데이터 요구를 수집해 요구사항 정의서·용어사전을 만들어요. ② 개념적 모델링 — 핵심 엔터티·관계·속성으로 개념 ERD를 그려요(DBMS 독립, 현업 소통). ③ 논리적 모델링 — 식별자·정규화(도·부·이·결)·관계형 매핑으로 논리 ERD를 완성해요. ④ 물리적 모델링 — 테이블·타입·제약·인덱스·파티션·반정규화로 성능을 최적화해요(DBMS 종속). 모델 3요소는 구조·연산·제약조건, 원칙은 추상화·단순화·명확화예요.",
+      chips:["요·개·논·물 — 요구사항 분석→개념→논리→물리","개념 ERD(DBMS 독립) → 논리 ERD(정규화·키) → 물리 ERD","모델 3요소: 구조·연산·제약조건","원칙: 추상화·단순화·명확화","#472★ 데이터 모델링 4단계"],
+      topics:[{n:472,label:"#472★ 데이터 모델링 4단계 (요·개·논·물)"},{n:42,label:"#42 정규화(1NF~BCNF)·반정규화"},{n:271,label:"#271 데이터베이스 무결성 제약"}] },
+    { id:"db-crud", layout:"top", tsize:15, label:"CRUD 매트릭스", x:-480, y:2540, r:46, color:"#0F766E",
+      title:"#475★ CRUD 매트릭스", cat:"🗄️ DB 대륙 확장 · CRUD 매트릭스 (프로세스×엔터티 모델 검증)",
+      sub:["프로세스×엔터티 · 검증·클러스터링"],
+      desc:"행=업무 프로세스, 열=데이터 엔터티, 셀=C·R·U·D로 데이터 모델의 완전성·일관성을 검증하는 정적 분석 도구예요. ① 프로세스·엔터티 목록 확보 → ② 프로세스별 연산을 C·R·U·D(CR·RUD 같은 조합)로 표기 → ③ 생성(C) 없는 엔터티·고립 엔터티·조회 전용 엔터티 검증 → ④ 보완해요. 한 트랜잭션의 C·U·D 엔터티 집합으로 트랜잭션을 분석하고, 엔터티 상관도가 높은 것끼리 묶어 업무 영역을 분할(클러스터링)하며, 변경 시 영향도 추적과 #144 MSA 경계 분할의 근거가 돼요.",
+      chips:["행=프로세스 · 열=엔터티 · 셀=C·R·U·D","C/R/U/D 누락(생성 없는 엔터티) · 고립 엔터티 검증","트랜잭션 분석 (C·U·D 엔터티 집합)","엔터티 상관도 클러스터링 → 업무 영역 분할·영향도","→ #144 MSA 경계 분할 근거","#475★ CRUD 매트릭스"],
+      topics:[{n:475,label:"#475★ CRUD 매트릭스"},{n:472,label:"#472★ 데이터 모델링 4단계 (요·개·논·물)"},{n:144,label:"#144 모듈러 모놀리스 vs MSA vs EDA"}] },
+    { id:"db-imdb", layout:"top", tsize:15, label:"In-Memory DB", x:-1330, y:2370, r:48, color:"#047857",
+      title:"#471★ In-Memory DB (IMDB)", cat:"🗄️ DB 대륙 확장 · In-Memory DB (RAM 상주·HTAP)",
+      sub:["로·스·체·복 · 컬럼 저장 · HTAP"],
+      desc:"데이터와 인덱스를 모두 주 메모리(RAM)에 상주시켜 디스크 I/O 병목 없이 처리하는 DBMS예요. 휘발성 문제를 지속성 4대 기법(로·스·체·복 — 트랜잭션 로그·스냅샷·체크포인트·복제)으로 해결하고, 컬럼 저장·압축과 래치 프리·MVCC로 처리량을 높여요. 행 저장은 OLTP, 컬럼 저장은 OLAP에 유리해 한 엔진에서 둘 다 처리하는 HTAP가 가능하고, CXL 메모리 풀·스케일업으로 확장해요(Redis·SAP HANA·Oracle TimesTen).",
+      chips:["주 메모리(RAM) 상주 · 디스크 I/O 병목 제거","지속성 4대 기법: 로·스·체·복 (로그·스냅샷·체크포인트·복제)","컬럼 저장·압축 · 래치 프리 · MVCC","HTAP (OLTP+OLAP) · CXL 메모리 풀","#471★ In-Memory DB (IMDB)"],
+      topics:[{n:471,label:"#471★ In-Memory DB (IMDB)"},{n:398,label:"#398 ACID"},{n:150,label:"#150 DB 장애 복구 (WAL·ARIES)"}] },
+    { id:"db-dwolap", layout:"top", tsize:14, label:"DW·OLAP", x:-2300, y:2200, r:50, color:"#059669",
+      title:"#473★ 데이터 웨어하우스(DW)·OLAP", cat:"🗄️ DB 대륙 확장 · 데이터 웨어하우스(DW)·OLAP (다차원 분석 저장소)",
+      sub:["주·통·시·비 · 스타·스노우플레이크","롤·드·슬·다·피"],
+      desc:"의사결정 지원을 위해 원천 데이터를 주제별로 모아 다차원 모델로 집계·분석하는 저장소예요. 인몬 4특성(주·통·시·비 — 주제 중심·통합·시계열·비휘발성), 사실(Fact)·차원(Dimension) 테이블과 Grain, 스타 스키마 vs 스노우플레이크 스키마, OLAP 연산(롤·드·슬·다·피 — Roll-up·Drill-down·Slice·Dice·Pivot)이 핵심이에요. 원천(OLTP)→ETL→ODS→DW→데이터 마트→OLAP·BI 흐름이고, 데이터 레이크(#269)와 레이크하우스로 이어져요.",
+      chips:["인몬 4특성: 주·통·시·비","사실(Fact)·차원(Dimension) 테이블 · Grain","스타 vs 스노우플레이크 스키마","OLAP 5연산: 롤·드·슬·다·피","원천(OLTP)→ETL→ODS→DW→마트→OLAP·BI","#473★ 데이터 웨어하우스(DW)·OLAP"],
+      topics:[{n:473,label:"#473★ 데이터 웨어하우스(DW)·OLAP"},{n:269,label:"#269 데이터 레이크 · 스웜프"},{n:270,label:"#270 데이터 품질관리 · 관측가능성"}] },
+    { id:"db-mesh", layout:"top", tsize:15, label:"데이터 메시", x:-2330, y:2540, r:46, color:"#0D9488",
+      title:"#470★ 데이터 메시 (Data Mesh)", cat:"🗄️ DB 대륙 확장 · 데이터 메시 (도메인 탈중앙화)",
+      sub:["도·프·셀·연 · 데이터 제품 · 패브릭 비교"],
+      desc:"중앙 데이터 레이크·중앙 데이터팀 병목을 도메인 분산 소유로 푸는 사회-기술적 데이터 아키텍처예요(Zhamak Dehghani, 2019). ① 도메인 중심 소유권 — DDD 바운디드 컨텍스트를 데이터 소유 경계로. ② 데이터 제품화(Data as a Product) — 발견·접근·신뢰·자기설명 4특성 + 데이터 계약. ③ 셀프 서비스 데이터 인프라 — 도메인 팀이 중앙 요청 없이 제품을 만드는 공용 플랫폼. ④ 연합형 컴퓨테이셔널 거버넌스 — 규칙은 함께 정하고 점검은 자동화. 중앙 통합형 데이터 패브릭(#50)과 비교돼요.",
+      chips:["① 도메인 중심 소유권 (Bounded Context)","② 데이터 제품화 (4특성 · 데이터 계약)","③ 셀프 서비스 데이터 인프라","④ 연합형 컴퓨테이셔널 거버넌스","데이터 패브릭(#50) 중앙 통합형과 비교","#470★ 데이터 메시 (Data Mesh)"],
+      topics:[{n:470,label:"#470★ 데이터 메시 (Data Mesh)"},{n:50,label:"#50 데이터 패브릭 vs 데이터 메시"},{n:269,label:"#269 데이터 레이크 · 스웜프"}] },
+    { id:"db-dmbok", layout:"top", tsize:14, label:"데이터 거버넌스", x:-1980, y:2720, r:48, color:"#0F766E",
+      title:"#474★ 데이터 거버넌스 (DAMA-DMBOK2)", cat:"🗄️ DB 대륙 확장 · 데이터 거버넌스 (DAMA-DMBOK2)",
+      sub:["원·조·프 · 11대 지식영역 · CDO/스튜어드"],
+      desc:"데이터에 대한 의사결정 권한·통제를 정의하고 행사하는 체계예요. 3요소 원·조·프(원칙·조직·프로세스)로 정하고, 표준화 4요소 용·단·도·코(용어·단어·도메인·코드 사전)와 품질·메타데이터 관리를 실행해요. DAMA-DMBOK2는 데이터 관리를 11대 지식영역으로 체계화한 표준 안내서이고, CDO·데이터 오너(최종 책임)·스튜어드(실무 관리)·위원회의 역할을 RACI로 정의해요. 거버넌스(What/Who)와 데이터 관리(How)를 구분해요.",
+      chips:["3요소: 원·조·프 (원칙·조직·프로세스)","표준화 4요소: 용·단·도·코","DAMA-DMBOK2 11대 지식영역","CDO · 오너 · 스튜어드 · 위원회(RACI)","거버넌스(What/Who) vs 관리(How)","#474★ 데이터 거버넌스 (DAMA-DMBOK2)"],
+      topics:[{n:474,label:"#474★ 데이터 거버넌스 (DAMA-DMBOK2)"},{n:62,label:"#62 데이터 리니지 · 카탈로그"},{n:267,label:"#267 데이터 가치평가 · 자산화"}] },
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"전과목 출발", bend:0, lx:-50, ly:0 },
@@ -1408,6 +1445,13 @@ const INITIAL = {
     { id:"e-swqa-qaqc", from:"sw-qa", to:"sw-qaqc", color:"#BE123C", width:4, dash:[9, 7], arrows:"end", label:"예방·검출·CoQ", bend:-5, lx:10, ly:0 },
     { id:"e-swqa-safety", from:"sw-qa", to:"sw-safety", color:"#BE123C", width:4, dash:[9, 7], arrows:"end", label:"위험원·결함 분석", bend:0, lx:0, ly:0 },
     { id:"e-swdevops-drgd", from:"sw-devops", to:"sw-drgd", color:"#0369A1", width:4, dash:[9, 7], arrows:"end", label:"복원력·SLA 검증", bend:-385, lx:0, ly:-30 },
+    /* ===== 8·9편(DB ①·②) 신규 연결선 6개 (전부 알약형 연결 이유 라벨) ===== */
+    { id:"e-dbdesign-model4", from:"db-design", to:"db-modeling4", color:"#059669", width:4, dash:[9, 7], arrows:"end", label:"4단계 설계 절차", bend:-110, lx:10, ly:0 },
+    { id:"e-model4-crud", from:"db-modeling4", to:"db-crud", color:"#0F766E", width:4, dash:[9, 7], arrows:"end", label:"모델 검증·영향도", bend:0, lx:0, ly:-20 },
+    { id:"e-dbtx-imdb", from:"db-tx", to:"db-imdb", color:"#047857", width:4, dash:[9, 7], arrows:"end", label:"RAM 상주·고속 처리", bend:0, lx:0, ly:0 },
+    { id:"e-dbdist-dwolap", from:"db-dist", to:"db-dwolap", color:"#059669", width:4, dash:[9, 7], arrows:"end", label:"다차원 분석 저장소", bend:0, lx:0, ly:0 },
+    { id:"e-dwolap-mesh", from:"db-dwolap", to:"db-mesh", color:"#0D9488", width:4, dash:[9, 7], arrows:"end", label:"도메인 탈중앙화", bend:0, lx:0, ly:0 },
+    { id:"e-mesh-dmbok", from:"db-mesh", to:"db-dmbok", color:"#0F766E", width:4, dash:[9, 7], arrows:"end", label:"연합 거버넌스", bend:0, lx:30, ly:-60 },
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -1443,7 +1487,7 @@ const GROUPS = {
   sec: ['4','5','6','aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','sec7-infra','sec7-svc','n2sf','pet','robot453','zt-svid','zt-obo'],
   cloud: ['sov-data','sov-ai','sov-oss','sov-multi','cloudnative','cloudsec','sc-src','sc-build','sc-arti','sc-deploy'],
   pm: ['sw-qa','pm-deploy','pm-agile','pm-pmbok','pm-value','sw-test','sw-deploy','sw-flag','sw-release'],
-  db: ['db-design','db-tx','db-idx','db-dist','db-lsm','db-bloom','db-aries','db-iso'],
+  db: ['db-design','db-tx','db-idx','db-dist','db-lsm','db-bloom','db-aries','db-iso','db-modeling4','db-crud','db-imdb','db-dwolap','db-mesh','db-dmbok'],
   /* ── 옛 세부 점프 그룹 (호환용 유지) ── */
   spine: ['1','2','3','4','5','6','7','8','9','br1','pet'],
   chipcloud: ['9','gpgpu','allreduce','aidc','net1'],
@@ -1483,7 +1527,11 @@ const FEATURES = [
   { name:'SW 6편 ① 아키텍처 전환 — MSA 전환(스트랭글러 피그·Saga/Outbox·DB per Service·IDP #260)', ids:['sw-msa'] },
   { name:'SW 6편 ② #468★ 계약 테스트(CDC·Pact·Spring Cloud Contract·Contract Broker·can-i-deploy)', ids:['sw-contract'] },
   { name:'SW 6편 ③ #469★ QA/QC·CoQ · #383 안전성 분석(FTA·FMEA·HAZOP·STPA) · #345 코드 스멜', ids:['sw-qaqc','sw-safety'] },
-  { name:'SW 6편 ④ #349 DR Drill vs Game Day · #29 SLA · #125 SOP', ids:['sw-drgd'] }
+  { name:'SW 6편 ④ #349 DR Drill vs Game Day · #29 SLA · #125 SOP', ids:['sw-drgd'] },
+  { name:'DB 9편 ① #472★ 데이터 모델링 4단계(요·개·논·물) · #475★ CRUD 매트릭스', ids:['db-modeling4','db-crud'] },
+  { name:'DB 8편 ① #471★ In-Memory DB(로·스·체·복 · 컬럼 저장 · HTAP)', ids:['db-imdb'] },
+  { name:'DB 9편 ② #473★ 데이터 웨어하우스(DW)·OLAP(주·통·시·비 · 스타·스노우플레이크 · 롤·드·슬·다·피)', ids:['db-dwolap'] },
+  { name:'DB 8편 ② #470★ 데이터 메시 · #474★ 데이터 거버넌스(DAMA-DMBOK2)', ids:['db-mesh','db-dmbok'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10','br7'];
@@ -1746,7 +1794,8 @@ const EMPHASIS_EDGES = new Set([
   'e-6-ztsvid', 'e-ztsvid-obo',
   'e-dbidx-lsm', 'e-lsm-bloom', 'e-dbtx-aries', 'e-dbtx-iso',
   'e-swqa-test', 'e-pmdeploy-deploy', 'e-deploy-flag', 'e-flag-release',
-  'e-swarch-msa', 'e-swtest-contract', 'e-swqa-qaqc', 'e-swqa-safety', 'e-swdevops-drgd'
+  'e-swarch-msa', 'e-swtest-contract', 'e-swqa-qaqc', 'e-swqa-safety', 'e-swdevops-drgd',
+  'e-dbdesign-model4', 'e-model4-crud', 'e-dbtx-imdb', 'e-dbdist-dwolap', 'e-dwolap-mesh', 'e-mesh-dmbok'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
