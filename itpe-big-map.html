@@ -1452,6 +1452,43 @@ const INITIAL = {
       desc:"과기정통부·한국지능정보사회진흥원(NIA)이 AI 데이터 생애주기 전반의 품질관리 거버넌스·프레임워크와 9대 품질특성(준비성·완전성·유용성·기준 적합성·다양성·구문 정확성·의미 정확성·알고리즘 적정성·유효성) 기반 품질검증 지표·절차를 제시한 가이드라인 v4.0(2026.2, 4권 체계)이에요. 전수 자동검사(스키마·규칙 기반)와 표본 전문가검사를 이중으로 걸고, 생성형(3권 v2.5)·추론형 CoT·ToT(4권 v1.0) 지표로 확장해요.",
       chips:["4권 체계 — 품질관리 / 구축 / 생성형 v2.5 / 신기술 v1.0","9대 품질특성 — 준·완·유·기·다·구·의·알·유","전수 자동검사 + 표본 전문가검사 이중 검증","생애주기 — 계획 → 수집 → 정제 → 가공 → 학습 → 활용","추론형(CoT·ToT) · 멀티모달 확장 지표","#496★ AI 데이터 품질관리 v4.0"],
       topics:[{n:496,label:"#496★ AI 데이터 품질관리 v4.0"},{n:270,label:"#270 데이터 품질관리 · 관측가능성"},{n:62,label:"#62 데이터 리니지 · 카탈로그"}] },
+    /* ===== 19~24편 마지막 신규 6토픽 — #502★ Agile · Waterfall · CBD 비교 · #503★ NoSQL 데이터 모델링 4대 유형 · #504★ AI 슈퍼컴퓨팅 플랫폼 · #509★ 메타버스 · #510★ 핀테크와 오픈뱅킹 · #511★ ISP·ISMP (투자관리 가이드 기준) ===== */
+    { id:"sw-methodology", layout:"top", tsize:14, label:"Agile·Waterfall·CBD", x:160, y:1020, r:58, color:"#0F766E",
+      title:"#502★ Agile · Waterfall · CBD 비교", cat:"SW공학·아키텍처 대륙 확장 · 19편 Agile · Waterfall · CBD 비교",
+      sub:["순차·문서 vs 컴포넌트 재사용 vs 반복·점진"],
+      desc:"SDLC의 요구분석·설계·구현·시험·유지보수 활동을 어떤 순서·산출물·기법으로 수행할지 정한 개발방법론 비교 체계예요. 폭포수(Waterfall)는 요구분석→설계→구현→시험→유지보수를 순차 진행하며 단계별 문서 기준선·검토 게이트를 두고 변경 비용이 후반에 급증해 규제·대규모·안정 요구에 적합해요. CBD는 도메인 분석→컴포넌트 식별·설계·구현→조립으로 재사용 컴포넌트를 조립하는 방식(제공·요구 인터페이스·미들웨어 EJB·COM/DCOM·CORBA)이고, 애자일은 4가치·12원칙·1~4주 스프린트로 반복·점진·고객 협업을 추구해요. 변동성·규모·규제·재사용성 기준으로 선택하고 하이브리드(Water-Scrum-Fall)·테일러링으로 조정해요.",
+      chips:["폭포수(Royce 1970) — 순차·문서 기준선 · 단계 게이트 · 변경 비용 후반 급증","CBD — 도메인 분석→컴포넌트 식별·설계→조립 · 제공·요구 인터페이스","애자일 — 4가치·12원칙 · 1~4주 스프린트 · 백로그·스토리 포인트","선택 기준 — 변동성 · 규모·위험 · 규제·감리 · 재사용성","하이브리드(Water-Scrum-Fall) · 테일러링(#202)","#502★ Agile · Waterfall · CBD 비교"],
+      topics:[{n:502,label:"#502★ Agile · Waterfall · CBD 비교"},{n:240,label:"#240 SDLC (개발 생명주기)"},{n:234,label:"#234 애자일 선언문"},{n:64,label:"#64 애자일 스크럼 3·5·3"},{n:202,label:"#202 개발방법론 테일러링"},{n:225,label:"#225 ISO 21500 · ISO 21502"},{n:382,label:"#382 CMMI (성숙도 모델)"}] },
+    { id:"db-nosql4", layout:"top", tsize:14, label:"NoSQL 4대 유형", x:-1010, y:1710, r:52, color:"#059669",
+      title:"#503★ NoSQL 데이터 모델링 4대 유형", cat:"🗄️ DB 대륙 확장 · 20편 NoSQL 데이터 모델링 4대 유형",
+      sub:["KV · Document · Column · Graph · 쿼리 중심"],
+      desc:"관계형 스키마·조인·수직 확장에 의존하지 않고 유연한 스키마·수평 확장·고가용성을 지향하는 NoSQL의 4대 저장 모델을 쿼리 중심(Query-driven)으로 설계하는 데이터 모델링 기법이에요. Key-Value(Redis·DynamoDB)는 키→값 해시 O(1) 조회, Document(MongoDB·JSON/BSON)는 유연 스키마 문서·컬렉션, Column-Family(Cassandra·HBase)는 행 키·컬럼 패밀리·타임스탬프, Graph(Neo4j)는 노드·엣지로 다중 홉 관계 탐색에 강해요. 임베딩(1:1·1:소수·함께 읽기)과 참조(1:N 대량·N:M)를 선택하고, BASE·CAP·PACELC·QUORUM(R+W>N)·역정규화로 일관성과 성능을 맞춰요.",
+      chips:["Key-Value — Redis·DynamoDB · 키→값 O(1) · TTL·GSI","Document — MongoDB·JSON/BSON · 유연 스키마 · 16MB 제한","Column-Family — Cassandra·HBase · 파티션 키·클러스터링 키·LSM-Tree","Graph — Neo4j·Cypher · index-free adjacency · 다중 홉 탐색","Query-driven · 임베딩 vs 참조 · BASE·CAP · R+W>N","#503★ NoSQL 데이터 모델링 4대 유형"],
+      topics:[{n:503,label:"#503★ NoSQL 데이터 모델링 4대 유형"},{n:472,label:"#472 데이터 모델링 4단계"},{n:42,label:"#42 정규화(1NF~BCNF)·반정규화"},{n:15,label:"#15 CAP & PACELC"},{n:398,label:"#398 ACID (트랜잭션 4대 속성)"},{n:268,label:"#268 분산 데이터베이스 · 투명성"},{n:426,label:"#426 Cloud-Native DB & Polyglot Persistence"}] },
+    { id:"caos-aisuper", layout:"top", tsize:14, label:"AI 슈퍼컴퓨팅", x:340, y:2440, r:48, color:"#0284C7",
+      title:"#504★ AI 슈퍼컴퓨팅 플랫폼", cat:"⚡ CA/OS 대륙 확장 · 21편 AI 슈퍼컴퓨팅 플랫폼",
+      sub:["NVLink·IB/RoCE·Lustre·Slurm · 슈퍼컴 6호기 한강"],
+      desc:"대규모 GPU 클러스터와 고속 인터커넥트·병렬 스토리지·오케스트레이션·냉각·전력을 통합해 대규모 AI 학습·추론을 수행하는 컴퓨팅 인프라 플랫폼이에요. 8-GPU HGX 노드·GB200 NVL72 랙을 NVLink(스케일업)·InfiniBand NDR 400Gb/s·RoCEv2(스케일아웃)로 잇고, Ring All-Reduce(NCCL)·Lustre·GPFS·GPUDirect Storage·Slurm·Kubernetes로 학습을 굴러가게 해요. 랙당 100kW 이상 발열을 DLC 직접수랭·액침냉각과 PUE(1.03~1.1)로 잡고, 국내에는 슈퍼컴 6호기 '한강'(GPU 8,496개·342.6 PF·세계 12위, 2026-12 가동)과 국가AI컴퓨팅센터(해남 솔라시도·1.5만 GPU)가 있어요.",
+      chips:["GPU 8-GPU HGX 노드 · GB200 NVL72 랙(72 GPU)","스케일업 NVLink(NVSwitch) vs 스케일아웃 IB NDR 400Gb/s·RoCEv2","All-Reduce(NCCL) · Lustre·GPFS · GPUDirect Storage","오케스트레이션 — Slurm(선점·백필) · Kubernetes(Volcano·Kueue)","냉각 — DLC 직접수랭·액침냉각 · PUE 1.03~1.1","국내 — 슈퍼컴 6호기 '한강'(342.6 PF·세계 12위) · 국가AI컴퓨팅센터","#504★ AI 슈퍼컴퓨팅 플랫폼"],
+      topics:[{n:504,label:"#504★ AI 슈퍼컴퓨팅 플랫폼"},{n:366,label:"#366 AI 팩토리 (AI Factory)"},{n:91,label:"#91 AI 데이터센터 (AIDC)"},{n:152,label:"#152 All-Reduce (집합 통신)"},{n:367,label:"#367 AI Native Infrastructure"},{n:117,label:"#117 AI 반도체 · 지능형 반도체 · AIDC"}] },
+    { id:"ai-metaverse", layout:"top", tsize:14, label:"메타버스", x:2700, y:3250, r:44, color:"#8B5CF6",
+      title:"#509★ 메타버스 (Metaverse)", cat:"🤖 AI 대륙 확장 · 23편 메타버스 (Metaverse)",
+      sub:["ASF 4유형(AR·거울세계·VR·라이프로깅) · NFT·공간 컴퓨팅"],
+      desc:"현실과 가상이 3차원 공간에서 연결되어 아바타로 사회·경제·문화 활동을 하는 가상융합세계예요. ASF Metaverse Roadmap(2007)의 4대 유형 — 증강현실(AR)·거울세계(Mirror World)·가상현실(VR)·라이프로깅(Lifelogging)으로 나누고, XR·공간 컴퓨팅·아바타·디지털 트윈·클라우드 렌더링·5G/엣지가 핵심 기술이에요. 블록체인·NFT로 가상융합경제(희소성·소유권)를 만들고, 프라이버시 침해·아바타 성범죄·상호운용성 표준 부재(OpenXR·glTF로 대응)가 역기능이에요.",
+      chips:["ASF 4대 유형 — 증강현실(AR) · 거울세계 · 가상현실(VR) · 라이프로깅","XR · 공간 컴퓨팅 · 아바타·디지털 휴먼 · 클라우드 렌더링","가상융합경제 — 블록체인·NFT(희소성·소유권) · P2E","표준 — OpenXR · glTF·USDZ · MPEG-I(ISO/IEC 23090)","역기능 — 프라이버시 · 아바타 성범죄·딥페이크 · 표준 부재","#509★ 메타버스 (Metaverse)"],
+      topics:[{n:509,label:"#509★ 메타버스 (Metaverse)"},{n:43,label:"#43 디지털 트윈 & CPS"},{n:106,label:"#106 블록체인 유형 · CBDC"},{n:66,label:"#66 멀티모달 AI · VLM"},{n:338,label:"#338 AI 스마트안경"}] },
+    { id:"pm-fintech", layout:"top", tsize:14, label:"핀테크·오픈뱅킹", x:-2290, y:520, r:52, color:"#2563EB",
+      title:"#510★ 핀테크와 오픈뱅킹", cat:"📊 경영·PM 대륙 확장 · 24편 ① 핀테크와 오픈뱅킹",
+      sub:["스크래핑→오픈API · 간편결제·마이데이터·전자금융거래법"],
+      desc:"금융과 IT를 결합해 인터넷전문은행·간편결제·마이데이터 같은 새로운 금융 서비스를 만드는 핀테크 생태계예요. 스크래핑(ID·비밀번호 저장·화면 긁기)의 한계를 금융결제원 공동 결제망 기반 표준 오픈API(오픈뱅킹, 2019-12 시범·2020-02 본격 시행)로 전환해 이용자 동의·토큰으로 계좌 조회·이체를 개방해요. 케이뱅크(2017-04)·카카오뱅크(2017-07)·토스뱅크(2021-10) 인터넷전문은행, 본인신용정보관리업 마이데이터(신용정보법·전송요구권, 2021-08 전면 시행), 전자금융거래법과 금융보안원·FDS·FIDO·규제 샌드박스로 보호해요.",
+      chips:["스크래핑(ID·비밀번호 저장) → 오픈API(동의·토큰·전용망)","오픈뱅킹 — 금융결제원 공동 결제망 · 2020-02 본격 시행","인터넷전문은행 — 케이뱅크 · 카카오뱅크 · 토스뱅크","마이데이터 — 신용정보법(2021-08) · 전송요구권","전자금융거래법 · 금융보안원 · FDS · FIDO · 규제 샌드박스","#510★ 핀테크와 오픈뱅킹"],
+      topics:[{n:510,label:"#510★ 핀테크와 오픈뱅킹"},{n:161,label:"#161 공공 마이데이터"},{n:106,label:"#106 블록체인 유형 · CBDC"},{n:167,label:"#167 안면인식 결제·생체인식"},{n:21,label:"#21 제로 트러스트"}] },
+    { id:"pm-ispguide", layout:"top", tsize:14, label:"투자관리 가이드", x:-2560, y:500, r:52, color:"#7C3AED",
+      title:"#511★ ISP·ISMP (투자관리 가이드 기준)", cat:"📊 경영·PM 대륙 확장 · 24편 ② ISP·ISMP (투자관리 가이드 기준)",
+      sub:["2026 제1판 · 규모(500억/50억) · 사전준비도 · 제외 7유형"],
+      desc:"기획예산처(구 기획재정부)와 NIA의 「정보화 투자관리 가이드」(2026 제1판)에 따라 사전준비도로 ISP·ISMP 수립 유형을 정하고 목표모델·통합 이행계획·요건 정의를 수립해 사업 타당성·실현 가능성·규모 적정성 검토를 받는 정보화사업 투자관리 기준이에요. 사전준비도 4문항(목표모델·요구·서비스·기능 상세)이 모두 예면 ISMP, 아니면 ISP이고, 수립 제외 7유형과 규모(대규모 500억↑·국비 300억↑ → 예타, 중규모 50억↑ → ISP/ISMP, 소규모 50억 미만 → 사업계획서)으로 절차를 나눠요. 총구축비는 SW사업 대가산정 가이드(FP)로 산정하고 검토 3분야 6항목으로 예산 반영을 심의해요.",
+      chips:["정보화 투자관리 가이드 2026 제1판(기획예산처·NIA)","사전준비도 4문항 — 모두 예 → ISMP, 그 외 → ISP","규모 — 대규모(500억↑·300억↑ 예타) · 중규모(50억↑) · 소규모(50억 미만)","검토 3분야 6항목 — 타당성 · 실현 가능성 · 규모 적정성","수립 제외 7유형 · 총구축비 FP(SW사업 대가산정 가이드)","#511★ ISP·ISMP (투자관리 가이드 기준)"],
+      topics:[{n:511,label:"#511★ ISP·ISMP (투자관리 가이드 기준)"},{n:115,label:"#115 ISP vs ISMP"},{n:494,label:"#494 민간투자형 SW사업"},{n:252,label:"#252 SW 대가산정 가이드 2025"},{n:251,label:"#251 정보시스템 감리 · PMO"}] },
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"전과목 출발", bend:0, lx:-50, ly:0 },
@@ -1670,6 +1707,13 @@ const INITIAL = {
     { id:"e-pmvalue-privsw", from:"pm-value", to:"pm-privsw", color:"#2563EB", width:4, dash:[9, 7], arrows:"end", label:"민관협력 발주", bend:0, lx:0, ly:0 },
     { id:"e-privsw-egdi", from:"pm-privsw", to:"pm-egdi", color:"#0EA5E9", width:4, dash:[9, 7], arrows:"end", label:"글로벌 전자정부 수준", bend:0, lx:0, ly:0 },
     { id:"e-dmbok-aidq4", from:"db-dmbok", to:"db-aidq4", color:"#059669", width:4, dash:[9, 7], arrows:"end", label:"AI 학습데이터 품질", bend:0, lx:0, ly:0 },
+    /* ===== 19~24편 신규 연결선 6개 (전부 알약형 연결 이유 라벨) ===== */
+    { id:"e-swdevops-methodology", from:"sw-devops", to:"sw-methodology", color:"#0F766E", width:4, dash:[9, 7], arrows:"end", label:"개발 방법론 비교", bend:-20, lx:0, ly:0 },
+    { id:"e-dbdesign-nosql4", from:"db-design", to:"db-nosql4", color:"#059669", width:4, dash:[9, 7], arrows:"end", label:"비관계형 모델링", bend:0, lx:0, ly:0 },
+    { id:"e-factory366-aisuper", from:"factory366", to:"caos-aisuper", color:"#0284C7", width:4, dash:[9, 7], arrows:"end", label:"초대규모 GPU 클러스터", bend:0, lx:0, ly:0 },
+    { id:"e-appglass-metaverse", from:"app-glass", to:"ai-metaverse", color:"#8B5CF6", width:4, dash:[9, 7], arrows:"end", label:"가상융합 플랫폼", bend:40, lx:0, ly:20 },
+    { id:"e-pmvalue-fintech", from:"pm-value", to:"pm-fintech", color:"#2563EB", width:4, dash:[9, 7], arrows:"end", label:"금융 API 개방", bend:0, lx:0, ly:0 },
+    { id:"e-pmvalue-ispguide", from:"pm-value", to:"pm-ispguide", color:"#7C3AED", width:4, dash:[9, 7], arrows:"end", label:"예산·타당성 통제", bend:0, lx:0, ly:0 },
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -1698,14 +1742,14 @@ const FONT_CSS = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothi
 const PRESET = ['#5BC0AF','#B5179E','#F5B800','#E11D48','#4F46E5','#06B6D4','#059669','#EA580C','#2563EB','#7C3AED','#0EA5E9','#0D9488','#D97706','#EC4899','#10B981','#64748B','#F2672E','#0284C7'];
 const GROUPS = {
   /* ── 상단 대륙 칩 (대륙 단위 묶음) ── */
-  ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua','rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459','dc462','ml-tree','ml-ens','ml-svm','ml-unsup-alg','ml-rl-alg','algo-bsearch','algo-hash','algo-sort','algo-dfsbfs','algo-sp','algo-dp','ai-dlparam'],
-  caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366','neuro461','mem-tlb','mem-cache','mem-mesi','mem-fault','mem-thrash','cpu-sched','caos-dpu','caos-tia942','caos-ciscrisc','caos-dma','caos-syscall','caos-ctxswitch','caos-banker','caos-prioinv'],
+  ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua','rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459','dc462','ml-tree','ml-ens','ml-svm','ml-unsup-alg','ml-rl-alg','algo-bsearch','algo-hash','algo-sort','algo-dfsbfs','algo-sp','algo-dp','ai-dlparam','ai-metaverse'],
+  caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366','neuro461','mem-tlb','mem-cache','mem-mesi','mem-fault','mem-thrash','cpu-sched','caos-dpu','caos-tia942','caos-ciscrisc','caos-dma','caos-syscall','caos-ctxswitch','caos-banker','caos-prioinv','caos-aisuper'],
   net: ['net1','net2','net3','net4','net-osi7','net-arq','net-cong','net-socket','net-iotproto','net-vpn','net-cdn'],
-  sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam','sc-src','sc-build','sc-arti','sc-deploy','sw-test','sw-deploy','sw-flag','sw-release','sw-msa','sw-contract','sw-qaqc','sw-safety','sw-drgd'],
+  sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam','sc-src','sc-build','sc-arti','sc-deploy','sw-test','sw-deploy','sw-flag','sw-release','sw-msa','sw-contract','sw-qaqc','sw-safety','sw-drgd','sw-methodology'],
   sec: ['4','5','6','aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','sec7-infra','sec7-svc','n2sf','pet','robot453','zt-svid','zt-obo','sec-agentic10','sec-icsot','sec-webtop10','sec-deepfake','sec-privacy'],
   cloud: ['sov-data','sov-ai','sov-oss','sov-multi','cloudnative','cloudsec','sc-src','sc-build','sc-arti','sc-deploy'],
-  pm: ['sw-qa','pm-deploy','pm-agile','pm-pmbok','pm-value','pm-privsw','pm-egdi','sw-test','sw-deploy','sw-flag','sw-release'],
-  db: ['db-design','db-tx','db-idx','db-dist','db-lsm','db-bloom','db-aries','db-iso','db-modeling4','db-crud','db-imdb','db-dwolap','db-mesh','db-dmbok','db-aidq4'],
+  pm: ['sw-qa','pm-deploy','pm-agile','pm-pmbok','pm-value','pm-privsw','pm-egdi','pm-fintech','pm-ispguide','sw-test','sw-deploy','sw-flag','sw-release'],
+  db: ['db-design','db-tx','db-idx','db-dist','db-lsm','db-bloom','db-aries','db-iso','db-modeling4','db-crud','db-imdb','db-dwolap','db-mesh','db-dmbok','db-aidq4','db-nosql4'],
   /* ── 옛 세부 점프 그룹 (호환용 유지) ── */
   spine: ['1','2','3','4','5','6','7','8','9','br1','pet'],
   chipcloud: ['9','gpgpu','allreduce','aidc','net1'],
@@ -1760,7 +1804,10 @@ const FEATURES = [
   { name:'AI 17편 #497★ 딥러닝 파라미터 · 하이퍼파라미터', ids:['ai-dlparam'] },
   { name:'보안 15·18편 ① #493★ OWASP 에이전트형 AI Top 10 (2026) · #498★ ICS/OT 보안', ids:['sec-agentic10','sec-icsot'] },
   { name:'보안 18편 ② #499★ OWASP 웹 Top 10 (2025) · #500★ 딥페이크 대응기술 · #501★ 개인정보 안전성 확보조치', ids:['sec-webtop10','sec-deepfake','sec-privacy'] },
-  { name:'PM·DB 16편 #494★ 민간투자형 SW사업 · #495★ UN 전자정부평가 · #496★ AI 데이터 품질관리 v4.0', ids:['pm-privsw','pm-egdi','db-aidq4'] }
+  { name:'PM·DB 16편 #494★ 민간투자형 SW사업 · #495★ UN 전자정부평가 · #496★ AI 데이터 품질관리 v4.0', ids:['pm-privsw','pm-egdi','db-aidq4'] },
+  { name:'SW·DB 19·20편 #502★ Agile·Waterfall·CBD 비교 · #503★ NoSQL 데이터 모델링 4대 유형', ids:['sw-methodology','db-nosql4'] },
+  { name:'CA/OS·AI 21·23편 #504★ AI 슈퍼컴퓨팅 플랫폼 · #509★ 메타버스', ids:['caos-aisuper','ai-metaverse'] },
+  { name:'PM 24편 #510★ 핀테크와 오픈뱅킹 · #511★ ISP·ISMP (투자관리 가이드 기준)', ids:['pm-fintech','pm-ispguide'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10','br7'];
@@ -2028,7 +2075,8 @@ const EMPHASIS_EDGES = new Set([
   'e-9-dpu', 'e-aidc-tia942', 'e-dpu-ciscrisc', 'e-8-dma', 'e-dma-syscall', 'e-syscall-ctxswitch', 'e-cpusched-banker', 'e-banker-prioinv',
   'e-net2-osi7', 'e-osi7-arq', 'e-arq-cong', 'e-cong-socket', 'e-socket-iot', 'e-osi7-vpn', 'e-vpn-cdn',
   'e-dbidx-bsearch', 'e-bsearch-hash', 'e-hash-sort', 'e-sort-dfsbfs', 'e-dfsbfs-sp', 'e-sp-dp', 'e-ai2-dlparam',
-  'e-153-agentic10', 'e-agentic10-deepfake', 'e-opcua-icsot', 'e-sec7svc-webtop10', 'e-sec7infra-privacy', 'e-pmvalue-privsw', 'e-privsw-egdi', 'e-dmbok-aidq4'
+  'e-153-agentic10', 'e-agentic10-deepfake', 'e-opcua-icsot', 'e-sec7svc-webtop10', 'e-sec7infra-privacy', 'e-pmvalue-privsw', 'e-privsw-egdi', 'e-dmbok-aidq4',
+  'e-swdevops-methodology', 'e-dbdesign-nosql4', 'e-factory366-aisuper', 'e-appglass-metaverse', 'e-pmvalue-fintech', 'e-pmvalue-ispguide'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
