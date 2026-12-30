@@ -1268,6 +1268,55 @@ const INITIAL = {
       desc:"데이터에 대한 의사결정 권한·통제를 정의하고 행사하는 체계예요. 3요소 원·조·프(원칙·조직·프로세스)로 정하고, 표준화 4요소 용·단·도·코(용어·단어·도메인·코드 사전)와 품질·메타데이터 관리를 실행해요. DAMA-DMBOK2는 데이터 관리를 11대 지식영역으로 체계화한 표준 안내서이고, CDO·데이터 오너(최종 책임)·스튜어드(실무 관리)·위원회의 역할을 RACI로 정의해요. 거버넌스(What/Who)와 데이터 관리(How)를 구분해요.",
       chips:["3요소: 원·조·프 (원칙·조직·프로세스)","표준화 4요소: 용·단·도·코","DAMA-DMBOK2 11대 지식영역","CDO · 오너 · 스튜어드 · 위원회(RACI)","거버넌스(What/Who) vs 관리(How)","#474★ 데이터 거버넌스 (DAMA-DMBOK2)"],
       topics:[{n:474,label:"#474★ 데이터 거버넌스 (DAMA-DMBOK2)"},{n:62,label:"#62 데이터 리니지 · 카탈로그"},{n:267,label:"#267 데이터 가치평가 · 자산화"}] },
+    /* ===== 10·11편(CA/OS ①·②) 신규 8토픽 #476★~#483★ — DPU·TIA-942·CISC vs RISC·DMA·시스템 콜·문맥교환·은행가 알고리즘·우선순위 역전 ===== */
+    { id:"caos-dpu", layout:"top", tsize:14, label:"DPU", x:-120, y:1890, r:46, color:"#0284C7",
+      title:"#476★ DPU (Data Processing Unit)", cat:"⚡ CA/OS 대륙 확장 · 10편 ① DPU (Data Processing Unit)",
+      sub:["네·스·보·가 오프로드 · SmartNIC 진화"],
+      desc:"CPU·GPU와 함께 데이터센터 3대 가속기로, 네트워크·스토리지·보안·가상화 인프라 업무를 호스트 CPU에서 오프로드하는 프로그래머블 서버 SoC예요. NIC(패킷 송수신) → SmartNIC(하드웨어·P4 부분 오프로드) → DPU(ARM 코어·가속 엔진·PCIe 스위치를 갖춘 독립 서버 SoC)로 진화했어요. 오프로드 4대 영역은 네·스·보·가 — 네트워크(OVS·VXLAN·NAT), 스토리지(NVMe-oF·압축·암호화), 보안(IPsec·TLS·방화벽·mTLS), 가상화(하이퍼바이저 오프로드·SR-IOV VF)예요. 대표 제품은 NVIDIA BlueField-3·DOCA, AMD Pensando(P4), Intel IPU, AWS Nitro이고, 호스트 CPU 코어를 회수해 TCO를 낮추는 대신 벤더 종속·개발 난이도가 한계예요.",
+      chips:["3대 가속기: CPU·GPU·DPU (인프라 오프로드)","NIC → SmartNIC → DPU (ARM 코어·가속 엔진·PCIe 스위치)","오프로드 4대 영역: 네·스·보·가","대표: BlueField-3·DOCA · Pensando(P4) · Intel IPU · AWS Nitro","#476★ DPU (Data Processing Unit)"],
+      topics:[{n:476,label:"#476★ DPU (Data Processing Unit)"},{n:91,label:"#91 AIDC"},{n:117,label:"#117 AI 반도체·AIDC"}] },
+    { id:"caos-tia942", layout:"top", tsize:14, label:"TIA-942", x:1440, y:1220, r:46, color:"#0369A1",
+      title:"#477★ TIA-942 (데이터센터 등급)", cat:"⚡ CA/OS 대륙 확장 · 10편 ① TIA-942 (데이터센터 등급 표준)",
+      sub:["Rated 1~4 · N+1/2N · 99.995%"],
+      desc:"데이터센터의 통신·건축·전기·기계 4대 서브시스템과 Rated 1~4 이중화 등급·가용성을 규정한 ANSI/TIA-942 데이터센터 표준이에요. Rated 1 Basic(99.671%·연 28.8h) → Rated 2 Redundant Capacity Components(99.741%) → Rated 3 Concurrently Maintainable(99.982%) → Rated 4 Fault Tolerant(99.995%·연 0.4h)로 올라가고, 이중화 토폴로지는 N·N+1·2N·2(N+1)이에요. 4대 서브시스템을 같은 등급으로 맞추고, MDA·HDA·ZDA·EDA 배선과 UPS·발전기·CRAC·액체냉각·PUE까지 설계해요. Uptime Institute Tier I~IV(인증 중심)와 비교돼요.",
+      chips:["Rated 1~4: Basic → Redundant → 동시 유지보수 → 내고장성","가용성 99.671~99.995% (연 28.8h → 0.4h)","이중화: N · N+1 · 2N · 2(N+1)","4대 서브시스템: 통신·건축·전기·기계","비교: Uptime Tier I~IV · ISO/IEC 22237","#477★ TIA-942 (데이터센터 등급)"],
+      topics:[{n:477,label:"#477★ TIA-942 (데이터센터 등급)"},{n:91,label:"#91 AIDC"},{n:430,label:"#430 AI 클라우드 인프라 (RDMA·CPO)"}] },
+    { id:"caos-ciscrisc", layout:"top", tsize:14, label:"CISC vs RISC", x:-400, y:1940, r:52, color:"#4F46E5",
+      title:"#479★ CISC vs RISC", cat:"⚡ CA/OS 대륙 확장 · 11편 ② CISC vs RISC (ISA 명령어 구조)",
+      sub:["가변/고정 길이 · Load/Store · x86 vs ARM"],
+      desc:"명령어 길이·클럭·메모리 접근 방식에서 출발해 복합 명령어(CISC)와 단순 고정 명령어(RISC)로 갈라진 명령어 집합 구조(ISA)의 두 계열이에요. 비교축 5 — 명령어 길이(가변 vs 고정), 클럭(멀티사이클 vs 1사이클·파이프라인), 메모리 접근(직접 vs Load/Store), 레지스터 수(적음 vs 많음), 제어(마이크로프로그램 vs 하드와이어드). 대표 ISA는 CISC x86-64(Intel·AMD), RISC ARM(AArch64)·RISC-V·MIPS이고, 현대에는 x86의 μop 변환·ARM Thumb·RISC-V C 명령어 압축처럼 서로 닮아가는 하이브리드예요.",
+      chips:["비교축 5: 길이·클럭·메모리·레지스터·제어","CISC: 가변 길이·복합 명령·마이크로코드·x86","RISC: 고정 길이·Load/Store·하드와이어드·ARM·RISC-V","현대 하이브리드: μop 변환·명령어 압축","#479★ CISC vs RISC"],
+      topics:[{n:479,label:"#479★ CISC vs RISC"},{n:69,label:"#69 CPU 캐시 · MESI"},{n:65,label:"#65 가상 메모리 · 스래싱"}] },
+    { id:"caos-dma", layout:"top", tsize:14, label:"DMA", x:-180, y:2100, r:44, color:"#0891B2",
+      title:"#478★ DMA (직접 메모리 접근)", cat:"⚡ CA/OS 대륙 확장 · 11편 ② DMA (Direct Memory Access)",
+      sub:["DMAC · 사이클 스틸링 vs 버스트 · RDMA"],
+      desc:"CPU 개입을 최소화하고 DMA 제어기(DMAC)가 장치와 주 메모리 사이의 데이터를 직접 옮기는 고속 입출력 전송 기법이에요. 4단계 — ① CPU가 DMAC에 주소·카운트 설정 → ② 장치 DREQ, DMAC가 HOLD/HLDA로 버스 중재 요청 → ③ 사이클 스틸링(1워드씩 버스 훔침) vs 버스트 모드(블록 전체 점유) vs 투명 모드로 전송 → ④ 완료 인터럽트 통지. 확장으로 RDMA(RoCE·InfiniBand·iWARP)·NVMe-oF·CXL.mem·GPUDirect가 있고, 캐시 일관성(스누핑)·IOMMU가 핵심 고려사항이에요.",
+      chips:["CPU는 시작·끝만, 대량 전송은 DMAC가 직접","4단계: 설정 → 버스 중재(HOLD/HLDA) → 전송 → 완료 인터럽트","사이클 스틸링 vs 버스트 vs 투명 모드","확장: RDMA(RoCE·InfiniBand)·NVMe-oF·CXL.mem·GPUDirect","캐시 일관성·IOMMU","#478★ DMA (직접 메모리 접근)"],
+      topics:[{n:478,label:"#478★ DMA (직접 메모리 접근)"},{n:430,label:"#430 AI 클라우드 인프라 (RDMA·CPO)"},{n:117,label:"#117 AI 반도체·AIDC"}] },
+    { id:"caos-syscall", layout:"top", tsize:14, label:"시스템 콜", x:-330, y:2260, r:46, color:"#7C3AED",
+      title:"#482★ 시스템 콜 (System Call)", cat:"⚡ CA/OS 대륙 확장 · 11편 ② 시스템 콜 (System Call)",
+      sub:["Ring 3→0 · 트랩 · libc 래퍼"],
+      desc:"응용 프로그램이 파일·프로세스·장치 등 커널 자원을 안전하게 요청하도록 사용자 모드(Ring 3)에서 커널 모드(Ring 0)로 전환해 커널 서비스를 실행하는 인터페이스예요. 응용 → libc 래퍼 API → syscall 번호·인자 레지스터 → syscall 명령(트랩·소프트웨어 인터럽트) → 시스템 콜 테이블 dispatch → 커널 핸들러 → 반환값(rax) → 사용자 모드 복귀 순서예요. 6대 유형은 프로세스·파일·장치·정보 유지·통신·보호이고, 오버헤드를 vDSO·io_uring·eBPF로 줄이며 KPTI로 보호해요.",
+      chips:["사용자 모드(Ring 3) → 커널 모드(Ring 0)","트랩(소프트웨어 인터럽트) → 시스템 콜 테이블 dispatch","6대 유형: 프로세스·파일·장치·정보 유지·통신·보호","libc 래퍼 · ABI(rax=번호, rdi·rsi·rdx=인자)","vDSO·io_uring·eBPF · KPTI","#482★ 시스템 콜 (System Call)"],
+      topics:[{n:482,label:"#482★ 시스템 콜 (System Call)"},{n:65,label:"#65 가상 메모리 · 스래싱"},{n:363,label:"#363 CPU 스케줄링"}] },
+    { id:"caos-ctxswitch", layout:"top", tsize:14, label:"문맥교환", x:-80, y:2340, r:46, color:"#5B21B6",
+      title:"#483★ 문맥교환 (Context Switch)", cat:"⚡ CA/OS 대륙 확장 · 11편 ② 문맥교환 (Context Switch)",
+      sub:["PCB/TCB 저장·복원 · TLB/캐시 플러시"],
+      desc:"인터럽트·스케줄링으로 실행 중 프로세스의 PCB(레지스터·PC·SP·메모리맵)를 저장하고 다음 프로세스의 PCB를 복원해 CPU를 넘기는 작업이에요(스레드는 TCB). 현재 문맥 저장 → 스케줄러가 다음 문맥 선택 → 복원 → 페이지 테이블(CR3·ASID) 교체 → 사용자 모드 복귀 순서예요. 모드 전환(권한만) vs 문맥교환(실행 문맥 교체), 프로세스 전환(주소공간 교체) vs 스레드 전환(같은 주소공간)이 구분이고, 직접 비용은 레지스터 저장·복원, 간접 비용은 TLB 플러시·캐시 오염이에요. ASID·PCID·lazy TLB·코루틴으로 줄여요.",
+      chips:["PCB/TCB 저장·복원 (레지스터·PC·SP·메모리맵)","모드 전환 vs 문맥교환 · 프로세스 vs 스레드 전환","직접 비용=레지스터, 간접 비용=TLB 플러시·캐시 오염","최적화: ASID·PCID·lazy TLB·코루틴·CPU affinity","#483★ 문맥교환 (Context Switch)"],
+      topics:[{n:483,label:"#483★ 문맥교환 (Context Switch)"},{n:363,label:"#363 CPU 스케줄링"},{n:65,label:"#65 가상 메모리 · 스래싱"}] },
+    { id:"caos-banker", layout:"top", tsize:14, label:"은행가 알고리즘", x:1660, y:2120, r:52, color:"#D97706",
+      title:"#480★ 은행가 알고리즘", cat:"⚡ CA/OS 대륙 확장 · 11편 ② 은행가 알고리즘 (Banker's Algorithm)",
+      sub:["교착 회피 · 안전 상태 · Max/Need/Available"],
+      desc:"프로세스의 최대 자원 요구량(Max)을 사전에 알고 자원 요청마다 안전성 알고리즘으로 안전 상태 유지 여부를 검사해 교착상태를 회피하는 기법이에요(Dijkstra, 1965). Need = Max − Allocation → 자원 요청(Request ≤ Need, Request ≤ Available) → 가상 할당 → 안전성 알고리즘(Work·Finish로 안전 순서 탐색) → 안전하면 승인, 아니면 대기예요. 4개 자료구조는 Available·Max·Allocation·Need, 계산 복잡도는 O(n²m)이에요. 최대 요구량 사전 인지 전제·요청마다 검사 오버헤드 때문에 범용 OS 실무에는 잘 안 써요.",
+      chips:["교착 회피(Avoidance) — 안전 상태(Safe State) 유지","Need = Max − Allocation · Request ≤ Need·Available","안전성 알고리즘: Work·Finish로 안전 순서 탐색 (O(n²m))","4행렬: Available·Max·Allocation·Need","한계: Max 사전 선언·검사 오버헤드","#480★ 은행가 알고리즘"],
+      topics:[{n:480,label:"#480★ 은행가 알고리즘"},{n:363,label:"#363 CPU 스케줄링"}] },
+    { id:"caos-prioinv", layout:"top", tsize:14, label:"우선순위 역전", x:1970, y:2120, r:50, color:"#BE123C",
+      title:"#481★ 우선순위 역전 · 상속", cat:"⚡ CA/OS 대륙 확장 · 11편 ② 우선순위 역전 · 우선순위 상속",
+      sub:["3태스크 · PIP vs PCP · Mars Pathfinder"],
+      desc:"저우선순위 태스크(L)가 공유 자원(뮤텍스)을 점유한 사이 중간 우선순위 태스크(M)가 선점해 고우선순위 태스크(H)가 오히려 오래 기다리는 실시간 스케줄링 역전 현상이에요. 해결책은 PIP(우선순위 상속 — H가 기다리면 L에게 H의 우선순위를 잠깐 빌려줌) vs PCP(우선순위 천장·올림) + PCE·우선순위 부스트예요. 1997년 Mars Pathfinder(VxWorks)에서 버스 뮤텍스에 우선순위 상속을 적용해 워치독 리셋을 해결한 것이 대표 사례예요.",
+      chips:["3태스크: 고우선 H · 중우선 M · 저우선 L + 공유 뮤텍스","무한 역전(Unbounded): M이 계속 L을 선점","해결: PIP(우선순위 상속) vs PCP(우선순위 천장·올림)","사례: Mars Pathfinder (1997, VxWorks)","#481★ 우선순위 역전 · 상속"],
+      topics:[{n:481,label:"#481★ 우선순위 역전 · 상속"},{n:363,label:"#363 CPU 스케줄링"}] },
   ],
   edges: [
     { id:"e-hub1", from:"hub", to:"1", color:"edge", width:5, dash:[12,9], arrows:"end", label:"전과목 출발", bend:0, lx:-50, ly:0 },
@@ -1452,6 +1501,15 @@ const INITIAL = {
     { id:"e-dbdist-dwolap", from:"db-dist", to:"db-dwolap", color:"#059669", width:4, dash:[9, 7], arrows:"end", label:"다차원 분석 저장소", bend:0, lx:0, ly:0 },
     { id:"e-dwolap-mesh", from:"db-dwolap", to:"db-mesh", color:"#0D9488", width:4, dash:[9, 7], arrows:"end", label:"도메인 탈중앙화", bend:0, lx:0, ly:0 },
     { id:"e-mesh-dmbok", from:"db-mesh", to:"db-dmbok", color:"#0F766E", width:4, dash:[9, 7], arrows:"end", label:"연합 거버넌스", bend:0, lx:30, ly:-60 },
+    /* ===== 10·11편(CA/OS ①·②) 신규 연결선 8개 (전부 알약형 연결 이유 라벨) ===== */
+    { id:"e-9-dpu", from:"9", to:"caos-dpu", color:"#0284C7", width:4, dash:[9, 7], arrows:"end", label:"인프라 오프로딩", bend:-48, lx:-10, ly:0 },
+    { id:"e-aidc-tia942", from:"aidc", to:"caos-tia942", color:"#0369A1", width:4, dash:[9, 7], arrows:"end", label:"데이터센터 등급 표준", bend:136, lx:0, ly:10 },
+    { id:"e-dpu-ciscrisc", from:"caos-dpu", to:"caos-ciscrisc", color:"#4F46E5", width:4, dash:[9, 7], arrows:"end", label:"ISA 명령어 구조", bend:0, lx:0, ly:0 },
+    { id:"e-8-dma", from:"8", to:"caos-dma", color:"#0891B2", width:4, dash:[9, 7], arrows:"end", label:"CPU 개입 최소화 I/O", bend:112, lx:-30, ly:-10 },
+    { id:"e-dma-syscall", from:"caos-dma", to:"caos-syscall", color:"#7C3AED", width:4, dash:[9, 7], arrows:"end", label:"커널 모드 진입", bend:48, lx:0, ly:0 },
+    { id:"e-syscall-ctxswitch", from:"caos-syscall", to:"caos-ctxswitch", color:"#5B21B6", width:4, dash:[9, 7], arrows:"end", label:"스케줄링·전환 비용", bend:0, lx:0, ly:-60 },
+    { id:"e-cpusched-banker", from:"cpu-sched", to:"caos-banker", color:"#D97706", width:4, dash:[9, 7], arrows:"end", label:"교착상태 회피", bend:-104, lx:0, ly:10 },
+    { id:"e-banker-prioinv", from:"caos-banker", to:"caos-prioinv", color:"#BE123C", width:4, dash:[9, 7], arrows:"end", label:"실시간 동기화 문제", bend:0, lx:0, ly:0 },
   ],
   banners: [
     { id:"b-aisec", x:940, y:220, w:900, h:34, color:"#1D4ED8", text:"🛡️ #04 AI TRiSM Sec 기둥 → AISec (검증·공격 / 취약점·공급망 / 방어·관제)" },
@@ -1481,7 +1539,7 @@ const PRESET = ['#5BC0AF','#B5179E','#F5B800','#E11D48','#4F46E5','#06B6D4','#05
 const GROUPS = {
   /* ── 상단 대륙 칩 (대륙 단위 묶음) ── */
   ai: ['ai1','ai2','ai3','ai4','ai5','ai6','ml-sup','ml-unsup','ml-rl','ml-over','nlp-emb','tf291','kv305','mllm1','mllm2','mllm3','sim2real','mllm4','app-dark','app-taxi','app-glass','app-aff','ondevice','opcua','rag18','grag27','crag131','arag327','mas96','mcp09','llm460','botsit459','dc462','ml-tree','ml-ens','ml-svm','ml-unsup-alg','ml-rl-alg'],
-  caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366','neuro461','mem-tlb','mem-cache','mem-mesi','mem-fault','mem-thrash','cpu-sched'],
+  caos: ['7','8','9','gpgpu','allreduce','vllm','aidc','infra367','factory366','neuro461','mem-tlb','mem-cache','mem-mesi','mem-fault','mem-thrash','cpu-sched','caos-dpu','caos-tia942','caos-ciscrisc','caos-dma','caos-syscall','caos-ctxswitch','caos-banker','caos-prioinv'],
   net: ['net1','net2','net3','net4'],
   sw: ['sw-mlops','sw-devops','sw-arch','sw-qa','devsecops','opsfam','sc-src','sc-build','sc-arti','sc-deploy','sw-test','sw-deploy','sw-flag','sw-release','sw-msa','sw-contract','sw-qaqc','sw-safety','sw-drgd'],
   sec: ['4','5','6','aisec','ais-g1','ais-g2','ais-g3','ais-293','ais-78','ais-401','ais-153','ais-127','ais-158','ais-187','ais-357','sec7-infra','sec7-svc','n2sf','pet','robot453','zt-svid','zt-obo'],
@@ -1531,7 +1589,10 @@ const FEATURES = [
   { name:'DB 9편 ① #472★ 데이터 모델링 4단계(요·개·논·물) · #475★ CRUD 매트릭스', ids:['db-modeling4','db-crud'] },
   { name:'DB 8편 ① #471★ In-Memory DB(로·스·체·복 · 컬럼 저장 · HTAP)', ids:['db-imdb'] },
   { name:'DB 9편 ② #473★ 데이터 웨어하우스(DW)·OLAP(주·통·시·비 · 스타·스노우플레이크 · 롤·드·슬·다·피)', ids:['db-dwolap'] },
-  { name:'DB 8편 ② #470★ 데이터 메시 · #474★ 데이터 거버넌스(DAMA-DMBOK2)', ids:['db-mesh','db-dmbok'] }
+  { name:'DB 8편 ② #470★ 데이터 메시 · #474★ 데이터 거버넌스(DAMA-DMBOK2)', ids:['db-mesh','db-dmbok'] },
+  { name:'CA/OS 10편 ① #476★ DPU(네·스·보·가 오프로드) · #477★ TIA-942(Rated 1~4)', ids:['caos-dpu','caos-tia942'] },
+  { name:'CA/OS 11편 ② #479★ CISC vs RISC · #478★ DMA · #482★ 시스템 콜 · #483★ 문맥교환', ids:['caos-ciscrisc','caos-dma','caos-syscall','caos-ctxswitch'] },
+  { name:'CA/OS 11편 ② #480★ 은행가 알고리즘 · #481★ 우선순위 역전 · 상속', ids:['caos-banker','caos-prioinv'] }
 ];
 /* 예전 판에서 접은 구역 — 저장본에 남아 있으면 초기값 복원 안내 */
 const REMOVED_IDS = ['llm-g1','llm-g2','llm01','llm02','llm03','llm04','llm05','llm06','llm07','llm08','llm09','llm10','br7'];
@@ -1795,7 +1856,8 @@ const EMPHASIS_EDGES = new Set([
   'e-dbidx-lsm', 'e-lsm-bloom', 'e-dbtx-aries', 'e-dbtx-iso',
   'e-swqa-test', 'e-pmdeploy-deploy', 'e-deploy-flag', 'e-flag-release',
   'e-swarch-msa', 'e-swtest-contract', 'e-swqa-qaqc', 'e-swqa-safety', 'e-swdevops-drgd',
-  'e-dbdesign-model4', 'e-model4-crud', 'e-dbtx-imdb', 'e-dbdist-dwolap', 'e-dwolap-mesh', 'e-mesh-dmbok'
+  'e-dbdesign-model4', 'e-model4-crud', 'e-dbtx-imdb', 'e-dbdist-dwolap', 'e-dwolap-mesh', 'e-mesh-dmbok',
+  'e-9-dpu', 'e-aidc-tia942', 'e-dpu-ciscrisc', 'e-8-dma', 'e-dma-syscall', 'e-syscall-ctxswitch', 'e-cpusched-banker', 'e-banker-prioinv'
 ]);
 function edgeStroke(e) {
   if (EMPHASIS_EDGES.has(e.id)) return inkFor(resolveColor(e.color));
